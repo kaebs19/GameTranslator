@@ -341,410 +341,155 @@
         }
       }
     },
-    "connect.open_broadcast" : {
+    "console.confirm" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح بث الشاشة"
+            "value" : "تم، أكملت الخطوات"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Screen Broadcast"
+            "value" : "Done, all set"
           }
         }
       }
     },
-    "connect.open_camera" : {
+    "console.intro" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح الكاميرا"
+            "value" : "يلعب حسابك الأساسي على التلفزيون كالمعتاد، ويشاهد هذا الجوال اللعبة بحساب ثانٍ ليقرأ الترجمة."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Camera"
+            "value" : "Your main account plays on the TV as usual; this phone watches with a second account to read the subtitles."
           }
         }
       }
     },
-    "connect.phone" : {
+    "console.note_input" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "على هذا الهاتف"
+            "value" : "لا تلمس أزرار التحكم على شاشة الجوال، حتى لا تصل ضغطات إلى اللعبة."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On this phone"
+            "value" : "Don't touch the on-screen controller, so no presses reach the game."
           }
         }
       }
     },
-    "connect.phone_detail" : {
+    "console.note_network" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "بث الشاشة يقرأ النص وأنت تلعب"
+            "value" : "الأفضل: البلايستيشن والتلفزيون بسلك شبكة، والجوال على Wi‑Fi بتردد 5GHz."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A screen broadcast reads text while you play"
+            "value" : "Best: console and TV on a network cable, the phone on 5 GHz Wi‑Fi."
           }
         }
       }
     },
-    "connect.phone_step1" : {
+    "console.step_account" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح بث الشاشة من الزر بالأسفل وابدأه."
+            "value" : "أضف حسابًا ثانيًا على الجهاز (حسابًا جديدًا أو حساب أحد أفراد العائلة)."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open the screen broadcast below and start it."
+            "value" : "Add a second account on the console (a new one or a family member's)."
           }
         }
       }
     },
-    "connect.phone_step2" : {
+    "console.step_app" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "انتقل إلى اللعبة والعب كالمعتاد."
+            "value" : "نزّل تطبيق PS Remote Play على هذا الجوال من App Store، وسجّل الدخول بالحساب الثاني."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Switch to your game and play as usual."
+            "value" : "Install PS Remote Play on this phone from the App Store and sign in with the second account."
           }
         }
       }
     },
-    "connect.phone_step3" : {
+    "console.step_connect" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ارجع لقراءة الترجمة، أو استخدم «ترجم الآن» في النشاط المباشر على iOS 26 وأحدث."
+            "value" : "اتصل بالجهاز من التطبيق، وأبقِ صورة اللعبة ظاهرة بالعرض."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Come back to read the translation, or use Translate in the Live Activity on iOS 26 and later."
+            "value" : "Connect to the console from the app and keep the game picture showing in landscape."
           }
         }
       }
     },
-    "connect.screen" : {
+    "console.step_enable" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تلفاز أو شاشة"
+            "value" : "على البلايستيشن: الإعدادات ← النظام ← التشغيل عن بُعد، ثم فعّل «تمكين التشغيل عن بُعد»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "TV or monitor"
+            "value" : "On the PlayStation: Settings → System → Remote Play, then turn on Enable Remote Play."
           }
         }
       }
     },
-    "connect.screen_detail" : {
+    "console.step_subtitles" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "وجّه الكاميرا وضع النص داخل المربع"
+            "value" : "داخل اللعبة: فعّل الترجمة (Subtitles) باللغة الإنجليزية."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Point the camera and put the text inside the box"
-          }
-        }
-      }
-    },
-    "connect.screen_step1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ثبّت الهاتف على حامل أمام الشاشة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Place the phone on a stand in front of the screen."
-          }
-        }
-      }
-    },
-    "connect.screen_step2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "قرّب الصورة وضع منطقة النص داخل المربع."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zoom in and put the text area inside the box."
-          }
-        }
-      }
-    },
-    "connect.screen_step3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اضغط «ابدأ الترجمة»."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap Translate."
-          }
-        }
-      }
-    },
-    "connect.shortcuts" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "وصول سريع"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quick Access"
-          }
-        }
-      }
-    },
-    "connect.shortcuts_note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يترجم آخر لقطة شاشة دون البحث عن التطبيق."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Translates your latest screenshot without looking for the app."
-          }
-        }
-      }
-    },
-    "connect.shortcuts_step1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح الاختصارات من الزر بالأسفل لترى «ترجم آخر لقطة شاشة»."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Shortcuts below to see “Translate Latest Screenshot”."
-          }
-        }
-      }
-    },
-    "connect.shortcuts_step2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "النقر على الخلف: إعدادات iPhone ← تسهيلات الاستخدام ← اللمس ← النقر على خلفية الجهاز."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back Tap: iPhone Settings → Accessibility → Touch → Back Tap."
-          }
-        }
-      }
-    },
-    "connect.shortcuts_step3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "زر الإجراء: إعدادات iPhone ← زر الإجراء ← اختصار."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Action Button: iPhone Settings → Action Button → Shortcut."
-          }
-        }
-      }
-    },
-    "connect.stream" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "جهاز ألعاب أو كمبيوتر"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Console or computer"
-          }
-        }
-      }
-    },
-    "connect.stream_detail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اعرض اللعبة على هذا الهاتف ثم ترجمها"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show the game on this phone, then translate it"
-          }
-        }
-      }
-    },
-    "connect.stream_step1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ثبّت تطبيق اللعب عن بُعد الخاص بجهازك واربطه به."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Install your device's remote play app and pair it."
-          }
-        }
-      }
-    },
-    "connect.stream_step2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ابدأ بث الشاشة من الزر بالأسفل."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start the screen broadcast below."
-          }
-        }
-      }
-    },
-    "connect.stream_step3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح اللعبة في تطبيق اللعب عن بُعد. بعض التطبيقات تمنع قراءة شاشتها، وعندها استخدم الكاميرا."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open the game in the remote play app. Some apps block screen reading; use the camera then."
-          }
-        }
-      }
-    },
-    "connect.ways" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أين تلعب؟"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Where do you play?"
-          }
-        }
-      }
-    },
-    "connect.ways_note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "التطبيق يقرأ النص الظاهر فقط، ولا يتصل باللعبة ولا يعدّلها."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The app only reads visible text. It does not connect to the game or change it."
+            "value" : "In the game: turn on English subtitles."
           }
         }
       }
@@ -1123,125 +868,6 @@
         }
       }
     },
-    "devices.add_tv" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أضف تلفزيونًا"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a TV"
-          }
-        }
-      }
-    },
-    "devices.phone" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هذا الجوال"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This Phone"
-          }
-        }
-      }
-    },
-    "devices.reading" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "القراءة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reading"
-          }
-        }
-      }
-    },
-    "devices.reading_camera" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الكاميرا جاهزة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Camera ready"
-          }
-        }
-      }
-    },
-    "devices.status" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "جاهزية الترجمة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ready to Play"
-          }
-        }
-      }
-    },
-    "devices.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أجهزتي"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "My Devices"
-          }
-        }
-      }
-    },
-    "devices.tv_none" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "غير مربوط"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not linked"
-          }
-        }
-      }
-    },
     "error.app_group_unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1408,23 +1034,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Live mode cannot read the selected game language. Change it in Settings, or use instant translation."
-          }
-        }
-      }
-    },
-    "error.no_local_network" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اتصل بشبكة Wi‑Fi أولًا، ثم حاول مجددًا."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connect to Wi‑Fi first, then try again."
           }
         }
       }
@@ -1612,23 +1221,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open the app to finish translating."
-          }
-        }
-      }
-    },
-    "error.tv_server_failed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تعذّر بدء الاتصال بالتلفزيون. حاول مجددًا."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Could not start the TV connection. Try again."
           }
         }
       }
@@ -2054,23 +1646,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Swap Languages"
-          }
-        }
-      }
-    },
-    "home.tab" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الرئيسية"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Home"
           }
         }
       }
@@ -2789,206 +2364,240 @@
         }
       }
     },
-    "onboarding.camera.point1" : {
+    "more.camera" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "وجّه الكاميرا إلى شاشة التلفاز أو الكمبيوتر أو أي نص."
+            "value" : "كاميرا الجوال"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Point the camera at a TV, a computer or any text."
+            "value" : "Phone camera"
           }
         }
       }
     },
-    "onboarding.camera.point2" : {
+    "more.camera_detail" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ضع النص داخل المربع واضغط «ابدأ الترجمة»، وتظهر تحته فورًا."
+            "value" : "وجّه الكاميرا إلى الشاشة، والترجمة تظهر على الجوال."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Put the text inside the box and tap Translate; the result appears below."
+            "value" : "Point the camera at the screen; the translation shows on the phone."
           }
         }
       }
     },
-    "onboarding.camera.point3" : {
+    "more.image" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا تُحفظ أي صورة أو فيديو من الكاميرا."
+            "value" : "ترجمة صورة"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No photo or video from the camera is kept."
+            "value" : "Translate a picture"
           }
         }
       }
     },
-    "onboarding.camera.title" : {
+    "more.image_detail" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ترجم بالكاميرا"
+            "value" : "اختر لقطة شاشة، والترجمة تُكتب فوق النص في الصورة."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Translate with the camera"
+            "value" : "Pick a screenshot; the translation is drawn over its text."
           }
         }
       }
     },
-    "onboarding.instant.point1" : {
+    "more.open_camera" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "التقط شاشة اللعبة، ثم اختر «آخر لقطة شاشة» من زر الصورة أعلى الرئيسية."
+            "value" : "افتح الكاميرا"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Take a screenshot of your game, then choose “Use Latest Screenshot” from the image button at the top of Home."
+            "value" : "Open camera"
           }
         }
       }
     },
-    "onboarding.instant.point2" : {
+    "more.open_phone" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تظهر الترجمة فوق النص الأصلي أو كقائمة."
+            "value" : "ترجمة لعبة على الجوال"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The translation appears over the original text or as a list."
+            "value" : "Translate a phone game"
           }
         }
       }
     },
-    "onboarding.instant.point3" : {
+    "more.phone" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أضف الاختصار «ترجم آخر لقطة شاشة» إلى النقر على الخلف أو زر الإجراء."
+            "value" : "ألعاب الجوال"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add the “Translate Latest Screenshot” shortcut to Back Tap or the Action Button."
+            "value" : "Games on this phone"
           }
         }
       }
     },
-    "onboarding.instant.title" : {
+    "more.phone_detail" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ترجم لقطة شاشة فورًا"
+            "value" : "ابدأ بثًا للشاشة والعب، وتُجمع الترجمة سطرًا بسطر."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Translate a screenshot instantly"
+            "value" : "Start a screen broadcast and play; translations collect line by line."
           }
         }
       }
     },
-    "onboarding.live.point1" : {
+    "more.subtitle" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أنت تبدأ البث بنفسك، وسيعرض iOS نافذة تأكيد ومؤشر تسجيل طوال عمله."
+            "value" : "طرق أخرى للترجمة، لأي لعبة على أي شاشة."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You start the broadcast yourself. iOS shows a confirmation and a recording indicator the whole time."
+            "value" : "Other ways to translate, for any game on any screen."
           }
         }
       }
     },
-    "onboarding.live.point2" : {
+    "more.title" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أثناء البث يقرأ التطبيق النص الظاهر على الشاشة، أيًا كان التطبيق المفتوح. لا يُسجَّل فيديو ولا صوت."
+            "value" : "المزيد"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "While it runs, the app reads text visible on screen, whichever app is open. No video or audio is recorded."
+            "value" : "More"
           }
         }
       }
     },
-    "onboarding.live.point3" : {
+    "onboarding.how_point1" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أوقفه من المؤشر أو من التطبيق عند الانتهاء، وقبل فتح أي شيء خاص مثل الرسائل أو البنك."
+            "value" : "يشاهد هذا الجوال اللعبة عبر التشغيل عن بُعد ويقرأ الترجمة الإنجليزية فقط."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop it from the indicator or in the app when you finish, and before opening anything private such as messages or your bank."
+            "value" : "This phone watches the game through Remote Play and reads only the English subtitles."
           }
         }
       }
     },
-    "onboarding.live.title" : {
+    "onboarding.how_point2" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ترجم وأنت تلعب"
+            "value" : "يترجمها على الجوال نفسه، ولا يُحفظ شيء من صورة اللعبة."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Translate while you play"
+            "value" : "It translates them on the phone itself; nothing from the game picture is saved."
+          }
+        }
+      }
+    },
+    "onboarding.how_point3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعرضها تطبيقنا على التلفزيون فوق الترجمة الأصلية، وأنت تلعب كالمعتاد."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Our TV app shows them over the original subtitles while you play as usual."
+          }
+        }
+      }
+    },
+    "onboarding.how_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترجمة عربية فوق لعبتك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arabic subtitles over your game"
           }
         }
       }
@@ -3210,6 +2819,414 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The translation appears here"
+          }
+        }
+      }
+    },
+    "play.adjust_region" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضبط مكان الترجمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjust subtitle area"
+          }
+        }
+      }
+    },
+    "play.console_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التشغيل عن بُعد بحساب ثانٍ على هذا الجوال."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remote Play with a second account on this phone."
+          }
+        }
+      }
+    },
+    "play.console_done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاهز. افتح تطبيق التشغيل عن بُعد قبل البدء."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready. Open the Remote Play app before you start."
+          }
+        }
+      }
+    },
+    "play.console_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اربط البلايستيشن"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect your PlayStation"
+          }
+        }
+      }
+    },
+    "play.language_missing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حمّل اللغة العربية مرة واحدة لتعمل الترجمة دون إنترنت."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download Arabic once so translation works offline."
+          }
+        }
+      }
+    },
+    "play.latency" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld م.ث"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ms"
+          }
+        }
+      }
+    },
+    "play.missed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم تُترجم الجملة الأخيرة فلم تُعرض. حمّل العربية أو فعّل الترجمة المحسّنة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last line could not be translated, so it was not shown. Download Arabic or turn on enhanced translation."
+          }
+        }
+      }
+    },
+    "play.older_system_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قبل iOS 26 لا يستطيع iOS الترجمة أثناء اللعب، فتُترجم الجمل الشائعة وما ترجمته سابقًا فقط. حدّث النظام لترجمة كل جملة جديدة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before iOS 26, iOS cannot translate during play, so only common and previously translated lines are shown. Update iOS to translate every new line."
+          }
+        }
+      }
+    },
+    "play.start_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضبط مكان الترجمة ثم ابدأ البث."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set where subtitles appear, then start the broadcast."
+          }
+        }
+      }
+    },
+    "play.start_running" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الترجمة تعمل. ارجع إلى تطبيق التشغيل عن بُعد."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translating. Go back to the Remote Play app."
+          }
+        }
+      }
+    },
+    "play.start_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ الترجمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start translating"
+          }
+        }
+      }
+    },
+    "play.step_done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمّت"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "play.step_not_done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم تتم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not done"
+          }
+        }
+      }
+    },
+    "play.subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترجمة عربية تظهر على التلفزيون فوق الترجمة الإنجليزية، وأنت تلعب كالمعتاد."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arabic subtitles on your TV over the English ones, while you play as usual."
+          }
+        }
+      }
+    },
+    "play.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العب بالعربي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play in Arabic"
+          }
+        }
+      }
+    },
+    "play.tv_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثبّت تطبيقنا على Google TV وامسح الرمز الظاهر عليه."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install our app on Google TV and scan the code it shows."
+          }
+        }
+      }
+    },
+    "play.tv_done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مربوط: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connected: %@"
+          }
+        }
+      }
+    },
+    "play.tv_state_connected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التلفزيون متصل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TV connected"
+          }
+        }
+      }
+    },
+    "play.tv_state_connecting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتصل بالتلفزيون…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecting to TV…"
+          }
+        }
+      }
+    },
+    "play.tv_state_not_paired" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد تلفزيون مربوط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No TV connected"
+          }
+        }
+      }
+    },
+    "play.tv_state_refused" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رفض التلفزيون الاتصال. اربطه من جديد."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The TV refused. Connect it again."
+          }
+        }
+      }
+    },
+    "play.tv_state_unreachable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التلفزيون غير متاح. هل التطبيق مفتوح على الشبكة نفسها؟"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TV not reachable. Is its app open on the same network?"
+          }
+        }
+      }
+    },
+    "play.tv_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اربط التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect your TV"
+          }
+        }
+      }
+    },
+    "play.waiting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظار ترجمة على الشاشة…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for a subtitle…"
           }
         }
       }
@@ -3526,13 +3543,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "متوقفة افتراضيًا. إذا فعّلتها، يُرسل النص المقروء من وضع الكاميرا إلى خادم SubGG ليترجمه نموذج لغوي، وتُحفظ الترجمة في كاش مشترك لتُعاد لكل المستخدمين. وفي وضع اللعب عن بُعد مع التلفزيون، يُرسل نص ترجمة اللعبة المقروء من البث إلى الخادم ليُترجم ويصل إلى تلفزيونك المربوط، ثم لا يُحفظ إلا في الكاش المشترك. لا تُرسل الصور، ولا يُربط النص باسمك: يستخدم التطبيق رمز جهاز مجهول. قد يستعين الخادم بمزوّد ذكاء اصطناعي خارجي لترجمة النص."
+            "value" : "متوقفة افتراضيًا. إذا فعّلتها، يُرسل النص المقروء من وضع الكاميرا إلى خادم SubGG ليترجمه نموذج لغوي، وتُحفظ الترجمة في كاش مشترك لتُعاد لكل المستخدمين. وفي وضع اللعب عن بُعد، لا يُرسل نص ترجمة اللعبة إلى الخادم إلا إذا تعذّرت ترجمته على الجهاز. لا تُرسل الصور، ولا يُربط النص باسمك: يستخدم التطبيق رمز جهاز مجهول. قد يستعين الخادم بمزوّد ذكاء اصطناعي خارجي لترجمة النص."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Off by default. If you turn it on, text read in camera mode is sent to the SubGG server to be translated by a language model, and the translation is kept in a shared cache reused for all users. In Remote Play mode with a TV, the game's subtitle text read by the broadcast is sent to the server to be translated and delivered to your linked TV; it is kept only in the shared cache. Images are never sent and text is not linked to you: the app uses an anonymous device token. The server may use an outside AI provider to translate the text."
+            "value" : "Off by default. If you turn it on, text read in camera mode is sent to the SubGG server to be translated by a language model, and the translation is kept in a shared cache reused for all users. In Remote Play mode, the game's subtitle text is sent to the server only when it could not be translated on the device. Images are never sent and text is not linked to you: the app uses an anonymous device token. The server may use an outside AI provider to translate the text."
           }
         }
       }
@@ -3645,13 +3662,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "متوقف افتراضيًا. إذا فعّلته، يُرسل النص المترجم، والأصلي إن اخترت ذلك، إلى التلفزيونات التي اقترنت بها فقط، مباشرة داخل شبكتك المحلية ودون تشفير، ودون المرور بالإنترنت. لا تُرسل الصور. تُحفظ أسماء التلفزيونات ورموزها في Keychain، ويمكنك إزالتها من شاشة التلفزيون."
+            "value" : "لا يعمل إلا بعد أن تربط تلفزيونًا. يُرسل النص المترجم، والأصلي إن اخترت ذلك، إلى تطبيق التلفزيون الذي ربطته فقط، مباشرة داخل شبكتك المحلية ودون المرور بالإنترنت. الاتصال غير مشفّر، لكن كل اتصال يُثبت بمفتاح يتفق عليه الجهازان عند الربط. لا تُرسل الصور ولا الفيديو. يُحفظ المفتاح في Keychain، ويمكنك إزالة التلفزيون من شاشة «اربط التلفزيون»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Off by default. If you turn it on, translated text, and the original if you choose, is sent only to TVs you paired, directly inside your local network and unencrypted, without passing through the internet. Images are never sent. TV names and tokens are stored in the Keychain; you can remove them on the TV screen."
+            "value" : "Works only after you connect a TV. Translated text, and the original if you choose, is sent only to the TV app you connected, directly inside your local network without passing through the internet. The link is not encrypted, but every connection is proven with a key the two devices agree on when you connect them. Images and video are never sent. The key is stored in the Keychain; you can remove the TV on the Connect your TV screen."
           }
         }
       }
@@ -3662,13 +3679,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "العرض على التلفزيون (اختياري)"
+            "value" : "العرض على التلفزيون"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "TV Display (Optional)"
+            "value" : "TV Display"
           }
         }
       }
@@ -3775,720 +3792,6 @@
         }
       }
     },
-    "remote.app_1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ثبّته وسجّل الدخول بحسابك."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Install it and sign in with your account."
-          }
-        }
-      }
-    },
-    "remote.app_2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر جهازك واضغط اتصال. الجوال والجهاز على شبكة الواي فاي نفسها."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose your console and connect. The phone and console are on the same Wi-Fi."
-          }
-        }
-      }
-    },
-    "remote.app_3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تأكد أن صورة اللعبة ظهرت على الجوال، ثم ارجع إلى هنا."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Make sure the game picture appears on the phone, then come back here."
-          }
-        }
-      }
-    },
-    "remote.app_done" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اتصلت وظهرت اللعبة على الجوال"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connected and the game shows on the phone"
-          }
-        }
-      }
-    },
-    "remote.app_open" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح PS Remote Play في App Store"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open PS Remote Play in the App Store"
-          }
-        }
-      }
-    },
-    "remote.app_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "التطبيق الرسمي يعرض اللعبة على جوالك، ومنه نقرأ الترجمة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The official app shows the game on your phone, and we read the subtitles from it."
-          }
-        }
-      }
-    },
-    "remote.app_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ثبّت PS Remote Play واتصل"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Install PS Remote Play and connect"
-          }
-        }
-      }
-    },
-    "remote.broadcast_1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اضغط الزر واختر «مترجم الألعاب» ثم «بدء البث»."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap the button, choose “Game Translator”, then “Start Broadcast”."
-          }
-        }
-      }
-    },
-    "remote.broadcast_2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا يُسجّل شيء ولا يُحفظ: الإطارات تُقرأ ثم تُحذف."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing is recorded or saved: frames are read, then dropped."
-          }
-        }
-      }
-    },
-    "remote.broadcast_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "البث هو ما يسمح بقراءة اللعبة من PS Remote Play."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The broadcast is what lets the app read the game from PS Remote Play."
-          }
-        }
-      }
-    },
-    "remote.broadcast_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ابدأ بث الشاشة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start the screen broadcast"
-          }
-        }
-      }
-    },
-    "remote.card_start" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ابدأ الإعداد خطوة بخطوة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set up step by step"
-          }
-        }
-      }
-    },
-    "remote.card_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الجوال يستقبل اللعبة عبر اللعب عن بُعد، ويقرأ ترجمتها ويرسلها إلى التلفزيون فوق اللعبة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your phone receives the game through Remote Play, reads its subtitles and sends the translation to the TV, over the game."
-          }
-        }
-      }
-    },
-    "remote.card_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "العب من البلايستيشن"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Play from your console"
-          }
-        }
-      }
-    },
-    "remote.console_1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح الإعدادات ← النظام ← اللعب عن بُعد."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Settings → System → Remote Play."
-          }
-        }
-      }
-    },
-    "remote.console_2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "فعّل «تمكين اللعب عن بُعد»."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn on “Enable Remote Play”."
-          }
-        }
-      }
-    },
-    "remote.console_3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "من الإعدادات ← النظام ← توفير الطاقة، فعّل «البقاء متصلًا بالإنترنت» و«تمكين تشغيل البلايستيشن من الشبكة» إن أردت التشغيل من الجوال."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In Settings → System → Power Saving, turn on “Stay Connected to the Internet” and “Enable Turning On from Network” if you want to wake it from the phone."
-          }
-        }
-      }
-    },
-    "remote.console_4" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "فعّل الترجمة الإنجليزية (Subtitles) من إعدادات اللعبة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn on English subtitles in the game's settings."
-          }
-        }
-      }
-    },
-    "remote.console_done" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "فعّلت اللعب عن بُعد"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remote Play is on"
-          }
-        }
-      }
-    },
-    "remote.console_note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إن كان على حسابك رمز دخول، فقد يمنع الاتصال. يمكنك إزالته من الإعدادات ← المستخدمون والحسابات ← إعدادات تسجيل الدخول."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A sign-in passcode on your account may block the connection. You can remove it in Settings → Users and Accounts → Login Settings."
-          }
-        }
-      }
-    },
-    "remote.console_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "على البلايستيشن، بالحساب الذي ستلعب به:"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On the console, with the account you'll play with:"
-          }
-        }
-      }
-    },
-    "remote.console_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "فعّل اللعب عن بُعد"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn on Remote Play"
-          }
-        }
-      }
-    },
-    "remote.done_1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ابدأ البث من «أجهزتي» أو من مركز التحكم."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start the broadcast from My Devices or Control Center."
-          }
-        }
-      }
-    },
-    "remote.done_2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح PS Remote Play والعب."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open PS Remote Play and play."
-          }
-        }
-      }
-    },
-    "remote.done_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "كل شيء جاهز. في المرات القادمة يكفي:"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All set. Next time, just:"
-          }
-        }
-      }
-    },
-    "remote.pair_1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "في تطبيق التلفزيون اكتب الأرقام السبعة بالريموت."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In the TV app, type the seven digits with the remote."
-          }
-        }
-      }
-    },
-    "remote.pair_2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إن انتهت صلاحية الرمز، ارجع خطوة ثم تقدّم ليصلك رمز جديد."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "If the code expires, go back a step and forward again for a new one."
-          }
-        }
-      }
-    },
-    "remote.pair_note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الترجمة في هذا الوضع تمر عبر خادمنا: يُرسل نص الترجمة فقط، دون صور، ليُترجم ويصل إلى تلفزيونك ولو كان التطبيق في الخلفية."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In this mode translations go through our server: only the subtitle text is sent, never images, so it is translated and reaches your TV even while the app is in the background."
-          }
-        }
-      }
-    },
-    "remote.pair_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اكتب هذا الرمز في تطبيق التلفزيون. ينتقل الدليل وحده عند الاتصال."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type this code into the TV app. The guide moves on by itself once it connects."
-          }
-        }
-      }
-    },
-    "remote.play_1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح PS Remote Play من الشاشة الرئيسية."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open PS Remote Play from the Home Screen."
-          }
-        }
-      }
-    },
-    "remote.play_2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اذهب إلى مشهد فيه حوار أو ترجمة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Go to a scene with dialogue or subtitles."
-          }
-        }
-      }
-    },
-    "remote.play_3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "انظر إلى التلفزيون: تظهر الترجمة فوق اللعبة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Look at the TV: the translation appears over the game."
-          }
-        }
-      }
-    },
-    "remote.play_arrived" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "وصلت أول ترجمة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The first subtitle arrived"
-          }
-        }
-      }
-    },
-    "remote.play_note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا شيء بعد؟ تأكد أن مربع الترجمة في مكانه، وأن الترجمة الإنجليزية مفعلة في اللعبة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing yet? Check that the box is in place and English subtitles are on in the game."
-          }
-        }
-      }
-    },
-    "remote.play_shown" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ظهرت الترجمة على التلفزيون"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The translation shows on the TV"
-          }
-        }
-      }
-    },
-    "remote.play_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح PS Remote Play والعب. عند أول ترجمة تظهر، ينتقل الدليل وحده."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open PS Remote Play and play. When the first subtitle is read, the guide moves on by itself."
-          }
-        }
-      }
-    },
-    "remote.play_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "العب"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Play"
-          }
-        }
-      }
-    },
-    "remote.region_bottom" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أسفل"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bottom"
-          }
-        }
-      }
-    },
-    "remote.region_done" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "حفظت مكان الترجمة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Subtitle place saved"
-          }
-        }
-      }
-    },
-    "remote.region_middle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الوسط"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Middle"
-          }
-        }
-      }
-    },
-    "remote.region_note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أغلب الألعاب تعرض الترجمة أسفل الشاشة. اجعل المربع يحيط بسطرين."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Most games show subtitles at the bottom. Make the box fit two lines."
-          }
-        }
-      }
-    },
-    "remote.region_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسحب المربع إلى مكان ترجمة اللعبة، ومن زاويته غيّر حجمه. يُقرأ هذا الجزء فقط."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drag the box to where the game shows subtitles, and resize it from its corner. Only this part is read."
-          }
-        }
-      }
-    },
     "remote.region_title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4502,159 +3805,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mark where the subtitles are"
-          }
-        }
-      }
-    },
-    "remote.region_top" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أعلى"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Top"
-          }
-        }
-      }
-    },
-    "remote.sends_note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "عند التشغيل يقرأ البث مربع الترجمة فقط ويرسل ترجمته إلى التلفزيون عبر خادمنا. أوقفه لاستخدام البث العادي."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When on, the broadcast reads only the subtitle box and sends its translation to the TV through our server. Turn off for the regular broadcast."
-          }
-        }
-      }
-    },
-    "remote.sends_to_tv" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أرسل البث إلى التلفزيون"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send the broadcast to the TV"
-          }
-        }
-      }
-    },
-    "remote.tv_app_3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح Downloader واكتب العنوان واضغط Go، ثم تثبيت."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Downloader, type the address, select Go, then Install."
-          }
-        }
-      }
-    },
-    "remote.tv_app_4" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح «مترجم الألعاب للتلفزيون» واسمح له بالظهور فوق التطبيقات."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open “Game Translator TV” and allow it to display over other apps."
-          }
-        }
-      }
-    },
-    "remote.tv_app_done" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ثبّتّه وفتحته على التلفزيون"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Installed and open on the TV"
-          }
-        }
-      }
-    },
-    "remote.tv_app_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "على تلفزيون Google TV أو Android TV، من تطبيق Downloader، بهذا العنوان:"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On your Google TV or Android TV, from the Downloader app, with this address:"
-          }
-        }
-      }
-    },
-    "remote.tv_app_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ثبّت تطبيق التلفزيون"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Install the TV app"
-          }
-        }
-      }
-    },
-    "remote.waiting" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "بانتظار اكتمال هذه الخطوة…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waiting for this step…"
           }
         }
       }
@@ -5339,6 +4489,261 @@
         }
       }
     },
+    "source.device" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "على الجهاز"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On device"
+          }
+        }
+      }
+    },
+    "source.memory" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من الذاكرة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From memory"
+          }
+        }
+      }
+    },
+    "source.phrase_book" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من القاموس"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the phrase book"
+          }
+        }
+      }
+    },
+    "source.server" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من الخادم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the server"
+          }
+        }
+      }
+    },
+    "start.broadcast" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ البث"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start broadcast"
+          }
+        }
+      }
+    },
+    "start.how_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعد البدء"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After you start"
+          }
+        }
+      }
+    },
+    "start.no_t_v" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم تربط تلفزيونًا بعد: ستظهر الترجمة في هذا التطبيق فقط."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No TV connected yet: translations will only show in this app."
+          }
+        }
+      }
+    },
+    "start.preset_bottom" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسفل الشاشة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom of screen"
+          }
+        }
+      }
+    },
+    "start.preset_low" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضيق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Narrower"
+          }
+        }
+      }
+    },
+    "start.region_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حرّك المربع ليغطي الترجمة الإنجليزية فقط. كلما صغر كان أسرع وأدق. يمكن تعديله أثناء اللعب."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the box over the English subtitles only. Smaller is faster and more accurate. You can change it while playing."
+          }
+        }
+      }
+    },
+    "start.region_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مكان الترجمة في اللعبة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where the game shows subtitles"
+          }
+        }
+      }
+    },
+    "start.step_broadcast" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط «ابدأ البث» ثم «بدء البث» في نافذة النظام."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Start broadcast, then Start Broadcast in the system window."
+          }
+        }
+      }
+    },
+    "start.step_play" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العب على التلفزيون كالمعتاد؛ تظهر الترجمة العربية فوق الإنجليزية."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play on the TV as usual; Arabic appears over the English."
+          }
+        }
+      }
+    },
+    "start.step_switch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ارجع إلى تطبيق PS Remote Play واترك اللعبة ظاهرة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go back to PS Remote Play and leave the game showing."
+          }
+        }
+      }
+    },
+    "start.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أوقف البث"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop broadcast"
+          }
+        }
+      }
+    },
     "status.move_closer" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5407,988 +4812,342 @@
         }
       }
     },
-    "tv.address" : {
+    "tab.more" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "العنوان"
+            "value" : "المزيد"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Address"
+            "value" : "More"
           }
         }
       }
     },
-    "tv.code_note" : {
+    "tab.play" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اكتبه مرة واحدة على التلفزيون. يتغير الرمز بعد كل اقتران."
+            "value" : "العب"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Type it once on the TV. The code changes after each pairing."
+            "value" : "Play"
           }
         }
       }
     },
-    "tv.code_title" : {
+    "tv.code_prompt" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رمز الاقتران"
+            "value" : "أدخل الأرقام الستة الظاهرة على «%@»"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pairing Code"
+            "value" : "Enter the 6 digits shown on “%@”"
           }
         }
       }
     },
-    "tv.connected" : {
+    "tv.connect" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "متصل"
+            "value" : "اربط"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connected"
+            "value" : "Connect"
           }
         }
       }
     },
-    "tv.guide.address_1" : {
+    "tv.enter_code" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الجهاز على شبكة الواي فاي نفسها."
+            "value" : "أدخل الرقم"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The device is on the same Wi-Fi."
+            "value" : "Enter code"
           }
         }
       }
     },
-    "tv.guide.address_2" : {
+    "tv.fail_invalid_code" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تظهر الترجمة على الشاشة كاملة، والمتصفح لا يعرض اللعبة."
+            "value" : "هذا ليس رمز تطبيق التلفزيون."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Translations fill the screen; the browser does not show the game."
+            "value" : "That isn't a code from the TV app."
           }
         }
       }
     },
-    "tv.guide.address_text" : {
+    "tv.fail_locked" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "على التلفزيون أو الجهاز اللوحي، افتح المتصفح واكتب:"
+            "value" : "محاولات خاطئة كثيرة. انتظر دقيقة ثم أعد المحاولة."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the TV or tablet, open the browser and type:"
+            "value" : "Too many wrong tries. Wait a minute and try again."
           }
         }
       }
     },
-    "tv.guide.address_title" : {
+    "tv.fail_refused" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح الصفحة في المتصفح"
+            "value" : "الرمز غير صحيح، أو أن التلفزيون لم يعد يعرف هذا الجوال."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open the page in a browser"
+            "value" : "Wrong code, or the TV no longer knows this phone."
           }
         }
       }
     },
-    "tv.guide.back" : {
+    "tv.fail_unreachable" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "السابق"
+            "value" : "تعذّر الوصول إلى التلفزيون. تأكد أن تطبيقه مفتوح وأنكما على الشبكة نفسها."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Back"
+            "value" : "Couldn't reach the TV. Make sure its app is open and you're on the same network."
           }
         }
       }
     },
-    "tv.guide.browser_pair_text" : {
+    "tv.forget" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اكتب آخر أربعة أرقام (الملونة) في صفحة المتصفح."
+            "value" : "إزالة هذا التلفزيون"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Type the last four (colored) digits on the browser page."
+            "value" : "Remove this TV"
           }
         }
       }
     },
-    "tv.guide.choose_text" : {
+    "tv.forget_question" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختر نوع التلفزيون لنعرض لك خطواته."
+            "value" : "إزالة التلفزيون؟ ستحتاج إلى ربطه من جديد."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose your TV to see its steps."
+            "value" : "Remove the TV? You'll need to connect it again."
           }
         }
       }
     },
-    "tv.guide.choose_title" : {
+    "tv.found_name" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ما نوع تلفزيونك؟"
+            "value" : "%@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Which TV do you have?"
+            "value" : "%@"
           }
         }
       }
     },
-    "tv.guide.done_text" : {
+    "tv.install_note" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح الرئيسية وشغّل القراءة، وستظهر الترجمة على التلفزيون. يبقى الربط محفوظًا للمرات القادمة."
+            "value" : "يعمل على أجهزة التلفزيون المزوّدة بنظام Google TV أو Android TV. لم يُجرَّب بعدُ على كل الأنواع: استخدم زر الاختبار للتأكد."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Home and start reading; translations will show on the TV. The link is kept for next time."
+            "value" : "Works on TVs with Google TV or Android TV built in. Not every model has been tried yet: use the test button to check."
           }
         }
       }
     },
-    "tv.guide.done_title" : {
+    "tv.install_step1" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "جاهز!"
+            "value" : "ثبّت تطبيق «مترجم الألعاب» للتلفزيون وافتحه."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All set!"
+            "value" : "Install the Game Translator TV app and open it."
           }
         }
       }
     },
-    "tv.guide.download_1" : {
+    "tv.install_step2" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اكتب العنوان في الخانة واضغط Go."
+            "value" : "اسمح له بالظهور فوق التطبيقات عندما يطلب ذلك."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Type the address and select Go."
+            "value" : "Allow it to appear over other apps when it asks."
           }
         }
       }
     },
-    "tv.guide.download_2" : {
+    "tv.install_step3" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إذا طلب الإذن: اضغط الإعدادات، وفعّل «السماح من هذا المصدر»، ثم ارجع."
+            "value" : "اجعل الجوال والتلفزيون على الشبكة نفسها، ثم امسح الرمز الظاهر على التلفزيون."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If asked: select Settings, turn on “Allow from this source”, then go back."
+            "value" : "Keep the phone and TV on the same network, then scan the code on the TV."
           }
         }
       }
     },
-    "tv.guide.download_3" : {
+    "tv.install_title" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اضغط تثبيت."
+            "value" : "على التلفزيون"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select Install."
+            "value" : "On the TV"
           }
         }
       }
     },
-    "tv.guide.download_note" : {
+    "tv.look_mask" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يظهر خيار السماح؟ ابحث عن «تثبيت التطبيقات غير المعروفة» في إعدادات التلفزيون ← التطبيقات."
+            "value" : "خلفية تغطي الإنجليزية"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No allow option? Look for “Install unknown apps” in the TV's Settings → Apps."
+            "value" : "Cover the English"
           }
         }
       }
     },
-    "tv.guide.download_text" : {
+    "tv.look_original" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح Downloader واكتب هذا العنوان:"
+            "value" : "أظهر الإنجليزية أيضًا"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Downloader and type this address:"
+            "value" : "Show English too"
           }
         }
       }
     },
-    "tv.guide.download_title" : {
+    "tv.look_size" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نزّل تطبيق التلفزيون"
+            "value" : "حجم الخط"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Download the TV app"
-          }
-        }
-      }
-    },
-    "tv.guide.finish" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تم"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Done"
-          }
-        }
-      }
-    },
-    "tv.guide.install_1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "على التلفزيون افتح Google Play."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On the TV, open Google Play."
-          }
-        }
-      }
-    },
-    "tv.guide.install_2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ابحث عن Downloader (من AFTVnews)."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search for Downloader (by AFTVnews)."
-          }
-        }
-      }
-    },
-    "tv.guide.install_3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اضغط تثبيت."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select Install."
-          }
-        }
-      }
-    },
-    "tv.guide.install_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تطبيق مجاني ننزّل به تطبيق الترجمة على التلفزيون."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A free app used to download the translation app onto your TV."
-          }
-        }
-      }
-    },
-    "tv.guide.install_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ثبّت Downloader"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Install Downloader"
-          }
-        }
-      }
-    },
-    "tv.guide.next" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "التالي"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Next"
-          }
-        }
-      }
-    },
-    "tv.guide.open_1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح التطبيق من قائمة التطبيقات."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open the app from your apps list."
-          }
-        }
-      }
-    },
-    "tv.guide.open_2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "عندما يطلب، اسمح له بالظهور فوق التطبيقات."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When asked, allow it to display over other apps."
-          }
-        }
-      }
-    },
-    "tv.guide.open_note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "هذا الإذن هو ما يسمح بكتابة الترجمة فوق اللعبة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This permission is what lets the translation appear over the game."
-          }
-        }
-      }
-    },
-    "tv.guide.open_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسمه «مترجم الألعاب للتلفزيون»."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It's called “Game Translator TV”."
-          }
-        }
-      }
-    },
-    "tv.guide.open_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "افتح التطبيق على التلفزيون"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open the app on the TV"
-          }
-        }
-      }
-    },
-    "tv.guide.pair_note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا يتصل؟ تأكد أن الجوال والتلفزيون على شبكة الواي فاي نفسها، وأنها ليست شبكة ضيوف."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not connecting? Make sure the phone and TV are on the same Wi-Fi, and it isn't a guest network."
-          }
-        }
-      }
-    },
-    "tv.guide.pair_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اكتب الرمز كاملًا في تطبيق التلفزيون. أبقِ هذه الشاشة مفتوحة حتى يتصل."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type the full code into the TV app. Keep this screen open until it connects."
-          }
-        }
-      }
-    },
-    "tv.guide.pair_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اكتب رمز الاقتران"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter the pairing code"
-          }
-        }
-      }
-    },
-    "tv.guide.paired" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تم الربط بالتلفزيون"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connected to the TV"
-          }
-        }
-      }
-    },
-    "tv.guide.soon_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نجهّز تطبيق هذا التلفزيون. حتى ذلك الحين اعرض الترجمة في متصفحه أو على جهاز لوحي بجانبك."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "We're preparing the app for this TV. Meanwhile, show translations in its browser or on a tablet next to you."
-          }
-        }
-      }
-    },
-    "tv.guide.soon_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "قريبًا"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coming soon"
-          }
-        }
-      }
-    },
-    "tv.guide.start" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ابدأ خطوة بخطوة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start step by step"
-          }
-        }
-      }
-    },
-    "tv.guide.start_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "خطوات قصيرة تثبّت فيها تطبيق التلفزيون وتربطه بجوالك، لتظهر الترجمة فوق اللعبة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A few short steps to install the TV app and link it to your phone, so translations appear over the game."
-          }
-        }
-      }
-    },
-    "tv.guide.start_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اربط تلفزيونك"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connect your TV"
-          }
-        }
-      }
-    },
-    "tv.guide.step" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الخطوة %lld من %lld"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Step %lld of %lld"
-          }
-        }
-      }
-    },
-    "tv.guide.test_1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "انتقل على التلفزيون إلى منفذ HDMI الخاص بجهاز اللعب."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On the TV, switch to the HDMI input of your game console."
-          }
-        }
-      }
-    },
-    "tv.guide.test_2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "غيّر مكان الترجمة وحجمها من شاشة التلفزيون في التطبيق."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Change the position and size from the TV screen in the app."
-          }
-        }
-      }
-    },
-    "tv.guide.test_text" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اعرض سطر تجربة لترى مكان الترجمة وحجمها."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show a test line to see where and how big the translation appears."
-          }
-        }
-      }
-    },
-    "tv.guide.test_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "جرّب الترجمة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try it"
-          }
-        }
-      }
-    },
-    "tv.guide.use_browser" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "استخدم المتصفح"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use the browser"
-          }
-        }
-      }
-    },
-    "tv.intro" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اقرأ الترجمة على شاشة التلفزيون فوق اللعبة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Read translations on your TV, over the game."
-          }
-        }
-      }
-    },
-    "tv.kind_android" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Google TV و Android TV"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Google TV and Android TV"
-          }
-        }
-      }
-    },
-    "tv.kind_android_detail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "فوق اللعبة مباشرة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Directly over the game"
-          }
-        }
-      }
-    },
-    "tv.kind_browser" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تلفزيون آخر أو جهاز لوحي"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Another TV or a Tablet"
-          }
-        }
-      }
-    },
-    "tv.kind_browser_detail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الترجمة في المتصفح، على شاشة كاملة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Translations in a browser, full screen"
-          }
-        }
-      }
-    },
-    "tv.kind_input_note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يختلف الدعم بين الطرازات. إن لم تظهر صورة اللعبة فاستخدم المتصفح على شاشة ثانية."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support varies by model. If the game's picture does not appear, use a browser on a second screen."
-          }
-        }
-      }
-    },
-    "tv.kind_lg" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LG"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LG"
-          }
-        }
-      }
-    },
-    "tv.kind_lg_detail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يعرض منفذ اللعبة والترجمة فوقه (تجريبي)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shows the game's input with text on top (experimental)"
-          }
-        }
-      }
-    },
-    "tv.kind_samsung" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Samsung"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Samsung"
-          }
-        }
-      }
-    },
-    "tv.kind_samsung_detail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يعرض منفذ اللعبة والترجمة فوقه"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shows the game's input with text on top"
-          }
-        }
-      }
-    },
-    "tv.look_note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الأعلى أفضل غالبًا: إن ظهرت الترجمة داخل مربع القراءة فستقرؤها الكاميرا."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Top is usually better: if the translation appears inside the reading box, the camera reads it."
+            "value" : "Text size"
           }
         }
       }
@@ -6405,24 +5164,75 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "How It Looks on the TV"
+            "value" : "Subtitle look on the TV"
           }
         }
       }
     },
-    "tv.not_connected" : {
+    "tv.mask_band" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "غير متصل"
+            "value" : "شريط بعرض الشاشة"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not connected"
+            "value" : "Full-width band"
+          }
+        }
+      }
+    },
+    "tv.mask_fitted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مربع على قدر النص"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Box fitted to the text"
+          }
+        }
+      }
+    },
+    "tv.mask_none" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدون خلفية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No background"
+          }
+        }
+      }
+    },
+    "tv.pair_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الربط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect"
           }
         }
       }
@@ -6433,132 +5243,64 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تلفزيوناتك"
+            "value" : "التلفزيون"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your TVs"
+            "value" : "TV"
           }
         }
       }
     },
-    "tv.position" : {
+    "tv.pairing" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مكان الترجمة"
+            "value" : "يربط…"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Position"
+            "value" : "Connecting…"
           }
         }
       }
     },
-    "tv.position_bottom" : {
+    "tv.scan" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أسفل الشاشة"
+            "value" : "امسح الرمز على التلفزيون"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bottom"
+            "value" : "Scan the code on the TV"
           }
         }
       }
     },
-    "tv.position_top" : {
+    "tv.searching" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أعلى الشاشة"
+            "value" : "يبحث عن التلفزيون على الشبكة…"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Top"
-          }
-        }
-      }
-    },
-    "tv.remove" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إزالة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove"
-          }
-        }
-      }
-    },
-    "tv.send" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أرسل الترجمة إلى التلفزيون"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send Translations to TV"
-          }
-        }
-      }
-    },
-    "tv.send_note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الهاتف والتلفزيون على الشبكة نفسها، وأبقِ التطبيق مفتوحًا. يُرسل النص فقط، داخل شبكتك."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use the same network for both, and keep the app open. Only text is sent, inside your network."
-          }
-        }
-      }
-    },
-    "tv.setup_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "كيف أعدّ التلفزيون؟"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set Up Your TV"
+            "value" : "Looking for the TV on your network…"
           }
         }
       }
@@ -6580,70 +5322,70 @@
         }
       }
     },
-    "tv.starting" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يبدأ الاتصال…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starting…"
-          }
-        }
-      }
-    },
     "tv.test" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "جرّب على التلفزيون"
+            "value" : "اختبار على التلفزيون"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Test on TV"
+            "value" : "Test on the TV"
           }
         }
       }
     },
-    "tv.title" : {
+    "tv.test_line" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "التلفزيون"
+            "value" : "مرحبًا! إن ظهر هذا النص فوق اللعبة فالتلفزيون جاهز."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "TV"
+            "value" : "Hello! If this shows over the game, the TV is ready."
           }
         }
       }
     },
-    "tv.waiting" : {
+    "tv.test_note" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "بانتظار التلفزيون"
+            "value" : "حوّل التلفزيون إلى مدخل البلايستيشن (HDMI) ثم اضغط «اختبار». إن ظهر النص فوق صورة اللعبة فالتلفزيون يدعم الترجمة فوق اللعب."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waiting for a TV"
+            "value" : "Switch the TV to the PlayStation input (HDMI), then tap Test. If the text appears over the game picture, your TV supports it."
+          }
+        }
+      }
+    },
+    "tv.test_shown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وصل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delivered"
           }
         }
       }

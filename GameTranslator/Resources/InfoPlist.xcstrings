@@ -58,13 +58,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لإرسال الترجمة إلى التلفزيون على شبكتك."
+            "value" : "لإيجاد تطبيق التلفزيون على شبكتك وإرسال الترجمة إليه مباشرة."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To send translations to a TV on your network."
+            "value" : "To find the TV app on your network and send translations straight to it."
           }
         }
       }

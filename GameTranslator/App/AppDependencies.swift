@@ -37,10 +37,7 @@ final class AppDependencies {
             activity: SystemLiveActivityController(), notifications: notifications, history: history,
             isAppActive: { UIApplication.shared.applicationState == .active }
         )
-        tvLink = TVLink(
-            server: TVServer(page: Self.receiverPage), addresses: SystemLocalAddress(),
-            keys: KeychainKeyStore(account: "pairedTVs"), settings: settings
-        )
+        tvLink = TVLink(store: AppGroupPairedTVStore(), settings: settings, channel: LiveChannel.appGroup())
         notificationTaps = NotificationTapHandler { AppRouter.shared.open(.live) }
         // Both must be in place before launch finishes, or a tap that started the app is lost.
         UNUserNotificationCenter.current().delegate = notificationTaps
@@ -55,10 +52,6 @@ final class AppDependencies {
         }
         #endif
         return broadcast
-    }
-
-    private static var receiverPage: Data {
-        Bundle.main.url(forResource: "TVReceiver", withExtension: "html").flatMap { try? Data(contentsOf: $0) } ?? Data()
     }
 
     private static var supportsScreenCapture: Bool {
@@ -97,28 +90,16 @@ final class AppDependencies {
         TranslationResultViewModel(result: result, photos: photos)
     }
 
-    /// Whether the broadcast sends to the TV through the server.
-    var remotePlaySendsToTV: Bool {
-        get { settings.load().remotePlay.sendsToTV }
-        set {
-            var current = settings.load()
-            current.remotePlay.sendsToTV = newValue
-            settings.save(current)
-        }
-    }
-
-    func makeRemotePlayGuideViewModel() -> RemotePlayGuideViewModel {
+    func makePlayHomeViewModel() -> PlayHomeViewModel {
         let live = liveViewModel
-        return RemotePlayGuideViewModel(
-            links: SubGGClient(), settings: settings,
-            lineCount: { live.lines.count }, isBroadcasting: { live.isRunning }
+        return PlayHomeViewModel(
+            tv: tvLink, settings: settings, languages: translationService, isBroadcastRunning: { live.isRunning }
         )
     }
 
-    /// For the readiness card, which reads it when shown.
-    var usesEnhancedTranslation: Bool { settings.load().server.isEnabled }
-
-    func makeTVViewModel() -> TVViewModel { TVViewModel(link: tvLink, store: settings) }
+    func makeTVSetupViewModel() -> TVSetupViewModel {
+        TVSetupViewModel(link: tvLink, discovery: BonjourTVDiscovery(), settings: settings)
+    }
 
     func makeSettingsViewModel() -> SettingsViewModel {
         SettingsViewModel(

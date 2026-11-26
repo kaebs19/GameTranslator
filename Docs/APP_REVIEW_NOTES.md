@@ -34,7 +34,7 @@ Replace every `<...>` first.
 
 Privacy policy: https://subgg.app/privacy/
 
-**TV display.** *TV* tab, off by default. When on and the app is open, the app listens on the local network (port 8787) and sends translated text, as plain HTTP and only to TVs the user paired with a code shown on this screen. No images, no internet. To try it without a TV: turn it on, open the address shown under *Another TV or a Tablet* in a browser on the same Wi-Fi, type the last four digits of the code, then tap *Test on TV*.
+**TV display.** *Play* tab → *Connect your TV*. Nothing is sent until the user pairs a TV running our Android TV companion app (pairing by the QR code or 6 digits it shows). The phone then connects to that TV directly over the local network (TCP port 47810, Bonjour `_gtsub._tcp`) and sends only translated subtitle text and its position. No images or video, nothing over the internet. During Remote Play the broadcast extension reads only the subtitle area the user set and sends the text to the TV; nothing is recorded or uploaded.
 
 **Background modes**
 

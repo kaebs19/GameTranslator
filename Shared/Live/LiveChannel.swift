@@ -21,6 +21,7 @@ nonisolated struct LiveChannel: Sendable {
     private var inbox: URL { directory.appending(path: "Inbox", directoryHint: .isDirectory) }
     private var controlURL: URL { directory.appending(path: "control.json") }
     private var statusURL: URL { directory.appending(path: "status.json") }
+    private var reportURL: URL { directory.appending(path: "remote-play.json") }
 
     // MARK: Batches
 
@@ -68,6 +69,10 @@ nonisolated struct LiveChannel: Sendable {
     func write(_ status: LiveStatus) throws { try write(status, to: statusURL) }
 
     func status() -> LiveStatus? { read(LiveStatus.self, from: statusURL) }
+
+    func write(_ report: RemotePlayReport) throws { try write(report, to: reportURL) }
+
+    func report() -> RemotePlayReport? { read(RemotePlayReport.self, from: reportURL) }
 
     func write(_ control: LiveControl) throws { try write(control, to: controlURL) }
 

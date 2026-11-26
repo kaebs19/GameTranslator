@@ -85,6 +85,16 @@ final class LiveViewModel {
         retryTranslation()
     }
 
+    /// This screen is for a game on the phone: a broadcast started from here reads the whole screen,
+    /// not a subtitle region for the TV. A broadcast already running keeps the mode it started with.
+    func prepareForPhoneGame() {
+        guard !isRunning else { return }
+        var current = settings.load()
+        guard current.remotePlay.sendsToTV else { return }
+        current.remotePlay.sendsToTV = false
+        settings.save(current)
+    }
+
     func settingsDidClose() {
         feed.settingsDidChange()
         captureError = nil

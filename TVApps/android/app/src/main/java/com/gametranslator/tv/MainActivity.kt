@@ -3,229 +3,184 @@ package com.gametranslator.tv
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
-import android.view.KeyEvent
 import android.view.View
-import android.widget.GridLayout
+import android.widget.Button
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
-import kotlin.concurrent.thread
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.EncodeHintType
+import com.google.zxing.qrcode.QRCodeWriter
 
-/** Pairing, the overlay permission, then start and stop. */
+/**
+ * The TV's own screen: permission, pairing code, test, and calibration. Opened once to set up;
+ * afterwards the service keeps running while the user plays on the HDMI input.
+ */
 class MainActivity : Activity() {
-    private enum class Screen { PAIR, PERMISSION, READY }
-
-    private var screen: Screen? = null
-    private var digits = ""
-    private var isPairing = false
-    private var digitsLabel: TextView? = null
-    private var message: TextView? = null
-    /** The TV has no settings page for the permission. */
-    private var needsComputer = false
+    private lateinit var status: TextView
+    private lateinit var phone: TextView
+    private lateinit var qr: ImageView
+    private lateinit var pin: TextView
+    private lateinit var address: TextView
+    private lateinit var permission: Button
+    private lateinit var calibrationLabel: TextView
+    private var shownQr: String? = null
+    private val observer: (TVState.Snapshot) -> Unit = ::render
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        refresh()
+        setContentView(buildLayout())
     }
 
     override fun onResume() {
         super.onResume()
-        OverlayService.onStateChange = { refresh() }
-        refresh()
+        OverlayService.start(this)
+        OverlayService.instance?.refreshOverlay()
+        TVState.observe(observer)
+        permission.visibility = if (Settings.canDrawOverlays(this)) View.GONE else View.VISIBLE
+        if (!Settings.canDrawOverlays(this)) permission.requestFocus()
+        renderCalibration()
     }
 
     override fun onPause() {
-        OverlayService.onStateChange = null
+        TVState.stopObserving(observer)
         super.onPause()
     }
 
-    private fun refresh() {
-        val next = when {
-            Phone.load(this) == null -> Screen.PAIR
-            !Settings.canDrawOverlays(this) -> Screen.PERMISSION
-            else -> Screen.READY
-        }
-        // Typed digits and focus survive unless the screen really changes.
-        if (next == screen && next == Screen.PAIR) return
-        screen = next
-        setContentView(
-            when (next) {
-                Screen.PAIR -> pairScreen()
-                Screen.PERMISSION -> permissionScreen()
-                Screen.READY -> readyScreen()
-            }
+    private fun render(snapshot: TVState.Snapshot) {
+        status.text = getString(
+            when {
+                snapshot.failed -> R.string.status_failed
+                !Settings.canDrawOverlays(this) -> R.string.status_needs_permission
+                snapshot.isRunning -> R.string.status_ready
+                else -> R.string.status_starting
+            },
         )
-    }
-
-    private fun column(build: LinearLayout.() -> Unit) = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
-        gravity = Gravity.CENTER
-        setPadding(dp(48), dp(24), dp(48), dp(24))
-        build()
-    }
-
-    private fun LinearLayout.addSpaced(view: View, width: Int = LinearLayout.LayoutParams.WRAP_CONTENT) {
-        addView(view, LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-            setMargins(0, dp(6), 0, dp(6))
-        })
-    }
-
-    // Pairing
-
-    private fun pairScreen() = column {
-        addSpaced(label(28f, text = getString(R.string.app_name)))
-        addSpaced(label(18f, Palette.secondary, getString(R.string.pair_help)))
-        digitsLabel = label(36f, Palette.accent).apply {
-            letterSpacing = 0.12f
-            textDirection = View.TEXT_DIRECTION_LTR
-        }.also { addSpaced(it) }
-        message = label(18f, Palette.warning).also { addSpaced(it) }
-        addSpaced(keypad())
-        drawDigits()
-    }
-
-    private fun keypad() = GridLayout(this).apply {
-        columnCount = 3
-        layoutDirection = View.LAYOUT_DIRECTION_LTR
-        for (key in listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫")) {
-            val view = if (key == "⌫") button(getString(R.string.delete), ::deleteDigit) else button(key) { addDigit(key) }
-            if (key.isEmpty()) view.visibility = View.INVISIBLE
-            if (key == "1") view.post { view.requestFocus() }
-            addView(view, GridLayout.LayoutParams().apply {
-                width = dp(96)
-                height = dp(48)
-                setMargins(dp(4), dp(4), dp(4), dp(4))
-            })
+        phone.text = snapshot.phone?.let { getString(R.string.phone_connected, it) } ?: getString(R.string.phone_none)
+        pin.text = snapshot.pin.chunked(3).joinToString(" ")
+        address.text = snapshot.address?.let { getString(R.string.address, it) } ?: getString(R.string.no_network)
+        if (snapshot.qr != shownQr) {
+            shownQr = snapshot.qr
+            qr.setImageBitmap(snapshot.qr.takeIf { it.isNotEmpty() }?.let { qrBitmap(it, 420) })
         }
     }
 
-    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        if (screen == Screen.PAIR) {
-            if (keyCode in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9) {
-                addDigit((keyCode - KeyEvent.KEYCODE_0).toString())
-                return true
-            }
-            if (keyCode == KeyEvent.KEYCODE_DEL || (keyCode == KeyEvent.KEYCODE_BACK && digits.isNotEmpty())) {
-                deleteDigit()
-                return true
-            }
-        }
-        return super.onKeyDown(keyCode, event)
-    }
+    // MARK: Actions
 
-    private fun addDigit(digit: String) {
-        if (isPairing) return
-        if (digits.isEmpty()) message?.text = ""
-        val length = PairingCode.length((digits + digit).first()) ?: return
-        digits += digit
-        drawDigits()
-        if (digits.length == length) submit()
-    }
-
-    private fun deleteDigit() {
-        if (isPairing) return
-        digits = digits.dropLast(1)
-        drawDigits()
-    }
-
-    private fun drawDigits() {
-        digitsLabel?.text = digits.padEnd(minOf(PairingCode.length(digits.firstOrNull()) ?: 10, 10), '–')
-    }
-
-    private fun submit() {
-        val isServer = PairingCode.isServerCode(digits)
-        val code = if (isServer) null else PairingCode.decode(digits) ?: return failed(R.string.pair_wrong)
-        val typed = digits
-        isPairing = true
-        message?.setText(R.string.pair_connecting)
-        thread {
-            try {
-                val phone = if (code == null) Phone.pairWithServer(typed) else Phone.pair(code)
-                runOnUiThread { paired(phone) }
-            } catch (failure: Phone.PairingFailed) {
-                val text = when (failure.error) {
-                    Phone.PairingError.WRONG -> R.string.pair_wrong
-                    Phone.PairingError.LOCKED -> R.string.pair_locked
-                    Phone.PairingError.UNREACHABLE -> R.string.pair_unreachable
-                }
-                runOnUiThread { failed(text) }
-            }
-        }
-    }
-
-    private fun failed(text: Int) {
-        isPairing = false
-        digits = ""
-        drawDigits()
-        message?.setText(text)
-    }
-
-    private fun paired(phone: Phone) {
-        isPairing = false
-        digits = ""
-        Phone.save(applicationContext, phone)
-        if (isDestroyed) return
-        if (Settings.canDrawOverlays(this)) OverlayService.start(this)
-        refresh()
-    }
-
-    // Permission
-
-    private fun permissionScreen() = column {
-        addSpaced(label(28f, text = getString(R.string.app_name)))
-        val text = if (needsComputer) getString(R.string.permission_manual, ADB_COMMAND) else getString(R.string.permission_help)
-        addSpaced(label(20f, Palette.secondary, text))
-        addSpaced(button(getString(R.string.permission_button), ::openPermission).focused(), dp(320))
-        addSpaced(button(getString(R.string.pair_again), ::pairAgain), dp(320))
-    }
-
-    private fun openPermission() {
+    private fun askForOverlay() {
         val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
         try {
             startActivity(intent)
         } catch (_: ActivityNotFoundException) {
-            needsComputer = true
-            refresh()
+            // Some TVs hide this screen; the README gives the one adb command that grants it.
+            status.text = getString(R.string.permission_hidden)
         }
     }
 
-    // Ready
-
-    private fun readyScreen() = column {
-        val isRunning = OverlayService.isRunning
-        addSpaced(label(28f, text = getString(R.string.app_name)))
-        if (isRunning) {
-            val isConnected = OverlayService.isConnected
-            addSpaced(
-                label(
-                    20f, if (isConnected) Palette.success else Palette.warning,
-                    getString(if (isConnected) R.string.state_connected else R.string.state_waiting),
-                )
-            )
-        }
-        addSpaced(label(18f, Palette.secondary, getString(R.string.ready_help)))
-        if (isRunning) {
-            addSpaced(button(getString(R.string.close)) { moveTaskToBack(true) }.focused(), dp(320))
-            addSpaced(button(getString(R.string.test)) { OverlayService.start(context, isTest = true) }, dp(320))
-            addSpaced(button(getString(R.string.stop)) { OverlayService.stop(context) }, dp(320))
-        } else {
-            addSpaced(button(getString(R.string.start)) { OverlayService.start(context) }.focused(), dp(320))
-        }
-        addSpaced(button(getString(R.string.pair_again), ::pairAgain), dp(320))
+    private fun changeCalibration(change: (Calibration) -> Calibration) {
+        val next = change(CalibrationStore.load(this))
+        OverlayService.instance?.setCalibration(next) ?: CalibrationStore.save(this, next)
+        OverlayService.instance?.showTest(getString(R.string.test_line))
+        renderCalibration()
     }
 
-    private fun pairAgain() {
-        OverlayService.stop(this)
-        Phone.forget(this)
-        refresh()
+    private fun renderCalibration() {
+        val calibration = CalibrationStore.load(this)
+        calibrationLabel.text = getString(
+            R.string.calibration_value, (calibration.overscan * 100).toInt(), (calibration.offsetY * 100).toInt(),
+        )
     }
 
-    private fun View.focused(): View = apply { post { requestFocus() } }
+    // MARK: Layout
 
-    private companion object {
-        const val ADB_COMMAND = "adb shell appops set com.gametranslator.tv SYSTEM_ALERT_WINDOW allow"
+    private fun buildLayout(): View {
+        val accent = Color.rgb(154, 140, 255)
+        val left = column().apply {
+            addView(text(getString(R.string.app_name), 34f, bold = true))
+            addView(text(getString(R.string.tagline), 18f, color = SECONDARY).apply { setPadding(0, 8, 0, 24) })
+            status = text("", 20f).also(::addView)
+            phone = text("", 18f, color = SECONDARY).apply { setPadding(0, 6, 0, 18) }.also(::addView)
+            permission = button(getString(R.string.allow_overlay)) { askForOverlay() }.also(::addView)
+            addView(button(getString(R.string.test)) { OverlayService.instance?.showTest(getString(R.string.test_line)) })
+            addView(text(getString(R.string.test_hint), 15f, color = SECONDARY).apply { setPadding(0, 4, 0, 18) })
+            addView(text(getString(R.string.calibration), 18f, bold = true))
+            calibrationLabel = text("", 15f, color = SECONDARY).also(::addView)
+            addView(row(
+                button(getString(R.string.bigger)) { changeCalibration { it.withOverscan(0.01) } },
+                button(getString(R.string.smaller)) { changeCalibration { it.withOverscan(-0.01) } },
+            ))
+            addView(row(
+                button(getString(R.string.up)) { changeCalibration { it.withOffset(-0.01) } },
+                button(getString(R.string.down)) { changeCalibration { it.withOffset(0.01) } },
+            ))
+            addView(button(getString(R.string.forget)) { OverlayService.instance?.forgetPhones() })
+        }
+        val right = column().apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            addView(text(getString(R.string.scan), 20f, bold = true).apply { gravity = Gravity.CENTER })
+            qr = ImageView(this@MainActivity).apply {
+                background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = 24f }
+                setPadding(20, 20, 20, 20)
+            }
+            addView(qr, LinearLayout.LayoutParams(440, 440).apply { topMargin = 16; bottomMargin = 16 })
+            addView(text(getString(R.string.or_code), 16f, color = SECONDARY).apply { gravity = Gravity.CENTER })
+            pin = text("", 48f, bold = true, color = accent).apply {
+                gravity = Gravity.CENTER
+                typeface = Typeface.MONOSPACE
+                textDirection = View.TEXT_DIRECTION_LTR
+            }.also(::addView)
+            address = text("", 15f, color = SECONDARY).apply { gravity = Gravity.CENTER }.also(::addView)
+        }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(64, 48, 64, 48)
+            addView(left, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.2f))
+            addView(right, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        }
+        return ScrollView(this).apply {
+            setBackgroundColor(Color.rgb(10, 16, 32))
+            addView(content)
+        }
+    }
+
+    private fun column() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+
+    private fun row(vararg views: View) = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        views.forEach { addView(it, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)) }
+    }
+
+    private fun text(value: String, size: Float, bold: Boolean = false, color: Int = Color.WHITE) =
+        TextView(this).apply {
+            text = value
+            textSize = size
+            setTextColor(color)
+            if (bold) setTypeface(typeface, Typeface.BOLD)
+        }
+
+    private fun button(title: String, action: () -> Unit) = Button(this).apply {
+        text = title
+        isAllCaps = false
+        textSize = 17f
+        setOnClickListener { action() }
+    }
+
+    companion object {
+        private val SECONDARY = Color.rgb(167, 177, 207)
+
+        fun qrBitmap(text: String, size: Int): Bitmap {
+            val matrix = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, size, size, mapOf(EncodeHintType.MARGIN to 1))
+            val pixels = IntArray(size * size) { if (matrix[it % size, it / size]) Color.BLACK else Color.WHITE }
+            return Bitmap.createBitmap(pixels, size, size, Bitmap.Config.RGB_565)
+        }
     }
 }

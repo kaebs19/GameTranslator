@@ -12,6 +12,7 @@ struct LiveScreen: View {
                 .navigationTitle(Text(.liveTitle))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbar }
+                .onAppear(perform: viewModel.prepareForPhoneGame)
                 .confirmationDialog(Text(.liveClearQuestion), isPresented: $confirmsClear, titleVisibility: .visible) {
                     AppButton(.liveClear, role: .destructive) {
                         Task { await viewModel.clear() }

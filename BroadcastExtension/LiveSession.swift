@@ -5,6 +5,7 @@ import os
 import ReplayKit
 
 /// One broadcast: throttles frames, processes them one at a time and publishes new lines.
+/// Started for remote play, it reads only the subtitle region and sends Arabic to the TV (`SubtitleSession`).
 /// `@unchecked`: the gate is behind a lock; everything else mutable is only used on `queue`.
 final class LiveSession: @unchecked Sendable {
     private enum Limits {
@@ -18,8 +19,8 @@ final class LiveSession: @unchecked Sendable {
     private let channel: LiveChannel
     private let settings = UserDefaultsSettingsStore()
     private let processor: LiveFrameProcessor
-    /// Used instead of `processor` while remote play sends to the TV.
-    private let relay: TVRelay
+    /// Used instead of `processor` when the broadcast was started for remote play.
+    private var subtitles: SubtitleSession?
     private let queue = DispatchQueue(label: "live.ocr", qos: .utility)
     private let gate = OSAllocatedUnfairLock(initialState: FrameGate(interval: 1))
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "BroadcastExtension", category: "live")
@@ -35,18 +36,34 @@ final class LiveSession: @unchecked Sendable {
         processor = LiveFrameProcessor {
             try recognizer.recognize($0, orientation: $1, language: $2)
         }
-        // Subtitles are clean digital text on a small crop, so the careful reader fits in memory.
+        guard settings.load().remotePlay.sendsToTV else { return }
+        let fast = recognizer
         let careful = OCRService(mode: .accurate)
-        let client = SubGGClient()
-        relay = TVRelay(
-            recognize: { try careful.recognize($0, orientation: $1, language: $2) },
-            send: { texts in
-                let current = UserDefaultsSettingsStore().load()
-                _ = try? await client.translateForTV(
-                    texts, pair: current.pair, style: current.server.style, context: [], look: TVLook(current.tv)
-                )
+        let server = SubGGClient()
+        let store = UserDefaultsSettingsStore()
+        let serverStyle = store.load().server.style
+        var viaServer: SubtitleTranslator.Translate?
+        if store.load().server.isEnabled {
+            viaServer = { @Sendable texts, pair in try await server.translate(texts, pair: pair, style: serverStyle, context: []) }
+        }
+        subtitles = SubtitleSession(
+            queue: queue,
+            reader: SubtitleReader(
+                fast: { try fast.recognize($0, orientation: $1, language: $2) },
+                careful: { try careful.recognize($0, orientation: $1, language: $2) }
+            ),
+            translator: SubtitleTranslator(
+                phrases: .bundled, memory: TranslationCache(), device: SubtitleTranslator.systemDevice(),
+                server: viaServer
+            ),
+            settings: store, pairs: AppGroupPairedTVStore(),
+            report: { [channel] in
+                try? channel.write($0)
+                DarwinNotification.post(DarwinNotification.liveUpdate)
             }
         )
+        // Subtitles should reach the TV within a frame or two; a busy reader skips frames instead of queueing them.
+        gate.withLock { $0.interval = 1.0 / 15 }
     }
 
     // MARK: Lifecycle
@@ -56,6 +73,7 @@ final class LiveSession: @unchecked Sendable {
             // Text from an earlier broadcast that the app never read is out of date.
             channel.removeAllBatches()
             resumeControl()
+            subtitles?.start()
             beat()
             let timer = DispatchSource.makeTimerSource(queue: queue)
             timer.schedule(deadline: .now() + LiveStatus.heartbeatInterval, repeating: LiveStatus.heartbeatInterval)
@@ -71,6 +89,7 @@ final class LiveSession: @unchecked Sendable {
         queue.sync {
             heartbeat?.cancel()
             heartbeat = nil
+            subtitles?.finish()
             writeStatus(isRunning: false)
             logger.info("Broadcast finished. Peak memory \(self.peakMemory, format: .fixed(precision: 1), privacy: .public) MB, frames skipped for memory \(self.skippedForMemory, privacy: .public)")
         }
@@ -103,14 +122,41 @@ final class LiveSession: @unchecked Sendable {
     func handle(_ sampleBuffer: CMSampleBuffer) {
         let now = ProcessInfo.processInfo.systemUptime
         guard gate.withLock({ $0.begin(at: now) }) else { return }
+        let orientation = Self.orientation(of: sampleBuffer)
+        if let subtitles {
+            return handleSubtitles(sampleBuffer, orientation: orientation, session: subtitles)
+        }
         // Copied small right away so the large system buffer is released immediately.
         guard let frame = Self.downscaledFrame(from: sampleBuffer) else {
             gate.withLock { $0.end() }
             return
         }
-        let orientation = Self.orientation(of: sampleBuffer)
         queue.async { [self] in
             autoreleasepool { process(frame, orientation: orientation) }
+            gate.withLock { $0.end() }
+        }
+    }
+
+    /// Only the subtitle region is copied; while one frame is being read, newer ones are skipped,
+    /// so the next one read is always the newest.
+    private func handleSubtitles(_ sampleBuffer: CMSampleBuffer, orientation: CGImagePropertyOrientation, session: SubtitleSession) {
+        let region = settings.load().remotePlay.region
+        guard let buffer = CMSampleBufferGetImageBuffer(sampleBuffer),
+              let (crop, screen) = SubtitleReader.crop(buffer, orientation: orientation, region: region) else {
+            gate.withLock { $0.end() }
+            return
+        }
+        queue.async { [self] in
+            autoreleasepool {
+                let control = channel.control()
+                if control.generation != generation {
+                    generation = control.generation
+                    session.reset()
+                }
+                if !control.isPaused, (logMemory() ?? 0) < Limits.memoryMegabytes {
+                    session.handle(crop, screen: screen, orientation: orientation)
+                }
+            }
             gate.withLock { $0.end() }
         }
     }
@@ -129,15 +175,6 @@ final class LiveSession: @unchecked Sendable {
         }
         do {
             let current = settings.load()
-            // Subtitles change quickly; the TV should follow within half a second.
-            gate.withLock { $0.interval = current.remotePlay.sendsToTV ? 0.5 : 1 }
-            if current.remotePlay.sendsToTV {
-                let lines = try relay.process(
-                    frame, orientation: orientation, region: current.remotePlay.region, language: current.source
-                )
-                if !lines.isEmpty { try publish(lines) }
-                return
-            }
             if case .newLines(let lines) = try processor.process(frame, orientation: orientation, language: current.source) {
                 try publish(lines)
                 if current.live.sendsNotifications { notify() }

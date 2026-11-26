@@ -1,15 +1,18 @@
 import CoreGraphics
 
-/// Playing through a remote-play app on this phone, with translations sent to the TV through the server.
+/// Playing through the official remote-play app on this phone, with translations drawn by the TV app.
 nonisolated struct RemotePlaySettings: Equatable, Sendable {
     /// The broadcast reads only this part of the game picture: where the game shows its subtitles.
     /// Normalized, top-left origin, as the picture is seen upright.
     var region = RemotePlaySettings.subtitles
-    /// On while set up: the broadcast then sends to the TV instead of only to this app.
+    /// On when the broadcast was started for remote play: it then reads only the region and sends to the TV.
+    /// Off for a game on this phone, where the whole screen goes to the transcript.
     var sendsToTV = false
+    /// The user said the console and the remote-play app are set up (step 1 on the home screen).
+    var isConsoleReady = false
 
-    /// Where most games put subtitles.
-    static let subtitles = CGRect(x: 0.1, y: 0.72, width: 0.8, height: 0.22)
+    /// The bottom 30% of the picture, where nearly every game puts subtitles.
+    static let subtitles = CGRect(x: 0.05, y: 0.68, width: 0.9, height: 0.3)
 
     /// Kept usable: not empty, inside the picture.
     static func clamped(_ rect: CGRect) -> CGRect {

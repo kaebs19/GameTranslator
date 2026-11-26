@@ -14,26 +14,6 @@ nonisolated protocol ServerTranslating: Sendable {
     ) async throws -> [String: String]
 }
 
-/// A TV linked through the server.
-nonisolated struct ServerTV: Equatable, Sendable, Identifiable, Decodable {
-    let id: String
-    let name: String?
-    let isConnected: Bool
-}
-
-/// How lines look on the TV, sent with every message.
-nonisolated struct TVLook: Encodable, Equatable, Sendable {
-    var position: String
-    var size: String
-    var showsOriginal: Bool
-
-    init(_ settings: TVSettings) {
-        position = settings.position.rawValue
-        size = settings.textSize.rawValue
-        showsOriginal = settings.showsOriginal
-    }
-}
-
 /// Talks to the server with an anonymous device token, kept in the Keychain shared with the broadcast
 /// extension: both are the same device to the server.
 nonisolated struct SubGGClient: ServerTranslating {
@@ -74,46 +54,14 @@ nonisolated struct SubGGClient: ServerTranslating {
         _ texts: [String], pair: LanguagePair, style: ServerSettings.Style, context: [String]
     ) async throws -> [String: String] {
         let body = TranslateRequest(
-            texts: texts, source: pair.source, target: pair.target, style: style.rawValue, context: Self.context(context), look: nil
+            texts: texts, source: pair.source, target: pair.target, style: style.rawValue, context: Self.context(context)
         )
         let reply: TranslateReply = try await authorized { try await send("v1/translate", body: body, token: $0) }
         return Self.keyed(texts, reply)
     }
 
-    /// Translates what the broadcast read and shows it on the linked TVs in one request.
-    /// An empty list clears the TVs.
-    func translateForTV(
-        _ texts: [String], pair: LanguagePair, style: ServerSettings.Style, context: [String], look: TVLook
-    ) async throws -> [String: String] {
-        let body = TranslateRequest(
-            texts: texts, source: pair.source, target: pair.target, style: style.rawValue, context: Self.context(context), look: look
-        )
-        let reply: TranslateReply = try await authorized { try await send("v1/tv/translate", body: body, token: $0) }
-        return Self.keyed(texts, reply)
-    }
-
-    // MARK: TVs
-
-    /// A code to type on the TV app, valid for a few minutes.
-    func newTVCode() async throws -> String {
-        struct Reply: Decodable { let code: String }
-        let reply: Reply = try await authorized { try await send("v1/tv/links", body: Empty(), token: $0, expect: 201) }
-        return reply.code
-    }
-
-    func tvs() async throws -> [ServerTV] {
-        struct Reply: Decodable { let items: [ServerTV] }
-        let reply: Reply = try await authorized { try await send("v1/tv/links", body: nil as Empty?, token: $0, method: "GET") }
-        return reply.items
-    }
-
-    func removeTV(_ id: String) async throws {
-        let _: Ignored = try await authorized { try await send("v1/tv/links/\(id)", body: nil as Empty?, token: $0, method: "DELETE") }
-    }
-
     // MARK: Requests
 
-    private struct Empty: Codable {}
     private struct Ignored: Decodable {}
 
     private struct TranslateRequest: Encodable {
@@ -122,7 +70,6 @@ nonisolated struct SubGGClient: ServerTranslating {
         let target: String
         let style: String
         let context: [String]
-        let look: TVLook?
     }
 
     private struct TranslateReply: Decodable {

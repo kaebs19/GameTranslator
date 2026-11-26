@@ -6,11 +6,17 @@ android {
 
     defaultConfig {
         applicationId = "com.gametranslator.tv"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "2.0"
     }
 }
 
-dependencies { testImplementation("junit:junit:4.13.2") }
+dependencies {
+    // QR code drawing only; pure Java, no Android dependencies.
+    implementation("com.google.zxing:core:3.5.3")
+    testImplementation("junit:junit:4.13.2")
+    // The real org.json for unit tests (android.jar only has stubs there).
+    testImplementation("org.json:json:20240303")
+}

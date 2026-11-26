@@ -22,14 +22,15 @@ nonisolated struct UserDefaultsSettingsStore: SettingsStoring {
         static let savesHistory = "reading.savesHistory"
         static let usesCloudTranslation = "usesCloudTranslation"
         static let lineCount = "live.lineCount"
-        static let sendsToTV = "tv.isEnabled"
-        static let tvPosition = "tv.position"
-        static let tvTextSize = "tv.textSize"
+        static let tvScale = "tv.scale"
+        static let tvMask = "tv.mask"
+        static let tvMaskOpacity = "tv.maskOpacity"
         static let tvShowsOriginal = "tv.showsOriginal"
         static let usesServer = "server.isEnabled"
         static let serverStyle = "server.style"
         static let remoteRegion = "remotePlay.region"
         static let remoteSendsToTV = "remotePlay.sendsToTV"
+        static let consoleReady = "remotePlay.isConsoleReady"
     }
 
     private let defaults: UserDefaults
@@ -67,16 +68,15 @@ nonisolated struct UserDefaultsSettingsStore: SettingsStoring {
             settings.reading.textSize = value
         }
         if let value = defaults.object(forKey: Key.usesCloudTranslation) as? Bool { settings.usesCloudTranslation = value }
-        if let value = defaults.object(forKey: Key.sendsToTV) as? Bool { settings.tv.isEnabled = value }
-        if let value = defaults.object(forKey: Key.tvShowsOriginal) as? Bool { settings.tv.showsOriginal = value }
-        if let value = defaults.string(forKey: Key.tvPosition).flatMap(TVSettings.Position.init) {
-            settings.tv.position = value
+        if let value = defaults.object(forKey: Key.tvScale) as? Double { settings.tv.style.scale = min(max(value, 0.6), 2) }
+        if let value = defaults.string(forKey: Key.tvMask).flatMap(TVWire.Style.Mask.init) { settings.tv.style.mask = value }
+        if let value = defaults.object(forKey: Key.tvMaskOpacity) as? Double {
+            settings.tv.style.maskOpacity = min(max(value, 0.3), 1)
         }
-        if let value = defaults.string(forKey: Key.tvTextSize).flatMap(ReadingSettings.TextSize.init) {
-            settings.tv.textSize = value
-        }
+        if let value = defaults.object(forKey: Key.tvShowsOriginal) as? Bool { settings.tv.style.showsOriginal = value }
         if let value = defaults.object(forKey: Key.usesServer) as? Bool { settings.server.isEnabled = value }
         if let value = defaults.object(forKey: Key.remoteSendsToTV) as? Bool { settings.remotePlay.sendsToTV = value }
+        if let value = defaults.object(forKey: Key.consoleReady) as? Bool { settings.remotePlay.isConsoleReady = value }
         if let value = defaults.array(forKey: Key.remoteRegion) as? [Double], value.count == 4 {
             settings.remotePlay.region = RemotePlaySettings.clamped(CGRect(x: value[0], y: value[1], width: value[2], height: value[3]))
         }
@@ -100,13 +100,14 @@ nonisolated struct UserDefaultsSettingsStore: SettingsStoring {
         defaults.set(settings.reading.textSize.rawValue, forKey: Key.textSize)
         defaults.set(settings.usesCloudTranslation, forKey: Key.usesCloudTranslation)
         defaults.set(settings.live.lineCount, forKey: Key.lineCount)
-        defaults.set(settings.tv.isEnabled, forKey: Key.sendsToTV)
-        defaults.set(settings.tv.position.rawValue, forKey: Key.tvPosition)
-        defaults.set(settings.tv.textSize.rawValue, forKey: Key.tvTextSize)
-        defaults.set(settings.tv.showsOriginal, forKey: Key.tvShowsOriginal)
+        defaults.set(settings.tv.style.scale, forKey: Key.tvScale)
+        defaults.set(settings.tv.style.mask.rawValue, forKey: Key.tvMask)
+        defaults.set(settings.tv.style.maskOpacity, forKey: Key.tvMaskOpacity)
+        defaults.set(settings.tv.style.showsOriginal, forKey: Key.tvShowsOriginal)
         defaults.set(settings.server.isEnabled, forKey: Key.usesServer)
         defaults.set(settings.server.style.rawValue, forKey: Key.serverStyle)
         defaults.set(settings.remotePlay.sendsToTV, forKey: Key.remoteSendsToTV)
+        defaults.set(settings.remotePlay.isConsoleReady, forKey: Key.consoleReady)
         let region = settings.remotePlay.region
         defaults.set([region.minX, region.minY, region.width, region.height].map(Double.init), forKey: Key.remoteRegion)
     }

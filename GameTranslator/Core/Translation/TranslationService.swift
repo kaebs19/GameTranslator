@@ -69,7 +69,11 @@ final class TranslationService: TranslationProviding, LanguagePreparing {
 
     nonisolated static func systemHeadlessSession(_ pair: LanguagePair) -> Translate? {
         guard #available(iOS 26, *) else { return nil }
-        return { try await HeadlessTranslation.translate($0, pair: pair) }
+        return {
+            do { return try await HeadlessTranslation.translate($0, pair: pair) } catch HeadlessTranslation.Failure.notInstalled {
+                throw AppError.translationNeedsApp
+            }
+        }
     }
 
     func translations(for texts: [String], pair: LanguagePair) async throws -> [String: String] {

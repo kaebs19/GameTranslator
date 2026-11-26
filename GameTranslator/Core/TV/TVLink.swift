@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import Observation
 
@@ -6,170 +7,246 @@ protocol TVPresenting {
     func show(_ lines: [SharedTranslation.Line], target: AppLanguage)
 }
 
-/// Keeps the server in step with the app: on while the user wants it and the app is open.
-/// iOS stops apps in the background, so TVs are only served while this one is on screen.
+/// The app's side of the TV: pairing, the connection test, the camera's lines, and what the broadcast reports.
+/// While remote play runs, the broadcast extension holds its own connection; the TV keeps the newest phone.
 @Observable
 final class TVLink: TVPresenting {
-    enum State: Equatable {
-        case off, starting, ready
-        case failed(AppError)
+    enum Pairing: Equatable {
+        case idle, working
+        case failed(Failure)
     }
 
-    private(set) var state = State.off
-    private(set) var pairingCode: PairingCode?
-    private(set) var tvs: [PairedTV]
-    private(set) var connected: Set<PairedTV.ID> = []
-    private(set) var address: PhoneAddress?
-    var isEnabled: Bool { settings.load().tv.isEnabled }
+    enum Failure: Equatable {
+        /// Wrong code, or the TV no longer knows this phone.
+        case refused
+        /// Too many wrong codes on the TV; wait a minute.
+        case locked
+        case unreachable
+        /// Not a code from the TV app.
+        case invalidCode
+    }
 
-    private let server: any TVServing
-    private let addresses: any LocalAddressProviding
-    private let keys: any KeyStoring
+    enum Test: Equatable {
+        case idle, sending, shown
+        case failed(Failure)
+    }
+
+    typealias MakeConnection = (TVConnection.Endpoint, TVConnection.Mode, @escaping @Sendable (TVConnection.Event) -> Void)
+        -> any TVLinking
+
+    private(set) var paired: PairedTV?
+    private(set) var pairing = Pairing.idle
+    private(set) var test = Test.idle
+    /// From the broadcast: TV state, current line and latency while remote play runs.
+    private(set) var report: RemotePlayReport?
+
+    private let store: any PairedTVStoring
     private let settings: any SettingsStoring
-    @ObservationIgnored private var listening: Task<Void, Never>?
-    @ObservationIgnored private var isAppOpen = false
-    @ObservationIgnored private var isPairing = false
-    @ObservationIgnored private var lines: [SharedTranslation.Line] = []
-    @ObservationIgnored private var target = AppLanguage.arabic
-    /// Commands reach the server in the order they were given.
-    @ObservationIgnored private var lastCommand: Task<Void, Never>?
+    private let channel: LiveChannel?
+    private let makeConnection: MakeConnection
+    @ObservationIgnored private var pairingConnection: (any TVLinking)?
+    @ObservationIgnored private var pairingEndpoint: TVConnection.Endpoint?
+    @ObservationIgnored private var connection: (any TVLinking)?
+    @ObservationIgnored private var cameraGeneration = 0
+    @ObservationIgnored private var cameraLines: [String] = []
+    @ObservationIgnored private var observing: Task<Void, Never>?
+    @ObservationIgnored private var clearingTest: Task<Void, Never>?
 
     init(
-        server: any TVServing, addresses: any LocalAddressProviding, keys: any KeyStoring,
-        settings: any SettingsStoring
+        store: any PairedTVStoring, settings: any SettingsStoring, channel: LiveChannel?,
+        makeConnection: @escaping MakeConnection = TVLink.systemConnection
     ) {
-        self.server = server
-        self.addresses = addresses
-        self.keys = keys
+        self.store = store
         self.settings = settings
-        tvs = Self.loadTVs(keys)
+        self.channel = channel
+        self.makeConnection = makeConnection
+        paired = store.load()?.tv
+        report = channel?.report()
     }
 
-    // MARK: Lifecycle
-
-    func setEnabled(_ isEnabled: Bool) {
-        var current = settings.load()
-        current.tv.isEnabled = isEnabled
-        settings.save(current)
-        update()
+    nonisolated static func systemConnection(
+        _ endpoint: TVConnection.Endpoint, _ mode: TVConnection.Mode, _ onEvent: @escaping @Sendable (TVConnection.Event) -> Void
+    ) -> any TVLinking {
+        TVConnection(endpoint: endpoint, mode: mode, phoneID: PhoneIdentity.id, phoneName: "iPhone", onEvent: onEvent)
     }
 
-    func appDidChange(isOpen: Bool) {
-        isAppOpen = isOpen
-        update()
-    }
-
-    func retry() {
-        stop()
-        update()
-    }
-
-    private func update() {
-        let shouldRun = isEnabled && isAppOpen
-        if shouldRun, listening == nil { start() }
-        if !shouldRun { stop() }
-    }
-
-    private func start() {
-        address = addresses.current()
-        guard address != nil else { return state = .failed(.noLocalNetwork) }
-        state = .starting
-        let starting = Task { [server, lastCommand, tvs] in
-            await lastCommand?.value
-            return await server.start(tvs: tvs)
-        }
-        lastCommand = Task { [server, isPairing] in
-            _ = await starting.value
-            await server.setPairing(open: isPairing)
-        }
-        listening = Task { [weak self] in
-            for await event in await starting.value {
-                guard !Task.isCancelled else { return }
-                self?.handle(event)
-            }
-        }
-        sendLines()
-    }
-
-    private func stop() {
-        if listening != nil {
-            listening?.cancel()
-            listening = nil
-            command { await $0.stop() }
-        }
-        state = .off
-        connected = []
-        pairingCode = nil
-    }
-
-    private func handle(_ event: TVServerEvent) {
-        switch event {
-        case .ready:
-            state = .ready
-        case .failed:
-            stop()
-            state = .failed(.tvServerFailed)
-        case .pairingChanged(let pin, let newTVs):
-            if let pin, let address { pairingCode = PairingCode(address: address, pin: pin) } else { pairingCode = nil }
-            guard newTVs != tvs else { return }
-            tvs = newTVs
-            saveTVs()
-        case .connected(let ids):
-            connected = ids
-        }
-    }
+    var isPaired: Bool { paired != nil }
 
     // MARK: Pairing
 
-    /// The PIN is only accepted while the user sees it.
-    func setPairing(open: Bool) {
-        isPairing = open
-        if !open { pairingCode = nil }
-        guard listening != nil else { return }
-        command { await $0.setPairing(open: open) }
+    /// From the QR code on the TV.
+    func pair(scanned text: String) {
+        guard let invite = TVPairingInvite(url: text) else { return pairing = .failed(.invalidCode) }
+        pair(TVConnection.Endpoint(host: invite.host, port: invite.port, serviceName: nil), code: invite.code, name: invite.name)
     }
 
-    func forget(_ id: PairedTV.ID) {
-        tvs.removeAll { $0.id == id }
-        connected.remove(id)
-        saveTVs()
-        command { await $0.remove(id) }
+    /// From the list of TVs found on the network, with the 6 digits the TV shows.
+    func pair(_ tv: DiscoveredTV, code: String) {
+        let digits = code.filter(\.isNumber)
+        guard digits.count == 6 else { return pairing = .failed(.invalidCode) }
+        pair(TVConnection.Endpoint(host: "", port: TVWire.port, serviceName: tv.serviceName), code: digits, name: tv.name)
     }
 
-    // MARK: Showing
-
-    func show(_ lines: [SharedTranslation.Line], target: AppLanguage) {
-        self.lines = lines
-        self.target = target
-        sendLines()
+    private func pair(_ endpoint: TVConnection.Endpoint, code: String, name: String?) {
+        pairingConnection?.stop()
+        pairing = .working
+        pairingEndpoint = endpoint
+        let link = makeConnection(endpoint, .pair(code: code)) { [weak self] event in
+            Task { @MainActor in
+                guard let self else { return }
+                switch event {
+                case .resolved(let host, let port):
+                    self.pairingEndpoint?.host = host
+                    self.pairingEndpoint?.port = port
+                case .paired(let id, let tvName, let secret):
+                    let resolved = self.pairingEndpoint ?? endpoint
+                    let tv = PairedTV(
+                        id: id, name: tvName.isEmpty ? (name ?? "TV") : tvName,
+                        host: resolved.host.isEmpty ? endpoint.host : resolved.host, port: resolved.port,
+                        serviceName: endpoint.serviceName ?? tvName
+                    )
+                    self.didPair(tv, secret: secret)
+                case .failed(let failure):
+                    self.pairingConnection?.stop()
+                    self.pairingConnection = nil
+                    self.pairing = .failed(Self.failure(failure))
+                default:
+                    break
+                }
+            }
+        }
+        pairingConnection = link
+        link.start()
     }
 
-    /// Position, size or original text changed.
-    func styleDidChange() { sendLines() }
-
-    private func sendLines() {
-        guard listening != nil else { return }
-        let message = TVMessage(lines: lines, target: target, settings: settings.load().tv)
-        command { await $0.send(message) }
-    }
-
-    private func command(_ body: @escaping @Sendable (any TVServing) async -> Void) {
-        lastCommand = Task { [server, lastCommand] in
-            await lastCommand?.value
-            await body(server)
+    private func didPair(_ tv: PairedTV, secret: Data) {
+        do {
+            try store.save(tv, secret: secret)
+            paired = tv
+            pairing = .idle
+            // Keep this connection: it is already authenticated, and the test uses it.
+            connection?.stop()
+            connection = pairingConnection
+            pairingConnection = nil
+            connection?.send(.style(settings.load().tv.style))
+        } catch {
+            pairingConnection?.stop()
+            pairingConnection = nil
+            pairing = .failed(.refused)
         }
     }
 
-    // MARK: Storage
-
-    /// Tokens let a TV receive, so they are kept like keys.
-    private func saveTVs() {
-        guard !tvs.isEmpty, let data = try? JSONEncoder().encode(tvs) else { return keys.remove() }
-        try? keys.save(String(decoding: data, as: UTF8.self))
+    func cancelPairing() {
+        pairingConnection?.stop()
+        pairingConnection = nil
+        pairing = .idle
     }
 
-    private static func loadTVs(_ keys: any KeyStoring) -> [PairedTV] {
-        guard let text = keys.load() else { return [] }
-        return (try? JSONDecoder().decode([PairedTV].self, from: Data(text.utf8))) ?? []
+    func forget() {
+        disconnect()
+        store.remove()
+        paired = nil
+        test = .idle
+    }
+
+    // MARK: Test
+
+    /// Draws a sample line over the bottom of the TV for a few seconds.
+    func sendTest(text: String) {
+        guard ensureConnection() else { return test = .failed(.unreachable) }
+        test = .sending
+        cameraGeneration += 1
+        let generation = cameraGeneration
+        connection?.send(.style(settings.load().tv.style))
+        connection?.send(.show(
+            generation: generation, lines: [text], originals: ["If you can read this over the game, the TV is ready."],
+            box: CGRect(x: 0.15, y: 0.8, width: 0.7, height: 0.1), isRTL: true
+        ))
+        clearingTest?.cancel()
+        clearingTest = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(8))
+            guard let self, !Task.isCancelled, self.cameraGeneration == generation else { return }
+            self.connection?.send(.clear(generation: generation))
+        }
+    }
+
+    /// The user changed how the TV draws.
+    func styleDidChange() {
+        connection?.send(.style(settings.load().tv.style))
+    }
+
+    // MARK: Camera
+
+    func show(_ lines: [SharedTranslation.Line], target: AppLanguage) {
+        let texts = lines.map(\.translation)
+        guard texts != cameraLines else { return }
+        cameraLines = texts
+        guard isPaired else { return }
+        if texts.isEmpty {
+            connection?.send(.clear(generation: cameraGeneration))
+            return
+        }
+        guard ensureConnection() else { return }
+        cameraGeneration += 1
+        connection?.send(.show(
+            generation: cameraGeneration, lines: texts, originals: lines.map(\.original), box: nil,
+            isRTL: LanguagePair(source: target.code, target: target.code).isTargetRightToLeft
+        ))
+    }
+
+    /// The broadcast keeps its own link; the app's closes when it goes to the background.
+    func appDidChange(isOpen: Bool) {
+        if !isOpen { disconnect() }
+    }
+
+    private func ensureConnection() -> Bool {
+        if connection != nil { return true }
+        guard let (tv, secret) = store.load() else { return false }
+        let link = makeConnection(
+            TVConnection.Endpoint(host: tv.host, port: tv.port, serviceName: tv.serviceName), .auth(secret: secret)
+        ) { [weak self] event in
+            Task { @MainActor in self?.handle(event) }
+        }
+        connection = link
+        link.start()
+        return true
+    }
+
+    private func handle(_ event: TVConnection.Event) {
+        switch event {
+        case .shown:
+            if test == .sending { test = .shown }
+        case .failed(let failure):
+            if test == .sending { test = .failed(Self.failure(failure)) }
+            if case .refused = failure { disconnect() }
+        default:
+            break
+        }
+    }
+
+    private func disconnect() {
+        clearingTest?.cancel()
+        connection?.stop()
+        connection = nil
+        cameraLines = []
+    }
+
+    private static func failure(_ failure: TVConnection.Failure) -> Failure {
+        switch failure {
+        case .refused(.locked): .locked
+        case .refused: .refused
+        case .unreachable, .invalidReply: .unreachable
+        }
+    }
+
+    // MARK: Broadcast report
+
+    func startObserving() {
+        guard observing == nil, let channel else { return }
+        observing = Task { [weak self] in
+            for await _ in DarwinNotification.stream(DarwinNotification.liveUpdate) {
+                self?.report = channel.report()
+            }
+        }
     }
 }

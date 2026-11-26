@@ -6,10 +6,14 @@
 	<string>$(APP_GROUP_ID)</string>
 	<key>CFBundleDisplayName</key>
 	<string>مترجم الألعاب</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_gtsub._tcp</string>
+	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>لقراءة النص داخل المربع وترجمته على جهازك.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>لإرسال الترجمة إلى التلفزيون على شبكتك.</string>
+	<string>لإيجاد تطبيق التلفزيون على شبكتك وإرسال الترجمة إليه مباشرة.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>لحفظ الصورة المترجمة في مكتبة الصور.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
