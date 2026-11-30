@@ -21,9 +21,13 @@ struct PlayGuideSheet: View {
                         .guideConsoleLink, .consolePinStep1, .consolePinStep2,
                     ])
                     section(icon: "tv.fill", title: .playTvTitle, number: 2, note: .tvInstallNote, steps: [
-                        .tvInstallStep1, .tvInstallStep2, .tvInstallStep3, .tvInstallStep4, .guideTvPair, .tvTestNote,
+                        .tvInstallStep4, .guideTvPair, .tvTestNote,
                     ]) {
-                        DownloadAddress()
+                        TVAppInstall()
+                        Divider().overlay(Color.appOutline)
+                        Text(.tvInstallAfter)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.appTextSecondary)
                     }
                     section(icon: "play.fill", title: .playStartTitle, number: 3, steps: [
                         .consoleStepSubtitles, .startRegionNote, .startStepOpen, .startStepPlay,

@@ -57,24 +57,16 @@ struct TVSetupSheet: View {
     private var install: some View {
         Panel(title: .tvInstallTitle, note: .tvInstallNote) {
             VStack(alignment: .leading, spacing: AppSpacing.regular) {
-                DownloadAddress()
-                StepList(steps: [
-                    .tvInstallStep1, .tvInstallStep2, .tvInstallStep3, .tvInstallStep4, .tvInstallStep5
-                ])
-                Text(.tvInstallUnknownSources)
-                    .font(.footnote)
+                TVAppInstall()
+                Divider().overlay(Color.appOutline)
+                Text(.tvInstallAfter)
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.appTextSecondary)
-                Link(destination: Self.guideURL) {
-                    AppLabel(.tvInstallGuide, icon: "safari")
-                }
-                .font(.subheadline.weight(.semibold))
+                StepList(steps: [.tvInstallStep4, .tvInstallStep5])
             }
             .padding(AppSpacing.regular)
         }
     }
-
-    /// Opened only when tapped; the app itself makes no request.
-    private static let guideURL = URL(string: "https://subgg.app/tv/")!
 
     private var pairPanel: some View {
         VStack(alignment: .leading, spacing: AppSpacing.medium) {

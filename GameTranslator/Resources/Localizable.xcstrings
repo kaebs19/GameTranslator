@@ -7376,6 +7376,23 @@
         }
       }
     },
+    "tv.install_after" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعد التثبيت"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After installing"
+          }
+        }
+      }
+    },
     "tv.install_guide" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7406,6 +7423,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Works on smart TVs with Android built in. Not with streaming sticks or external boxes, nor TVs running other systems."
+          }
+        }
+      }
+    },
+    "tv.install_other_ways" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طرق أخرى: بدون Google Play"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other ways: without Google Play"
+          }
+        }
+      }
+    },
+    "tv.install_play" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثبّت على التلفزيون من Google Play"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install on TV from Google Play"
+          }
+        }
+      }
+    },
+    "tv.install_play_hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُفتح صفحة التطبيق في Google Play. اضغط «تثبيت» واختر تلفزيونك من قائمة الأجهزة، فيُثبَّت عليه وحده. يجب أن يكون التلفزيون مسجّلًا بحساب Google نفسه. أو ابحث على التلفزيون في Google Play عن «مترجم الألعاب TV»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app's Google Play page opens. Tap Install and pick your TV from the device list; it installs there by itself. The TV must use the same Google account. Or search Google Play on the TV for Game Translator TV."
           }
         }
       }
