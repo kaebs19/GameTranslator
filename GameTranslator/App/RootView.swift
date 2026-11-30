@@ -120,7 +120,7 @@ struct RootView: View {
     private var tabs: some View {
         TabView(selection: $selection) {
             Tab(value: AppTab.home) {
-                PlayHomeScreen(viewModel: play, open: { sheet = $0 })
+                PlayHomeScreen(viewModel: play, allowance: dependencies.allowance, open: { sheet = $0 })
                     .id(language)
                     .toolbar(.hidden, for: .tabBar)
             }
@@ -163,6 +163,8 @@ struct RootView: View {
             TVSetupSheet(viewModel: tvSetup)
         case .start:
             StartSheet(viewModel: play, stream: stream)
+        case .playGuide:
+            PlayGuideSheet()
         #endif
         case .image:
             InstantTranslateScreen(

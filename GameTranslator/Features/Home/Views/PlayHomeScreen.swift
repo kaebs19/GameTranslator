@@ -7,12 +7,14 @@ import SwiftUI
 /// Three steps to Arabic subtitles on the TV: connect the console, connect the TV, start.
 struct PlayHomeScreen: View {
     let viewModel: PlayHomeViewModel
+    let allowance: TranslationAllowance
     let open: (HomeSheet) -> Void
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppSpacing.large) {
                 header
+                SubscriptionBanner(allowance: allowance) { open(.subscription) }
                 if viewModel.isBroadcasting {
                     LiveTVCard(report: viewModel.tv.report, adjust: { open(.start) })
                 }
@@ -45,7 +47,10 @@ struct PlayHomeScreen: View {
 
     private var header: some View {
         ScreenHeader(title: .playTitle, subtitle: .playSubtitle) {
-            HistoryButton { open(.history) }
+            HStack(spacing: AppSpacing.small) {
+                HeaderIconButton(icon: "questionmark", label: .guideTitle) { open(.playGuide) }
+                HistoryButton { open(.history) }
+            }
         }
     }
 

@@ -115,7 +115,8 @@ struct TVSetupSheet: View {
 }
 
 /// The address to type in Downloader on the TV, large enough to copy from across the room.
-private struct DownloadAddress: View {
+/// The address typed into the TV's Downloader app; also shown in the Play guide.
+struct DownloadAddress: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(.tvInstallAddress)

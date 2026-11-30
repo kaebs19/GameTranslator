@@ -2330,6 +2330,176 @@
         }
       }
     },
+    "guide.console_link" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في التطبيق: «اربط جهازك» ← سجّل الدخول بالحساب الثاني ← اختر جهازك من القائمة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the app: Connect your console → sign in with the second account → pick your console."
+          }
+        }
+      }
+    },
+    "guide.intro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلعب على التلفزيون كالمعتاد. الجوال يشاهد اللعبة بحساب ثانٍ ويقرأ الترجمة الإنجليزية، ثم يرسل العربية إلى التلفزيون فتظهر فوق اللعبة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You play on the TV as usual. The phone watches the game with a second account, reads the English subtitles and sends the Arabic to the TV, where it shows over the game."
+          }
+        }
+      }
+    },
+    "guide.need_console" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جهاز ألعاب يدعم التشغيل عن بُعد، وعليه حسابان: حسابك الذي تلعب به، وحساب ثانٍ للجوال."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A console that supports Remote Play, with two accounts: the one you play with and a second one for the phone."
+          }
+        }
+      }
+    },
+    "guide.need_network" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الجوال وجهاز الألعاب والتلفزيون على شبكة البيت نفسها."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The phone, the console and the TV on the same home network."
+          }
+        }
+      }
+    },
+    "guide.need_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما تحتاجه"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What You Need"
+          }
+        }
+      }
+    },
+    "guide.need_tv" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلفزيون نظامه أندرويد مدمج فيه (Google TV أو Android TV) لعرض الترجمة. بدونه تظهر الترجمة على الجوال فقط."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A TV with Android built in (Google TV or Android TV) to show the translation. Without one, it shows on the phone only."
+          }
+        }
+      }
+    },
+    "guide.step" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخطوة %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step %lld"
+          }
+        }
+      }
+    },
+    "guide.tip_tv_only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إن لم تظهر الترجمة على التلفزيون: افتح تطبيق التلفزيون، وتأكد أنه مسموح له بالظهور فوق التطبيقات، ثم اضغط «اختبار على التلفزيون» من خطوة الربط."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translation not showing on the TV? Open the TV app, make sure it may draw over other apps, then press Test on the TV in the TV step."
+          }
+        }
+      }
+    },
+    "guide.tips_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نصائح"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tips"
+          }
+        }
+      }
+    },
+    "guide.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طريقة الربط والاستخدام"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to Set Up"
+          }
+        }
+      }
+    },
     "history.all" : {
       "extractionState" : "manual",
       "localizations" : {

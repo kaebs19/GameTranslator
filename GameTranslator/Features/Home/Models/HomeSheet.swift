@@ -1,8 +1,8 @@
 /// What can open over the home screen. One at a time.
 enum HomeSheet: String, Identifiable {
     #if REMOTE_PLAY
-    /// Home steps (Remote Play builds only).
-    case console, tv, start
+    /// Home steps (Remote Play builds only), and the "?" guide.
+    case console, tv, start, playGuide
     #endif
     /// From More.
     case image, live, controls
