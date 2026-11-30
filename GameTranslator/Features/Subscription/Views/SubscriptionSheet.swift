@@ -146,7 +146,9 @@ struct SubscriptionSheet: View {
     /// With a free trial, says plainly what is charged when it ends (App Review asks for this).
     private var renewalNote: LocalizedStringResource {
         guard let plan = viewModel.selectedPlan, plan.trialDays != nil else { return .subscriptionRenewsNote }
-        return .subscriptionTrialNote("\(plan.price) \(String(localized: plan.period.everyPeriod))")
+        // Each part isolated, so an Arabic price inside an English sentence (or the reverse) keeps its order.
+        let price = "\u{2068}\(plan.price)\u{2069} \u{2068}\(String(localized: plan.period.everyPeriod))\u{2069}"
+        return .subscriptionTrialNote(price)
     }
 
     private var active: some View {
