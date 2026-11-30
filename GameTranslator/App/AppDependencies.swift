@@ -22,6 +22,7 @@ final class AppDependencies {
     private let history: HistoryStore
     private let keys: any KeyStoring = KeychainKeyStore()
     private let reviewPrompt: any ReviewPrompting = ReviewPrompt()
+    private let corrections = CorrectionStore()
     #if REMOTE_PLAY
     private let consoleStore: any RegisteredConsoleStoring = KeychainConsoleStore()
     #endif
@@ -38,7 +39,8 @@ final class AppDependencies {
         notifications = SystemNotificationService()
         translationService = TranslationService(
             cache: cache,
-            cloud: CloudFallback(translator: cloudTranslator, keys: keys, settings: settings)
+            cloud: CloudFallback(translator: cloudTranslator, keys: keys, settings: settings),
+            corrections: corrections
         )
         liveViewModel = LiveViewModel(
             feed: Self.makeFeed(settings: settings), translator: translationService, settings: settings,
@@ -125,7 +127,7 @@ final class AppDependencies {
     }
 
     func makeTranslationResultViewModel(_ result: TranslationResult) -> TranslationResultViewModel {
-        TranslationResultViewModel(result: result, photos: photos)
+        TranslationResultViewModel(result: result, photos: photos, corrections: corrections)
     }
 
     #if REMOTE_PLAY
@@ -176,7 +178,8 @@ final class AppDependencies {
             readableLanguages: recognizer.readableLanguages,
             notifications: notifications,
             supportsScreenCapture: Self.supportsScreenCapture,
-            clearCache: { [cache] in await cache.clear() }
+            clearCache: { [cache] in await cache.clear() },
+            makeCorrections: { [corrections] in CorrectionsViewModel(store: corrections) }
         )
     }
 }

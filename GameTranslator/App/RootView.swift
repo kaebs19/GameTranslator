@@ -86,7 +86,13 @@ struct RootView: View {
         }
         .interfaceLanguage(language)
         .task { await finishSplash() }
-        .onOpenURL { if $0 == LiveActivityLink.url { dependencies.router.open(.live) } }
+        .onOpenURL { url in
+            switch url {
+            case LiveActivityLink.url: dependencies.router.open(.live)
+            case LiveActivityLink.screenshot: dependencies.router.open(.latestScreenshot)
+            default: break
+            }
+        }
         .translationHost(dependencies.translationService)
         .onChange(of: dependencies.allowance.ranOut) { _, _ in offerSubscription() }
         .task {

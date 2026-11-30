@@ -6,6 +6,8 @@ import WidgetKit
 struct LiveActivityBundle: WidgetBundle {
     var body: some Widget {
         LiveTranslationActivity()
+        TranslateScreenshotControl()
+        TranslateLiveControl()
     }
 }
 

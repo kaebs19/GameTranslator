@@ -7,7 +7,7 @@ protocol TranslationProviding: AnyObject {
     func translations(for texts: [String], pair: LanguagePair) async throws -> [String: String]
 }
 
-/// Cache first, then Apple's on-device translation, then the cloud if the user allowed it.
+/// The user's corrections win over everything. Then cache, then Apple's on-device translation, then the cloud if the user allowed it.
 ///
 /// `TranslationSession` only exists inside SwiftUI, so missing texts wait in a queue until
 /// a view with `.translationHost(_:)` supplies a session. While the app is in the background
@@ -39,6 +39,7 @@ final class TranslationService: TranslationProviding, LanguagePreparing {
     private let systemReadiness: (LanguagePair) async -> LanguageReadiness
     private let headlessSession: HeadlessSession
     private let cloud: CloudFallback?
+    private let corrections: CorrectionStore?
     /// Whether a view can supply sessions, which also lets the system offer downloads.
     @ObservationIgnored private var isHostActive: Bool
 
@@ -48,9 +49,11 @@ final class TranslationService: TranslationProviding, LanguagePreparing {
         readiness: @escaping (LanguagePair) async -> LanguageReadiness = TranslationService.systemReadiness,
         isHostActive: Bool = false,
         headlessSession: @escaping HeadlessSession = TranslationService.systemHeadlessSession,
-        cloud: CloudFallback? = nil
+        cloud: CloudFallback? = nil,
+        corrections: CorrectionStore? = nil
     ) {
         self.cache = cache
+        self.corrections = corrections
         self.isSupported = isSupported
         systemReadiness = readiness
         self.isHostActive = isHostActive
@@ -78,7 +81,8 @@ final class TranslationService: TranslationProviding, LanguagePreparing {
 
     func translations(for texts: [String], pair: LanguagePair) async throws -> [String: String] {
         guard !pair.isSameLanguage else { throw AppError.sameLanguage }
-        let cached = await cache.translations(for: texts, pair: pair)
+        let fixed = await corrections?.translations(for: texts, pair: pair) ?? [:]
+        let cached = await cache.translations(for: texts, pair: pair).merging(fixed) { _, fixed in fixed }
         // Keep reading order so the engine sees sentences in context.
         var known = Set(cached.keys)
         let missing = texts.filter { known.insert($0).inserted }

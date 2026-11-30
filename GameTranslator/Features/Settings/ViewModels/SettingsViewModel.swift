@@ -13,6 +13,8 @@ final class SettingsViewModel {
     private(set) var catalogLanguages: [AppLanguage]?
 
     private let store: any SettingsStoring
+    /// The "My corrections" screen.
+    let makeCorrections: () -> CorrectionsViewModel
     private let catalog: any LanguageCatalogProviding
     private let readableLanguages: Set<AppLanguage>
     private let notifications: any NotificationProviding
@@ -24,8 +26,10 @@ final class SettingsViewModel {
         readableLanguages: Set<AppLanguage>,
         notifications: any NotificationProviding,
         supportsScreenCapture: Bool,
-        clearCache: @escaping () async -> Void
+        clearCache: @escaping () async -> Void,
+        makeCorrections: @escaping () -> CorrectionsViewModel = { CorrectionsViewModel(store: CorrectionStore()) }
     ) {
+        self.makeCorrections = makeCorrections
         self.store = store
         self.catalog = catalog
         self.readableLanguages = readableLanguages

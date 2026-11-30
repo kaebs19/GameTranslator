@@ -36,4 +36,6 @@ nonisolated struct LiveActivityAttributes: ActivityAttributes {
 nonisolated enum LiveActivityLink {
     /// Delivered to the app when the activity is tapped.
     static let url = URL(string: "gametranslator://live")!
+    /// Control Center button: translate the latest screenshot.
+    static let screenshot = URL(string: "gametranslator://screenshot")!
 }

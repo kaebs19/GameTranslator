@@ -176,6 +176,11 @@ struct SettingsScreen: View {
 
     private var cacheSection: some View {
         Section {
+            NavigationLink {
+                CorrectionsScreen(viewModel: viewModel.makeCorrections())
+            } label: {
+                AppLabel(.correctionsTitle, icon: "character.book.closed")
+            }
             AppButton(viewModel.isCacheCleared ? .settingsCacheCleared : .settingsClearCache, role: .destructive) {
                 Task { await viewModel.clearCache() }
             }

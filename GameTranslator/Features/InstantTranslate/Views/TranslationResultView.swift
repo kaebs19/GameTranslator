@@ -14,6 +14,7 @@ struct TranslationResultView: View {
 
     @State private var viewModel: TranslationResultViewModel
     @AppStorage("resultMode") private var mode = Mode.image
+    @State private var correcting: TranslationResult.Row?
 
     init(viewModel: TranslationResultViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -30,6 +31,9 @@ struct TranslationResultView: View {
         }
         .bottomActionBar { actions }
         .errorAlert($viewModel.saveError)
+        .correctionEditor(item: $correcting, current: { viewModel.translation(of: $0) ?? "" }) { row, text in
+            Task { await viewModel.correct(row, with: text) }
+        }
     }
 
     private var imageView: some View {
@@ -43,9 +47,22 @@ struct TranslationResultView: View {
 
     private var listView: some View {
         List(viewModel.result.rows) { row in
-            TranslatedTextRow(original: row.original, translation: row.translation)
+            TranslatedTextRow(original: row.original, translation: viewModel.translation(of: row))
+                .swipeActions(edge: .leading) {
+                    if viewModel.canCorrect { correctButton(row).tint(Color.appAccent) }
+                }
+                .contextMenu {
+                    if viewModel.canCorrect { correctButton(row) }
+                }
         }
         .listStyle(.plain)
+    }
+
+    /// Fixes this line here and in every later translation.
+    private func correctButton(_ row: TranslationResult.Row) -> some View {
+        Button { correcting = row } label: {
+            AppLabel(.correctionsFix, icon: "pencil")
+        }
     }
 
     @ViewBuilder private var actions: some View {
