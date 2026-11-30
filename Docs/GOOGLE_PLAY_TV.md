@@ -2,6 +2,38 @@
 
 التطبيق: `TVApps/android`. المعرّف `com.gametranslator.tv`، والنسخة `2.0` (versionCode 3).
 
+## نموذج «Create app» في Play Console
+| الحقل | القيمة |
+|---|---|
+| App name | `Game Translator TV` (وأضف الاسم العربي `مترجم الألعاب TV` لاحقًا في ترجمات الصفحة) |
+| Package name | `com.gametranslator.tv` (**حرفيًا**: هو `applicationId` في التطبيق ولا يتغير بعد الإنشاء) |
+| Default language | English (United States) أو Arabic، كما تفضّل |
+| App or game | App |
+| Free or paid | Free |
+
+ثم أكّد الإقرارات (Developer Program Policies وUS export laws) واضغط **Create app**.
+
+## مفتاح الرفع والبناء
+1. أنشئ المفتاح مرة واحدة على جهازك، واحفظ الملف وكلمة المرور في مكان آمن:
+   ```bash
+   keytool -genkeypair -v -keystore ~/gametranslator-tv-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   ```
+2. أنشئ الملف `TVApps/android/keystore.properties` (لا يُرفع إلى git):
+   ```
+   storeFile=/Users/<you>/gametranslator-tv-upload.jks
+   storePassword=...
+   keyAlias=upload
+   keyPassword=...
+   ```
+3. ابنِ الحزمة:
+   ```bash
+   cd TVApps/android && gradle bundleRelease
+   ```
+   الملف: `app/build/outputs/bundle/release/app-release.aab`، وارفعه في **Testing ← Internal testing ← Create release**.
+4. بعد نشر الاختبار الداخلي: في الآيفون غيّر `TVAppInstall.isOnGooglePlay` إلى `true`، فيظهر زر «ثبّت على التلفزيون من Google Play» أولًا، ويبقى التنزيل المباشر تحت «طرق أخرى».
+
+**تنبيه:** ملف `subgg.app/tv.apk` الحالي موقّع بمفتاح تجريبي (debug). من ثبّته منه سيحتاج إلى حذفه قبل تثبيت نسخة Google Play، لأن التوقيعين مختلفان. ارفع إلى الموقع لاحقًا نسخة موقّعة بمفتاح الرفع نفسه.
+
 ## ما تجهّزه (مرة واحدة)
 1. **حساب Google Play Console للمطوّرين:** رسوم لمرة واحدة، 25 دولارًا. الحسابات الشخصية الجديدة تطلب اختبارًا مغلقًا مع 12 شخصًا لمدة 14 يومًا قبل النشر للجميع.
 2. **مفتاح التوقيع:** فعّل **Play App Signing**، وأنشئ مفتاح رفع (upload key) واحفظه في مكان آمن. لا تضعه في المستودع.

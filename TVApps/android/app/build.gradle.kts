@@ -1,4 +1,11 @@
+import java.util.Properties
+
 plugins { id("com.android.application") }
+
+// Release signing for Google Play. keystore.properties and the .jks file stay on the developer's
+// machine (git-ignored); see Docs/GOOGLE_PLAY_TV.md. Without them only debug builds can be made.
+val keystoreFile = rootProject.file("keystore.properties")
+val keystore = Properties().apply { if (keystoreFile.exists()) keystoreFile.inputStream().use(::load) }
 
 android {
     namespace = "com.gametranslator.tv"
@@ -10,6 +17,23 @@ android {
         targetSdk = 35
         versionCode = 3
         versionName = "2.0"
+    }
+
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            create("release") {
+                storeFile = rootProject.file(keystore.getProperty("storeFile"))
+                storePassword = keystore.getProperty("storePassword")
+                keyAlias = keystore.getProperty("keyAlias")
+                keyPassword = keystore.getProperty("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (keystoreFile.exists()) signingConfig = signingConfigs.getByName("release")
+        }
     }
 }
 

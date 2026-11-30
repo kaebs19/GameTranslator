@@ -3,3 +3,8 @@ build/
 xcuserdata/
 .claude/
 TVApps/dist/
+
+# Google Play upload key (never commit)
+TVApps/android/keystore.properties
+*.jks
+*.keystore
