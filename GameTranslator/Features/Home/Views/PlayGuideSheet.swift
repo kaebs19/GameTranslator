@@ -13,7 +13,7 @@ struct PlayGuideSheet: View {
                         .font(.body)
                         .foregroundStyle(Color.appTextSecondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    section(icon: "checklist", title: .guideNeedTitle, steps: [
+                    section(icon: "checklist", title: .guideNeedTitle, isNumbered: false, steps: [
                         .guideNeedConsole, .guideNeedTv, .guideNeedNetwork,
                     ])
                     section(icon: "gamecontroller.fill", title: .playConsoleTitle, number: 1, steps: [
@@ -21,14 +21,14 @@ struct PlayGuideSheet: View {
                         .guideConsoleLink, .consolePinStep1, .consolePinStep2,
                     ])
                     section(icon: "tv.fill", title: .playTvTitle, number: 2, note: .tvInstallNote, steps: [
-                        .tvInstallStep1, .tvInstallStep2, .tvInstallStep3, .tvInstallStep4, .tvInstallStep5, .tvTestNote,
+                        .tvInstallStep1, .tvInstallStep2, .tvInstallStep3, .tvInstallStep4, .guideTvPair, .tvTestNote,
                     ]) {
                         DownloadAddress()
                     }
                     section(icon: "play.fill", title: .playStartTitle, number: 3, steps: [
                         .consoleStepSubtitles, .startRegionNote, .startStepOpen, .startStepPlay,
                     ])
-                    section(icon: "lightbulb.fill", title: .guideTipsTitle, steps: [
+                    section(icon: "lightbulb.fill", title: .guideTipsTitle, isNumbered: false, steps: [
                         .consoleNoteNetwork, .consoleNoteInput, .guideTipTvOnly,
                     ])
                 }
@@ -49,14 +49,14 @@ struct PlayGuideSheet: View {
 
     private func section(
         icon: String, title: LocalizedStringResource, number: Int? = nil, note: LocalizedStringResource? = nil,
-        steps: [LocalizedStringResource]
+        isNumbered: Bool = true, steps: [LocalizedStringResource]
     ) -> some View {
-        section(icon: icon, title: title, number: number, note: note, steps: steps) { EmptyView() }
+        section(icon: icon, title: title, number: number, note: note, isNumbered: isNumbered, steps: steps) { EmptyView() }
     }
 
     private func section(
         icon: String, title: LocalizedStringResource, number: Int? = nil, note: LocalizedStringResource? = nil,
-        steps: [LocalizedStringResource], @ViewBuilder top: () -> some View
+        isNumbered: Bool = true, steps: [LocalizedStringResource], @ViewBuilder top: () -> some View
     ) -> some View {
         VStack(alignment: .leading, spacing: AppSpacing.medium) {
             HStack(spacing: AppSpacing.medium) {
@@ -77,7 +77,7 @@ struct PlayGuideSheet: View {
                     .accessibilityAddTraits(.isHeader)
             }
             top()
-            StepList(steps: steps)
+            StepList(steps: steps, isNumbered: isNumbered)
                 .font(.subheadline)
                 .foregroundStyle(Color.appTextPrimary)
                 .tint(Color.appAccent)

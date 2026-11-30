@@ -2500,6 +2500,23 @@
         }
       }
     },
+    "guide.tv_pair" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اجعل الجوال والتلفزيون على الشبكة نفسها، ثم في هذا التطبيق: «اربط التلفزيون» ← امسح الرمز الظاهر على التلفزيون."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the phone and TV on the same network, then in this app: Connect your TV → scan the code shown on the TV."
+          }
+        }
+      }
+    },
     "history.all" : {
       "extractionState" : "manual",
       "localizations" : {
