@@ -23,6 +23,9 @@ final class LiveViewModel {
     private let notifications: any NotificationProviding
     private let history: any HistoryRecording
     private let isAppActive: () -> Bool
+    /// Today's free time; reading pauses when it runs out.
+    private let allowance: (any TranslationTimeGating)?
+    @ObservationIgnored private var isCounting = false
     @ObservationIgnored private var observation: Task<Void, Never>?
     @ObservationIgnored private var bannerThrottle = NotificationThrottle()
     @ObservationIgnored private var translation: Task<Void, Never>?
@@ -34,7 +37,7 @@ final class LiveViewModel {
         feed: any LiveFeed, translator: any TranslationProviding,
         settings: any SettingsStoring, activity: any LiveActivityControlling,
         notifications: any NotificationProviding, history: any HistoryRecording,
-        isAppActive: @escaping () -> Bool
+        isAppActive: @escaping () -> Bool, allowance: (any TranslationTimeGating)? = nil
     ) {
         self.feed = feed
         self.translator = translator
@@ -43,6 +46,7 @@ final class LiveViewModel {
         self.notifications = notifications
         self.history = history
         self.isAppActive = isAppActive
+        self.allowance = allowance
         checkSetup()
     }
 
@@ -74,8 +78,27 @@ final class LiveViewModel {
         if isPaused != paused { isPaused = paused }
         let batches = feed.drain()
         for batch in batches { transcript.append(batch) }
+        countTime()
         if !batches.isEmpty { translatePending() }
         updateActivity()
+    }
+
+    /// A running, unpaused broadcast uses today's free time; without any left, reading pauses.
+    private func countTime() {
+        guard let allowance else { return }
+        let reads = isRunning && !isPaused
+        if reads, !isCounting {
+            isCounting = allowance.begin(.live) { [weak self] in self?.timeRanOut() }
+            if !isCounting { timeRanOut() }
+        } else if !reads, isCounting {
+            isCounting = false
+            allowance.end(.live)
+        }
+    }
+
+    private func timeRanOut() {
+        isCounting = false
+        setPaused(true)
     }
 
     /// A translation interrupted by leaving the app is resumed without asking.
@@ -111,6 +134,7 @@ final class LiveViewModel {
     private func setPaused(_ paused: Bool) {
         feed.setPaused(paused)
         isPaused = paused
+        countTime()
         updateActivity()
     }
 
@@ -166,7 +190,7 @@ final class LiveViewModel {
 
     /// One loop at a time; lines that arrive meanwhile are picked up by its next round.
     private func translatePending() {
-        guard translation == nil, translationError == nil, !transcript.untranslated.isEmpty else { return }
+        guard translation == nil, allowance?.hasTime != false, translationError == nil, !transcript.untranslated.isEmpty else { return }
         translation = Task { [weak self] in
             await self?.translateUntilDone()
             guard let self else { return }

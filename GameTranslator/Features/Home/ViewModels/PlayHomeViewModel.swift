@@ -1,3 +1,7 @@
+#if REMOTE_PLAY
+// Remote Play builds only (Debug, TestFlight). The App Store build has no PlayStation
+// or TV-setup code and does not link chiaki (AGPL): see Docs/APP_STORE_BUILD.md.
+
 import CoreGraphics
 import Foundation
 import Observation
@@ -27,20 +31,22 @@ final class PlayHomeViewModel {
     private var storedRegion: CGRect
 
     let tv: TVLink
+    private let consoles: any RegisteredConsoleStoring
     private let settings: any SettingsStoring
     private let languages: any LanguagePreparing
     private let isBroadcastRunning: () -> Bool
 
     init(
-        tv: TVLink, settings: any SettingsStoring, languages: any LanguagePreparing,
-        isBroadcastRunning: @escaping () -> Bool
+        tv: TVLink, consoles: any RegisteredConsoleStoring, settings: any SettingsStoring,
+        languages: any LanguagePreparing, isBroadcastRunning: @escaping () -> Bool
     ) {
         self.tv = tv
+        self.consoles = consoles
         self.settings = settings
         self.languages = languages
         self.isBroadcastRunning = isBroadcastRunning
         let current = settings.load()
-        isConsoleReady = current.remotePlay.isConsoleReady
+        isConsoleReady = consoles.load() != nil
         pair = current.pair
         storedRegion = current.remotePlay.region
     }
@@ -74,18 +80,14 @@ final class PlayHomeViewModel {
             current.remotePlay.sendsToTV = true
             settings.save(current)
         }
-        isConsoleReady = current.remotePlay.isConsoleReady
+        isConsoleReady = consoles.load() != nil
         pair = current.pair
         tv.startObserving()
         readiness = await languages.readiness(of: current.pair)
     }
 
-    func setConsoleReady(_ isReady: Bool) {
-        var current = settings.load()
-        current.remotePlay.isConsoleReady = isReady
-        settings.save(current)
-        isConsoleReady = isReady
-    }
+    /// After the console sheet closes.
+    func consoleDidChange() { isConsoleReady = consoles.load() != nil }
 
     func downloadLanguages() async {
         isDownloading = true
@@ -94,3 +96,5 @@ final class PlayHomeViewModel {
         readiness = await languages.readiness(of: pair)
     }
 }
+
+#endif

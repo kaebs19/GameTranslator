@@ -11,7 +11,7 @@
 		<string>_gtsub._tcp</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>لقراءة النص داخل المربع وترجمته على جهازك.</string>
+	<string>لقراءة النص على الشاشة التي تصوّرها أو داخل المربع، وترجمته على جهازك. لا تُحفظ الصور.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>لإيجاد تطبيق التلفزيون على شبكتك وإرسال الترجمة إليه مباشرة.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
@@ -22,7 +22,6 @@
 	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
-		<string>remote-notification</string>
 		<string>screen-capture</string>
 	</array>
 	<key>UILaunchScreen</key>
@@ -34,7 +33,5 @@
 		<key>UIImageRespectsSafeAreaInsets</key>
 		<false/>
 	</dict>
-	<key>UIUserInterfaceStyle</key>
-	<string>Dark</string>
 </dict>
 </plist>

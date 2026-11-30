@@ -41,13 +41,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لقراءة النص داخل المربع وترجمته على جهازك."
+            "value" : "لقراءة النص على الشاشة التي تصوّرها أو داخل المربع، وترجمته على جهازك. لا تُحفظ الصور."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To read text inside the box and translate it on your device."
+            "value" : "To read text on the screen you photograph or inside the box, and translate it on your device. Photos are not saved."
           }
         }
       }

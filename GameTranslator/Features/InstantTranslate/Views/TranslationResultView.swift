@@ -68,7 +68,7 @@ struct TranslationResultView: View {
                 }
             }
         } label: {
-            AppLabel(.resultShare, icon: "square.and.arrow.up", isWide: true)
+            AppLabel(.resultShare, icon: "gt.share", isWide: true)
         }
     }
 }

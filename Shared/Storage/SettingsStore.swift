@@ -30,7 +30,6 @@ nonisolated struct UserDefaultsSettingsStore: SettingsStoring {
         static let serverStyle = "server.style"
         static let remoteRegion = "remotePlay.region"
         static let remoteSendsToTV = "remotePlay.sendsToTV"
-        static let consoleReady = "remotePlay.isConsoleReady"
     }
 
     private let defaults: UserDefaults
@@ -76,7 +75,6 @@ nonisolated struct UserDefaultsSettingsStore: SettingsStoring {
         if let value = defaults.object(forKey: Key.tvShowsOriginal) as? Bool { settings.tv.style.showsOriginal = value }
         if let value = defaults.object(forKey: Key.usesServer) as? Bool { settings.server.isEnabled = value }
         if let value = defaults.object(forKey: Key.remoteSendsToTV) as? Bool { settings.remotePlay.sendsToTV = value }
-        if let value = defaults.object(forKey: Key.consoleReady) as? Bool { settings.remotePlay.isConsoleReady = value }
         if let value = defaults.array(forKey: Key.remoteRegion) as? [Double], value.count == 4 {
             settings.remotePlay.region = RemotePlaySettings.clamped(CGRect(x: value[0], y: value[1], width: value[2], height: value[3]))
         }
@@ -107,7 +105,6 @@ nonisolated struct UserDefaultsSettingsStore: SettingsStoring {
         defaults.set(settings.server.isEnabled, forKey: Key.usesServer)
         defaults.set(settings.server.style.rawValue, forKey: Key.serverStyle)
         defaults.set(settings.remotePlay.sendsToTV, forKey: Key.remoteSendsToTV)
-        defaults.set(settings.remotePlay.isConsoleReady, forKey: Key.consoleReady)
         let region = settings.remotePlay.region
         defaults.set([region.minX, region.minY, region.width, region.height].map(Double.init), forKey: Key.remoteRegion)
     }

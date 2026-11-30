@@ -38,8 +38,7 @@ struct AppTabBar<Tab: Hashable>: View {
                 ? AnyLayout(HStackLayout(spacing: AppSpacing.small))
                 : AnyLayout(VStackLayout(spacing: AppSpacing.small))
             layout {
-                Image(systemName: item.icon)
-                    .font(.system(size: 19, weight: .semibold))
+                AppIcon(item.icon, size: 24, filled: isSelected)
                     .foregroundStyle(isSelected ? Color.white : Color.appTextSecondary)
                     .frame(width: 64, height: 34)
                     .background {

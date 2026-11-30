@@ -1,3 +1,7 @@
+#if REMOTE_PLAY
+// Remote Play builds only (Debug, TestFlight). The App Store build has no PlayStation
+// or TV-setup code and does not link chiaki (AGPL): see Docs/APP_STORE_BUILD.md.
+
 import SwiftUI
 import Vision
 import VisionKit
@@ -52,10 +56,25 @@ struct TVSetupSheet: View {
 
     private var install: some View {
         Panel(title: .tvInstallTitle, note: .tvInstallNote) {
-            StepList(steps: [.tvInstallStep1, .tvInstallStep2, .tvInstallStep3])
-                .padding(AppSpacing.regular)
+            VStack(alignment: .leading, spacing: AppSpacing.regular) {
+                DownloadAddress()
+                StepList(steps: [
+                    .tvInstallStep1, .tvInstallStep2, .tvInstallStep3, .tvInstallStep4, .tvInstallStep5
+                ])
+                Text(.tvInstallUnknownSources)
+                    .font(.footnote)
+                    .foregroundStyle(Color.appTextSecondary)
+                Link(destination: Self.guideURL) {
+                    AppLabel(.tvInstallGuide, icon: "safari")
+                }
+                .font(.subheadline.weight(.semibold))
+            }
+            .padding(AppSpacing.regular)
         }
     }
+
+    /// Opened only when tapped; the app itself makes no request.
+    private static let guideURL = URL(string: "https://subgg.app/tv/")!
 
     private var pairPanel: some View {
         VStack(alignment: .leading, spacing: AppSpacing.medium) {
@@ -92,6 +111,25 @@ struct TVSetupSheet: View {
             .card()
             PairingStatus(pairing: viewModel.link.pairing)
         }
+    }
+}
+
+/// The address to type in Downloader on the TV, large enough to copy from across the room.
+private struct DownloadAddress: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(.tvInstallAddress)
+                .font(.footnote)
+                .foregroundStyle(Color.appTextSecondary)
+            Text(verbatim: "subgg.app/tv.apk")
+                .font(.title2.weight(.bold).monospaced())
+                .foregroundStyle(Color.appAccent)
+                .textSelection(.enabled)
+                .environment(\.layoutDirection, .leftToRight)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(AppSpacing.regular)
+        .background(Color.appSurfaceRaised, in: .rect(cornerRadius: AppRadius.medium))
     }
 }
 
@@ -306,3 +344,5 @@ private struct QRScanner: UIViewControllerRepresentable {
         }
     }
 }
+
+#endif

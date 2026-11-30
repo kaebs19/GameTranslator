@@ -341,6 +341,40 @@
         }
       }
     },
+    "console.address_placeholder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنوان الجهاز (اختياري)، مثل 192.168.1.20"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Console address (optional), e.g. 192.168.1.20"
+          }
+        }
+      }
+    },
+    "console.before_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قبل البدء"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before you start"
+          }
+        }
+      }
+    },
     "console.confirm" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -358,6 +392,108 @@
         }
       }
     },
+    "console.fail_not_found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُعثر على جهاز الألعاب على هذه الشبكة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No game console found on this network."
+          }
+        }
+      }
+    },
+    "console.fail_pin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يقبل الجهاز الرقم. تأكد أنك على الحساب الثاني وأن الرقم لم تنتهِ صلاحيته، ثم أعد المحاولة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The console didn't accept the code. Make sure you're on the second account and the code hasn't expired, then try again."
+          }
+        }
+      }
+    },
+    "console.fail_sign_in" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يكتمل تسجيل الدخول. حاول مرة أخرى."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign-in didn't finish. Try again."
+          }
+        }
+      }
+    },
+    "console.fail_unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر تشغيل مكوّن البث من الجهاز."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streaming from the console could not start on this phone."
+          }
+        }
+      }
+    },
+    "console.forget" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء الربط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlink"
+          }
+        }
+      }
+    },
+    "console.found_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأجهزة على شبكتك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consoles on your network"
+          }
+        }
+      }
+    },
     "console.intro" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -371,6 +507,91 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your main account plays on the TV as usual; this phone watches with a second account to read the subtitles."
+          }
+        }
+      }
+    },
+    "console.link" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اربط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link"
+          }
+        }
+      }
+    },
+    "console.linked_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لن تحتاج الرقم مرة أخرى. يتصل التطبيق بالجهاز مباشرة عند البدء."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You won't need the code again. The app connects to the console directly when you start."
+          }
+        }
+      }
+    },
+    "console.linked_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جهازك مربوط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Console linked"
+          }
+        }
+      }
+    },
+    "console.linking" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يربط…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linking…"
+          }
+        }
+      }
+    },
+    "console.none_found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُعثر على جهاز. تأكد أنه يعمل أو في وضع الراحة، أو اكتب عنوانه."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None found. Make sure it's on or in rest mode, or type its address."
           }
         }
       }
@@ -398,13 +619,302 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الأفضل: البلايستيشن والتلفزيون بسلك شبكة، والجوال على Wi‑Fi بتردد 5GHz."
+            "value" : "الأفضل: جهاز الألعاب والتلفزيون بسلك شبكة، والجوال على Wi‑Fi بتردد 5GHz."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Best: console and TV on a network cable, the phone on 5 GHz Wi‑Fi."
+          }
+        }
+      }
+    },
+    "console.pin_step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "على جهاز الألعاب، بالحساب الثاني: الإعدادات ← النظام ← التشغيل عن بُعد ← ربط الجهاز."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the console, with the second account: Settings → System → remote play → Link Device."
+          }
+        }
+      }
+    },
+    "console.pin_step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب هنا الأرقام الثمانية الظاهرة على التلفزيون."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type the 8 digits shown on the TV here."
+          }
+        }
+      }
+    },
+    "console.pin_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رقم الربط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link code"
+          }
+        }
+      }
+    },
+    "console.row" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
+    "console.safari_open" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح صفحة الدخول في Safari"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the sign-in page in Safari"
+          }
+        }
+      }
+    },
+    "console.safari_step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح صفحة الدخول في متصفح الكمبيوتر أو Safari، وسجّل الدخول بالحساب الثاني."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the sign-in page in a computer browser or Safari and sign in with the second account."
+          }
+        }
+      }
+    },
+    "console.safari_step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ستظهر صفحة فيها كلمة redirect فقط. انسخ عنوانها كاملًا من شريط العنوان."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A page showing only the word redirect appears. Copy its full address from the address bar."
+          }
+        }
+      }
+    },
+    "console.safari_step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ارجع إلى هنا واضغط «لصق». يكمل التطبيق وحده."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come back here and tap Paste. The app continues by itself."
+          }
+        }
+      }
+    },
+    "console.safari_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إن ظهر خطأ في صفحة الدخول: سجّل من متصفح آخر"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the sign-in page shows an error: sign in from another browser"
+          }
+        }
+      }
+    },
+    "console.safari_wrong_link" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا ليس عنوان الصفحة التي تظهر بعد الدخول. انسخ العنوان الذي يبدأ بـ remoteplay.dl."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That isn't the address of the page shown after signing in. Copy the address that starts with remoteplay.dl."
+          }
+        }
+      }
+    },
+    "console.search_again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابحث"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        }
+      }
+    },
+    "console.searching" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبحث عن جهاز الألعاب…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking for your console…"
+          }
+        }
+      }
+    },
+    "console.sign_in" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل الدخول إلى حساب جهازك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in to your console account"
+          }
+        }
+      }
+    },
+    "console.sign_in_intro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل الدخول بالحساب الثاني"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with the second account"
+          }
+        }
+      }
+    },
+    "console.sign_in_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم حسابًا غير الذي تلعب به على التلفزيون، ليبقى حسابك الأساسي يلعب كالمعتاد. تُفتح صفحة الدخول الرسمية داخل التطبيق، ولا نرى كلمة المرور. نحفظ رقم الحساب فقط."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use an account other than the one you play with on the TV, so your main account keeps playing as usual. The official sign-in page opens inside the app and we never see the password. We keep only the account number."
+          }
+        }
+      }
+    },
+    "console.state_on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        }
+      }
+    },
+    "console.state_rest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وضع الراحة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest mode"
           }
         }
       }
@@ -432,13 +942,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نزّل تطبيق PS Remote Play على هذا الجوال من App Store، وسجّل الدخول بالحساب الثاني."
+            "value" : "نزّل تطبيق التشغيل عن بُعد الرسمي على هذا الجوال، وسجّل الدخول بالحساب الثاني."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Install PS Remote Play on this phone from the App Store and sign in with the second account."
+            "value" : "Install the console's official remote play app on this phone and sign in with the second account."
           }
         }
       }
@@ -466,13 +976,30 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "على البلايستيشن: الإعدادات ← النظام ← التشغيل عن بُعد، ثم فعّل «تمكين التشغيل عن بُعد»."
+            "value" : "على جهاز الألعاب: الإعدادات ← النظام ← التشغيل عن بُعد، ثم فعّل «تمكين التشغيل عن بُعد»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the PlayStation: Settings → System → Remote Play, then turn on Enable Remote Play."
+            "value" : "On the console: Settings → System → remote play, then turn on remote play."
+          }
+        }
+      }
+    },
+    "console.step_same_network" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اجعل الجوال على الشبكة نفسها التي عليها جهاز الألعاب."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the phone on the same network as the console."
           }
         }
       }
@@ -864,6 +1391,363 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Translation Controls"
+          }
+        }
+      }
+    },
+    "devices.allowed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسموح"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowed"
+          }
+        }
+      }
+    },
+    "devices.broadcast" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بث ألعاب الجوال"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone game broadcast"
+          }
+        }
+      }
+    },
+    "devices.camera" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكاميرا"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera"
+          }
+        }
+      }
+    },
+    "devices.consoles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أجهزة اللعب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Devices"
+          }
+        }
+      }
+    },
+    "devices.denied" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرفوض"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denied"
+          }
+        }
+      }
+    },
+    "devices.download" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نزّل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download"
+          }
+        }
+      }
+    },
+    "devices.free_time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوقت المجاني"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free time"
+          }
+        }
+      }
+    },
+    "devices.languages" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لغتا الترجمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translation languages"
+          }
+        }
+      }
+    },
+    "devices.languages_ready" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاهزتان"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready"
+          }
+        }
+      }
+    },
+    "devices.languages_unsupported" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير مدعومتين"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not supported"
+          }
+        }
+      }
+    },
+    "devices.needs_attention" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شيء يحتاج انتباهك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something needs your attention"
+          }
+        }
+      }
+    },
+    "devices.not_asked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُطلب بعد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not asked yet"
+          }
+        }
+      }
+    },
+    "devices.not_linked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير مربوط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not linked"
+          }
+        }
+      }
+    },
+    "devices.phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الجوال"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Phone"
+          }
+        }
+      }
+    },
+    "devices.playstation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جهاز الألعاب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game console"
+          }
+        }
+      }
+    },
+    "devices.ready" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل شيء جاهز للترجمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything is ready to translate"
+          }
+        }
+      }
+    },
+    "devices.running" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running"
+          }
+        }
+      }
+    },
+    "devices.stopped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوقف"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopped"
+          }
+        }
+      }
+    },
+    "devices.subscription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاشتراك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscription"
+          }
+        }
+      }
+    },
+    "devices.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أجهزتي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Devices"
+          }
+        }
+      }
+    },
+    "devices.tv" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TV"
           }
         }
       }
@@ -1684,6 +2568,74 @@
         }
       }
     },
+    "instant.tab_free" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجاني"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free"
+          }
+        }
+      }
+    },
+    "instant.tab_snapshot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صوّر الشاشة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photograph the Screen"
+          }
+        }
+      }
+    },
+    "instant.tab_snapshot_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التقط صورة واحدة لشاشة التلفزيون أو الكمبيوتر، وتظهر الترجمة فوقها فورًا. لا تُحفظ الصورة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take one photo of the TV or computer screen, and the translation appears over it right away. The photo is not saved."
+          }
+        }
+      }
+    },
+    "instant.tab_take_photo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التقط صورة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take a Photo"
+          }
+        }
+      }
+    },
     "instant.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2398,6 +3350,40 @@
         }
       }
     },
+    "more.free_left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld دقيقة مجانية متبقية اليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld free minutes left today"
+          }
+        }
+      }
+    },
+    "more.free_used" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتهت الدقائق المجانية لليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's free minutes are used"
+          }
+        }
+      }
+    },
     "more.image" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2500,104 +3486,36 @@
         }
       }
     },
-    "more.subtitle" : {
+    "more.pro" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "طرق أخرى للترجمة، لأي لعبة على أي شاشة."
+            "value" : "Pro فعّال"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Other ways to translate, for any game on any screen."
+            "value" : "Pro active"
           }
         }
       }
     },
-    "more.title" : {
+    "onboarding.free_note" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المزيد"
+            "value" : "%lld دقيقة من الترجمة المباشرة مجانًا كل يوم."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "More"
-          }
-        }
-      }
-    },
-    "onboarding.how_point1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يشاهد هذا الجوال اللعبة عبر التشغيل عن بُعد ويقرأ الترجمة الإنجليزية فقط."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This phone watches the game through Remote Play and reads only the English subtitles."
-          }
-        }
-      }
-    },
-    "onboarding.how_point2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يترجمها على الجوال نفسه، ولا يُحفظ شيء من صورة اللعبة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It translates them on the phone itself; nothing from the game picture is saved."
-          }
-        }
-      }
-    },
-    "onboarding.how_point3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يعرضها تطبيقنا على التلفزيون فوق الترجمة الأصلية، وأنت تلعب كالمعتاد."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Our TV app shows them over the original subtitles while you play as usual."
-          }
-        }
-      }
-    },
-    "onboarding.how_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ترجمة عربية فوق لعبتك"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arabic subtitles over your game"
+            "value" : "%lld minutes of live translation free every day."
           }
         }
       }
@@ -2625,13 +3543,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "القراءة والترجمة على جهازك، ولا حساب ولا إعلانات ولا تتبّع."
+            "value" : "القراءة والترجمة على جهازك."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reading and translation happen on your device. No account, ads or tracking."
+            "value" : "Reading and translation happen on your device."
           }
         }
       }
@@ -2642,13 +3560,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا تُحفظ صورك. يُحفظ النص وترجمته على جهازك في السجل ولتسريع الترجمة، ويمكنك مسحهما أو إيقاف السجل."
+            "value" : "لا تُحفظ صورك، ولا حساب ولا إعلانات."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your images are not kept. Text and translations stay on your device for history and speed. You can clear them or turn history off."
+            "value" : "Your pictures are not saved. No account, no ads."
           }
         }
       }
@@ -2659,13 +3577,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الترجمة السحابية متوقفة، ولا تعمل إلا إذا فعّلتها من الإعدادات."
+            "value" : "الترجمة المحسّنة اختيارية، ولا تعمل إلا إذا فعّلتها."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cloud translation is off and only works if you turn it on in Settings."
+            "value" : "Enhanced translation is optional and only works if you turn it on."
           }
         }
       }
@@ -2717,6 +3635,125 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Get Started"
+          }
+        }
+      }
+    },
+    "onboarding.way_live" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكاميرا المباشرة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live camera"
+          }
+        }
+      }
+    },
+    "onboarding.way_live_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وجّه الجوال إلى الشاشة وتابع الترجمة وأنت تلعب."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point the phone at the screen and follow the translation as you play."
+          }
+        }
+      }
+    },
+    "onboarding.way_phone_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ بث الشاشة، وتُجمع الترجمة سطرًا بسطر."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start a screen broadcast, and translations collect line by line."
+          }
+        }
+      }
+    },
+    "onboarding.way_snapshot_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صورة واحدة لشاشة التلفزيون، والترجمة فوقها فورًا. مجانًا."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One photo of the TV screen, with the translation over it right away. Free."
+          }
+        }
+      }
+    },
+    "onboarding.ways_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثلاث طرق للترجمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three ways to translate"
+          }
+        }
+      }
+    },
+    "onboarding.what_text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحوار والقوائم والمهمات، تُقرأ بالإنجليزية وتظهر لك بالعربية خلال لحظة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dialogue, menus and missions are read in English and shown to you in Arabic in a moment."
+          }
+        }
+      }
+    },
+    "onboarding.what_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترجم أي لعبة إلى العربية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translate any game into Arabic"
           }
         }
       }
@@ -2846,13 +3883,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "التشغيل عن بُعد بحساب ثانٍ على هذا الجوال."
+            "value" : "اربط الجوال بجهازك مباشرة بحساب ثانٍ."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remote Play with a second account on this phone."
+            "value" : "Link this phone to your console with a second account."
           }
         }
       }
@@ -2863,13 +3900,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "جاهز. افتح تطبيق التشغيل عن بُعد قبل البدء."
+            "value" : "مربوط ويتصل عند البدء."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ready. Open the Remote Play app before you start."
+            "value" : "Linked; connects when you start."
           }
         }
       }
@@ -2880,13 +3917,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اربط البلايستيشن"
+            "value" : "اربط جهازك"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connect your PlayStation"
+            "value" : "Connect your console"
           }
         }
       }
@@ -2965,13 +4002,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اضبط مكان الترجمة ثم ابدأ البث."
+            "value" : "اضبط مكان الترجمة ثم ابدأ اللعب."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set where subtitles appear, then start the broadcast."
+            "value" : "Set where subtitles appear, then start playing."
           }
         }
       }
@@ -2988,7 +4025,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Translating. Go back to the Remote Play app."
+            "value" : "Translating. Go back to the remote play app."
           }
         }
       }
@@ -3084,13 +4121,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ثبّت تطبيقنا على Google TV وامسح الرمز الظاهر عليه."
+            "value" : "ثبّت تطبيقنا على تلفزيون أندرويد وامسح الرمز الظاهر عليه."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Install our app on Google TV and scan the code it shows."
+            "value" : "Install our app on your Android TV and scan the code it shows."
           }
         }
       }
@@ -3537,6 +4574,40 @@
         }
       }
     },
+    "privacy.remote_text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عند ربط جهاز الألعاب تسجّل الدخول في صفحة الدخول الرسمية لحسابه، ولا نرى كلمة المرور. يحصل التطبيق على رقم حسابك فقط ويحفظه في Keychain مع مفاتيح الربط التي يعطيها الجهاز، ولا يحفظ رمز الدخول. صورة اللعبة تصل من الجهاز إلى جوالك مباشرة داخل شبكتك، وتُقرأ في الذاكرة ثم تُحذف، ولا تُحفظ ولا تُرسل إلى أي مكان. لا يُطلب الصوت، ولا يرسل التطبيق أي ضغطة إلى اللعبة. يمكنك إلغاء الربط من شاشة «اربط جهازك»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you link your console you sign in on its account's official page; we never see the password. The app gets only your account number and keeps it in the Keychain with the link keys the console gives; it does not keep the sign-in token. The game picture goes from the console straight to your phone inside your network, is read in memory and dropped, and is never saved or sent anywhere. No audio is requested and the app sends no button presses to the game. You can unlink on the Connect your console screen."
+          }
+        }
+      }
+    },
+    "privacy.remote_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التشغيل عن بُعد مع جهاز الألعاب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remote play with your console"
+          }
+        }
+      }
+    },
     "privacy.server.text" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3549,7 +4620,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Off by default. If you turn it on, text read in camera mode is sent to the SubGG server to be translated by a language model, and the translation is kept in a shared cache reused for all users. In Remote Play mode, the game's subtitle text is sent to the server only when it could not be translated on the device. Images are never sent and text is not linked to you: the app uses an anonymous device token. The server may use an outside AI provider to translate the text."
+            "value" : "Off by default. If you turn it on, text read in camera mode is sent to the SubGG server to be translated by a language model, and the translation is kept in a shared cache reused for all users. In remote play mode, the game's subtitle text is sent to the server only when it could not be translated on the device. Images are never sent and text is not linked to you: the app uses an anonymous device token. The server may use an outside AI provider to translate the text."
           }
         }
       }
@@ -4336,125 +5407,6 @@
         }
       }
     },
-    "setup.camera" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "على أي شاشة، والترجمة على الجوال"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On any screen, translation on the phone"
-          }
-        }
-      }
-    },
-    "setup.camera_detail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "وجّه الكاميرا إلى الشاشة وضع النص في المربع."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Point the camera at the screen and put the text in the box."
-          }
-        }
-      }
-    },
-    "setup.phone_game" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "على هذا الجوال"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On this phone"
-          }
-        }
-      }
-    },
-    "setup.phone_game_detail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "بث الشاشة يقرأ النص وأنت تلعب."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Screen broadcast reads the text while you play."
-          }
-        }
-      }
-    },
-    "setup.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أين تلعب؟"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Where do you play?"
-          }
-        }
-      }
-    },
-    "setup.tv_overlay" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "من جهاز الألعاب، والترجمة فوق اللعبة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "From a console, translation over the game"
-          }
-        }
-      }
-    },
-    "setup.tv_overlay_detail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اللعب عن بُعد والتلفزيون، خطوة بخطوة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remote Play and your TV, step by step."
-          }
-        }
-      }
-    },
     "share.as_image" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4591,6 +5543,23 @@
         }
       }
     },
+    "start.no_console" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اربط جهازك أولًا من الخطوة الأولى."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link your console first in step 1."
+          }
+        }
+      }
+    },
     "start.no_t_v" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4604,6 +5573,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No TV connected yet: translations will only show in this app."
+          }
+        }
+      }
+    },
+    "start.play" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ اللعب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start playing"
           }
         }
       }
@@ -4693,19 +5679,36 @@
         }
       }
     },
+    "start.step_open" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط «ابدأ اللعب»: تظهر شاشة اللعبة في التطبيق مباشرة من جهازك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Start playing: the game appears in the app, straight from your console."
+          }
+        }
+      }
+    },
     "start.step_play" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "العب على التلفزيون كالمعتاد؛ تظهر الترجمة العربية فوق الإنجليزية."
+            "value" : "العب على التلفزيون كالمعتاد، وأبقِ التطبيق مفتوحًا والجوال على الشاحن."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Play on the TV as usual; Arabic appears over the English."
+            "value" : "Play on the TV as usual; keep the app open and the phone charging."
           }
         }
       }
@@ -4716,13 +5719,30 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ارجع إلى تطبيق PS Remote Play واترك اللعبة ظاهرة."
+            "value" : "ارجع إلى تطبيق التشغيل عن بُعد واترك اللعبة ظاهرة."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go back to PS Remote Play and leave the game showing."
+            "value" : "Go back to the remote play app and leave the game showing."
+          }
+        }
+      }
+    },
+    "start.step_t_v" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقرأ التطبيق الترجمة من الصورة ويرسل العربية إلى التلفزيون."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app reads the subtitles from the picture and sends the Arabic to the TV."
           }
         }
       }
@@ -4812,19 +5832,716 @@
         }
       }
     },
-    "tab.more" : {
+    "stream.connecting" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المزيد"
+            "value" : "يتصل بجهاز الألعاب…"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "More"
+            "value" : "Connecting to your console…"
+          }
+        }
+      }
+    },
+    "stream.copy_log" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخ التفاصيل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy details"
+          }
+        }
+      }
+    },
+    "stream.ended" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتهى الاتصال: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connection ended: %@"
+          }
+        }
+      }
+    },
+    "stream.failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر الاتصال: %@. تأكد أن جهاز الألعاب يعمل وعلى الشبكة نفسها."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't connect: %@. Make sure the console is on and on the same network."
+          }
+        }
+      }
+    },
+    "stream.needs_login_pin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحساب الثاني محمي برمز دخول على الجهاز. أزل الرمز من إعدادات المستخدم على جهاز الألعاب ثم أعد المحاولة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The second account has a sign-in passcode on the console. Remove it in the console's user settings, then try again."
+          }
+        }
+      }
+    },
+    "stream.not_linked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اربط جهازك أولًا من الخطوة الأولى."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link your console first in step 1."
+          }
+        }
+      }
+    },
+    "stream.retry" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة المحاولة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        }
+      }
+    },
+    "stream.show_details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفاصيل الاتصال"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connection details"
+          }
+        }
+      }
+    },
+    "stream.show_region" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار منطقة الترجمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show subtitle area"
+          }
+        }
+      }
+    },
+    "stream.timed_out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يرد جهاز الألعاب خلال 25 ثانية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The console didn't answer within 25 seconds"
+          }
+        }
+      }
+    },
+    "stream.waking" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يوقظ جهاز الألعاب من وضع الراحة…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waking your console from rest mode…"
+          }
+        }
+      }
+    },
+    "subscription.active" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اشتراكك فعّال: ترجمة مباشرة بلا حد."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your subscription is active: unlimited live translation."
+          }
+        }
+      }
+    },
+    "subscription.banner_active" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اشتراكك فعّال: ترجمة بلا حد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active: unlimited translation"
+          }
+        }
+      }
+    },
+    "subscription.banner_free" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متبقٍ %lld من %lld دقيقة مجانية اليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld free minutes left today"
+          }
+        }
+      }
+    },
+    "subscription.banner_used" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتهت دقائق اليوم المجانية. اشترك لتكمل."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's free minutes are used. Subscribe to keep going."
+          }
+        }
+      }
+    },
+    "subscription.benefit_cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ألغِ متى شئت من إعدادات App Store"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel anytime in App Store settings"
+          }
+        }
+      }
+    },
+    "subscription.benefit_modes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكاميرا وألعاب الجوال، بلا توقف"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera and phone games, without stopping"
+          }
+        }
+      }
+    },
+    "subscription.benefit_unlimited" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترجمة مباشرة بلا حد يومي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live translation with no daily limit"
+          }
+        }
+      }
+    },
+    "subscription.best_value" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأوفر"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Best value"
+          }
+        }
+      }
+    },
+    "subscription.continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اشترك الآن"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscribe Now"
+          }
+        }
+      }
+    },
+    "subscription.every_month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل شهر"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "per month"
+          }
+        }
+      }
+    },
+    "subscription.every_week" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل أسبوع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "per week"
+          }
+        }
+      }
+    },
+    "subscription.failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يكتمل الشراء. حاول مرة أخرى."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase didn't complete. Try again."
+          }
+        }
+      }
+    },
+    "subscription.free_left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متبقٍ لك اليوم %lld دقيقة مجانية من الترجمة المباشرة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld free minutes of live translation left today."
+          }
+        }
+      }
+    },
+    "subscription.free_used" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدمت دقائقك المجانية الـ%lld لليوم. اشترك لتكمل، أو عُد غدًا."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've used today's %lld free minutes. Subscribe to keep going, or come back tomorrow."
+          }
+        }
+      }
+    },
+    "subscription.manage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إدارة الاشتراك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Subscription"
+          }
+        }
+      }
+    },
+    "subscription.monthly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شهري"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly"
+          }
+        }
+      }
+    },
+    "subscription.nothing_to_restore" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد اشتراك سابق لهذا الحساب."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No previous subscription was found for this account."
+          }
+        }
+      }
+    },
+    "subscription.pending" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الشراء بانتظار الموافقة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase is waiting for approval."
+          }
+        }
+      }
+    },
+    "subscription.per_week_equivalent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "≈ %@ في الأسبوع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "≈ %@ a week"
+          }
+        }
+      }
+    },
+    "subscription.privacy_link" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سياسة الخصوصية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Policy"
+          }
+        }
+      }
+    },
+    "subscription.renews_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتجدد تلقائيًا، وتلغيه متى شئت."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renews automatically. Cancel anytime."
+          }
+        }
+      }
+    },
+    "subscription.restore" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استعادة المشتريات"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchases"
+          }
+        }
+      }
+    },
+    "subscription.save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وفّر %lld٪"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save %lld%%"
+          }
+        }
+      }
+    },
+    "subscription.subscribe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اشترك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscribe"
+          }
+        }
+      }
+    },
+    "subscription.terms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتجدد الاشتراك تلقائيًا ويُخصم من حساب Apple حتى تلغيه من إعدادات حسابك في App Store قبل 24 ساعة على الأقل من نهاية الفترة. 30 دقيقة من الترجمة المباشرة مجانية كل يوم، والترجمة الفورية (تصوير الشاشة والصور) مجانية دائمًا."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The subscription renews automatically and is charged to your Apple Account until you cancel it in your App Store account settings at least 24 hours before the period ends. 30 minutes of live translation are free every day, and instant translation (screen photos and pictures) is always free."
+          }
+        }
+      }
+    },
+    "subscription.terms_link" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شروط الاستخدام"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms of Use"
+          }
+        }
+      }
+    },
+    "subscription.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مترجم الألعاب Pro"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Translator Pro"
+          }
+        }
+      }
+    },
+    "subscription.unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر تحميل الاشتراكات الآن. تأكد من الاتصال بالإنترنت وحاول لاحقًا."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscriptions couldn't load right now. Check your connection and try again later."
+          }
+        }
+      }
+    },
+    "subscription.weekly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسبوعي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekly"
+          }
+        }
+      }
+    },
+    "tab.devices" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أجهزتي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Devices"
+          }
+        }
+      }
+    },
+    "tab.instant" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترجم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translate"
           }
         }
       }
@@ -4842,6 +6559,91 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Play"
+          }
+        }
+      }
+    },
+    "translate.instant" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فوري"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instant"
+          }
+        }
+      }
+    },
+    "translate.live" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مباشر"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live"
+          }
+        }
+      }
+    },
+    "translate.live_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld دقيقة مجانًا كل يوم، وبلا حد مع Pro."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld free minutes every day, unlimited with Pro."
+          }
+        }
+      }
+    },
+    "translate.subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بالجوال: صورة واحدة مجانًا، أو ترجمة مباشرة وأنت تلعب."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With your phone: one free photo, or live translation as you play."
+          }
+        }
+      }
+    },
+    "translate.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترجم لعبتك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translate your game"
           }
         }
       }
@@ -5016,19 +6818,53 @@
         }
       }
     },
+    "tv.install_address" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العنوان الذي تكتبه في التلفزيون:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The address to type on the TV:"
+          }
+        }
+      }
+    },
+    "tv.install_guide" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الشرح الكامل على الموقع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full guide on the website"
+          }
+        }
+      }
+    },
     "tv.install_note" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يعمل على أجهزة التلفزيون المزوّدة بنظام Google TV أو Android TV. لم يُجرَّب بعدُ على كل الأنواع: استخدم زر الاختبار للتأكد."
+            "value" : "يعمل على التلفزيونات الذكية التي نظامها أندرويد مدمج فيها. لا يعمل مع العصي والصناديق الخارجية، ولا مع التلفزيونات بأنظمة أخرى."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Works on TVs with Google TV or Android TV built in. Not every model has been tried yet: use the test button to check."
+            "value" : "Works on smart TVs with Android built in. Not with streaming sticks or external boxes, nor TVs running other systems."
           }
         }
       }
@@ -5039,13 +6875,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ثبّت تطبيق «مترجم الألعاب» للتلفزيون وافتحه."
+            "value" : "على التلفزيون افتح Google Play، وابحث عن تطبيق Downloader (من AFTVnews) وثبّته."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Install the Game Translator TV app and open it."
+            "value" : "On the TV, open Google Play, find the Downloader app (by AFTVnews) and install it."
           }
         }
       }
@@ -5056,13 +6892,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اسمح له بالظهور فوق التطبيقات عندما يطلب ذلك."
+            "value" : "افتح Downloader، واكتب العنوان أعلاه في خانة العنوان، ثم اضغط Go."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allow it to appear over other apps when it asks."
+            "value" : "Open Downloader, type the address above in the address box, then press Go."
           }
         }
       }
@@ -5073,13 +6909,47 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اجعل الجوال والتلفزيون على الشبكة نفسها، ثم امسح الرمز الظاهر على التلفزيون."
+            "value" : "إن طلب التلفزيون الإذن: اضغط «الإعدادات»، وفعّل «السماح من هذا المصدر»، ثم ارجع واضغط «تثبيت»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep the phone and TV on the same network, then scan the code on the TV."
+            "value" : "If the TV asks: press Settings, turn on Allow from this source, then go back and press Install."
+          }
+        }
+      }
+    },
+    "tv.install_step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح «مترجم الألعاب TV» واضغط «السماح بالظهور فوق التطبيقات»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Game Translator TV and press Allow over other apps."
+          }
+        }
+      }
+    },
+    "tv.install_step5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اجعل الجوال والتلفزيون على الشبكة نفسها، ثم امسح الرمز الظاهر على التلفزيون هنا."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the phone and TV on the same network, then scan the code on the TV here."
           }
         }
       }
@@ -5090,13 +6960,30 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "على التلفزيون"
+            "value" : "أضف التطبيق إلى التلفزيون (مرة واحدة)"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the TV"
+            "value" : "Add the app to your TV (once)"
+          }
+        }
+      }
+    },
+    "tv.install_unknown_sources" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يظهر خيار السماح؟ ابحث في إعدادات التلفزيون عن: التطبيقات ← الوصول الخاص ← تثبيت التطبيقات غير المعروفة، وفعّله لتطبيق Downloader."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Allow option? In the TV's settings look for Apps → Special app access → Install unknown apps, and turn it on for Downloader."
           }
         }
       }
@@ -5362,13 +7249,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حوّل التلفزيون إلى مدخل البلايستيشن (HDMI) ثم اضغط «اختبار». إن ظهر النص فوق صورة اللعبة فالتلفزيون يدعم الترجمة فوق اللعب."
+            "value" : "حوّل التلفزيون إلى مدخل جهاز الألعاب (HDMI) ثم اضغط «اختبار». إن ظهر النص فوق صورة اللعبة فالتلفزيون يدعم الترجمة فوق اللعب."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Switch the TV to the PlayStation input (HDMI), then tap Test. If the text appears over the game picture, your TV supports it."
+            "value" : "Switch the TV to the console's input (HDMI), then tap Test. If the text appears over the game picture, your TV supports it."
           }
         }
       }

@@ -8,8 +8,6 @@ nonisolated struct RemotePlaySettings: Equatable, Sendable {
     /// On when the broadcast was started for remote play: it then reads only the region and sends to the TV.
     /// Off for a game on this phone, where the whole screen goes to the transcript.
     var sendsToTV = false
-    /// The user said the console and the remote-play app are set up (step 1 on the home screen).
-    var isConsoleReady = false
 
     /// The bottom 30% of the picture, where nearly every game puts subtitles.
     static let subtitles = CGRect(x: 0.05, y: 0.68, width: 0.9, height: 0.3)

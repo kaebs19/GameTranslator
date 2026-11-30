@@ -1,46 +1,111 @@
-# App Store listing draft
+# صفحة المتجر: مترجم الألعاب
 
-No game names, logos or trademarks here, in keywords, or in screenshots.
+انسخ كل حقل كما هو. الطول محسوب ضمن حدود App Store. لا تضف أسماء أجهزة ألعاب أو ألعاب أو شركات (PlayStation وSony وأسماء الألعاب…)، فهذا سبب شائع للرفض.
 
-## العربية
-**الاسم:** مترجم الألعاب
-**العنوان الفرعي (30 حرفًا كحد أقصى):** ترجمة نصوص الشاشة للعربية
+---
 
-**الوصف**
+## العربية (Arabic)
 
-يترجم النص الظاهر في لعبتك إلى العربية على جهازك.
+### Subtitle (30 حرفًا كحد أقصى)
+```
+ترجمة الألعاب إلى العربية
+```
 
-• ترجمة فورية: اختر لقطة شاشة وستظهر الترجمة فوق النص الأصلي أو كقائمة.
-• ترجمة بالكاميرا: وجّهها إلى التلفاز أو الكمبيوتر وضع النص داخل المربع.
-• ترجمة مباشرة: ابدأ البث بنفسك، والعب، ثم ارجع لقراءة الترجمة دون تكرار.
-• اختصار للنقر على الخلف وزر الإجراء.
-• أضف لغات أخرى من اللغات التي يدعمها جهازك.
+### Promotional Text (170 حرفًا كحد أقصى، 118 مستخدم)
+```
+ترجم ألعابك إلى العربية: صوّر الشاشة مجانًا، أو تابع الترجمة مباشرة وأنت تلعب. كل شيء على جهازك، بلا حساب ولا إعلانات.
+```
 
-عن البث: تبدؤه بنفسك لترجمة النص الظاهر على الشاشة. لا يُسجَّل أي شيء ولا يُرفع. أوقفه في أي وقت.
+### Keywords (100 حرف كحد أقصى، 94 مستخدم)
+```
+ترجمة,ألعاب,عربي,مترجم,ترجمة فورية,تعريب,ترجمة الشاشة,لقطة شاشة,كاميرا,قيمرز,ترجمة مباشرة,حوار
+```
 
-الخصوصية: بلا حساب ولا إعلانات ولا تتبّع. الترجمة السحابية اختيارية ومتوقفة افتراضيًا.
+### Description
+```
+افهم كل حوار ومهمة وقائمة في ألعابك، بالعربية.
 
-ملاحظات: لا يعدّل التطبيق أي لعبة ولا يعرض نافذة فوقها. الترجمة على الجهاز تحتاج إلى تنزيل حزمة اللغة مرة واحدة.
+مترجم الألعاب يقرأ النص الإنجليزي الظاهر على الشاشة ويترجمه إلى العربية خلال لحظة. القراءة والترجمة تتم على جهازك، ولا تُحفظ صورك.
 
-## English
-**Name:** Game Translator
-**Subtitle (30 characters max):** Translate on-screen game text
+ترجمة فورية، مجانية دائمًا
+• صوّر شاشة التلفزيون أو الكمبيوتر صورة واحدة، وتظهر الترجمة مكتوبة فوق النص.
+• اختر صورة من الألبوم أو آخر لقطة شاشة، والنتيجة صورة مترجمة تحفظها أو تشاركها.
 
-**Description**
+ترجمة مباشرة وأنت تلعب
+• الكاميرا المباشرة: وجّه الجوال إلى الشاشة وتابع الترجمة سطرًا بسطر.
+• ألعاب الجوال: ابدأ بث الشاشة والعب، وتُجمع الترجمة في سجل تقرؤه متى شئت، مع نشاط مباشر على شاشة القفل.
+• فوق اللعبة على التلفزيون: اربط جهاز الألعاب في شبكة بيتك، وتطبيقنا على تلفزيون أندرويد يكتب العربية فوق الترجمة الإنجليزية وأنت تلعب كالمعتاد.
 
-Translates text visible in your game, on your device.
+ترجمة أدق للعامية (اختيارية)
+فعّل «الترجمة المحسّنة» لترجمة تفهم لغة الشارع والحوار، بالفصحى أو باللهجة الخليجية. يُرسل النص المقروء فقط، لا الصور.
 
-• Instant: choose a screenshot and see the translation over the original text or as a list.
-• Camera: point at a TV or computer and put the text inside the box.
-• Live: start a broadcast yourself, play, then come back to read the translation without repeats.
-• A shortcut for Back Tap and the Action Button.
-• Add more languages from those your device supports.
+خصوصيتك أولًا
+• بلا حساب ولا إعلانات ولا تتبّع.
+• لا تُحفظ الصور ولا الفيديو. السجل على جهازك، وتمسحه متى شئت.
 
-About the broadcast: you start it yourself to translate on-screen text. Nothing is recorded or uploaded. Stop it at any time.
+مترجم الألعاب Pro
+٣٠ دقيقة من الترجمة المباشرة مجانًا كل يوم، والترجمة الفورية مجانية دائمًا. اشترك أسبوعيًا أو شهريًا لترجمة مباشرة بلا حد.
+يُخصم الاشتراك من حساب Apple، ويتجدد تلقائيًا ما لم تلغه قبل 24 ساعة على الأقل من نهاية الفترة. تدير الاشتراك وتلغيه من إعدادات حسابك في App Store.
 
-Privacy: no account, ads or tracking. Cloud translation is optional and off by default.
+شروط الاستخدام: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+سياسة الخصوصية: https://subgg.app/privacy/
+```
 
-Notes: the app does not modify games or draw over them. On-device translation needs a one-time language download.
+---
 
-## Before publishing
-- Live translations update while playing only in some cases (Translate button on iOS 26+, or experimental capture on iOS 27+). Do not promise more than that.
+## English (U.S.)
+
+### Subtitle (30 max)
+```
+Translate games into Arabic
+```
+
+### Promotional Text (170 max, 140 used)
+```
+Translate your games into Arabic: snap the screen for free, or follow live translations as you play. All on your device, no account, no ads.
+```
+
+### Keywords (100 max, 97 used)
+```
+translate,game,arabic,translator,subtitles,screen,ocr,camera,screenshot,gaming,live,instant,gamer
+```
+
+### Description
+```
+Understand every line of dialogue, mission and menu in your games, in Arabic.
+
+Game Translator reads the English text on screen and translates it into Arabic in a moment. Reading and translation happen on your device, and your pictures are never saved.
+
+INSTANT TRANSLATION, ALWAYS FREE
+• Take one photo of your TV or computer screen, and the translation is written over the text.
+• Pick a picture or your latest screenshot and get a translated image to save or share.
+
+LIVE TRANSLATION AS YOU PLAY
+• Live camera: point your phone at the screen and follow the translation line by line.
+• Phone games: start a screen broadcast and play; translations collect in a transcript, with a Live Activity on the Lock Screen.
+• Over the game on your TV: link your game console on your home network, and our Android TV app writes the Arabic over the English subtitles while you play as usual.
+
+BETTER TRANSLATION FOR SLANG (OPTIONAL)
+Turn on Enhanced Translation for translations that understand street talk and dialogue, in Modern Standard or Gulf Arabic. Only the text read is sent, never images.
+
+PRIVACY FIRST
+• No account, no ads, no tracking.
+• No pictures or video are saved. History stays on your device and you can clear it anytime.
+
+GAME TRANSLATOR PRO
+30 minutes of live translation are free every day, and instant translation is always free. Subscribe weekly or monthly for unlimited live translation.
+Payment is charged to your Apple Account. The subscription renews automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel it in your App Store account settings.
+
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://subgg.app/privacy/
+```
+
+---
+
+## روابط الصفحة
+- Support URL: `https://subgg.app/contact/`
+- Marketing URL: `https://subgg.app/`
+- Privacy Policy URL: `https://subgg.app/privacy/`
+
+## لقطات الشاشة
+اللقطات الخام بلا تصميم في `~/Downloads/GameTranslator-Design/app-screenshots/`، بمقاس 6.9 إنش (1320×2868)، وهو المقاس الذي يطلبه App Store للآيفون.

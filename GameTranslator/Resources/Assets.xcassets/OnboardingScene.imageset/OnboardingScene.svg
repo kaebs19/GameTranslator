@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="196" viewBox="0 0 324 196">
+<defs>
+<linearGradient id="ob1Sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#121A3C"></stop>
+<stop offset="1" stop-color="#3B2C6E"></stop>
+</linearGradient>
+<radialGradient id="ob1Moon" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFE7B0" stop-opacity="0.55"></stop>
+<stop offset="1" stop-color="#FFE7B0" stop-opacity="0"></stop>
+</radialGradient>
+</defs>
+<rect width="324" height="196" fill="url(#ob1Sky)"></rect>
+<circle cx="248" cy="48" r="40" fill="url(#ob1Moon)"></circle>
+<circle cx="248" cy="48" r="17" fill="#F7EBCB"></circle>
+<circle cx="242" cy="44" r="3" fill="#E6D6AE"></circle>
+<circle cx="253" cy="54" r="2" fill="#E6D6AE"></circle>
+<g fill="#FFFFFF">
+<circle cx="30" cy="26" r="1.2" opacity="0.8"></circle>
+<circle cx="72" cy="48" r="1" opacity="0.6"></circle>
+<circle cx="118" cy="20" r="1.4" opacity="0.9"></circle>
+<circle cx="160" cy="44" r="1" opacity="0.5"></circle>
+<circle cx="196" cy="18" r="1.2" opacity="0.7"></circle>
+<circle cx="296" cy="28" r="1" opacity="0.6"></circle>
+<circle cx="300" cy="78" r="1.2" opacity="0.5"></circle>
+<circle cx="52" cy="80" r="1" opacity="0.5"></circle>
+</g>
+<path d="M0 124L42 90L80 112L128 72L174 108L218 82L268 114L324 92V196H0Z" fill="#2A2258"></path>
+<path d="M0 152Q60 122 120 142T240 136T324 128V196H0Z" fill="#17123A"></path>
+<g fill="#17123A">
+<rect x="262" y="96" width="18" height="38"></rect>
+<path d="M258 98L271 80L284 98Z"></path>
+<rect x="282" y="110" width="12" height="24"></rect>
+</g>
+<rect x="268" y="106" width="5" height="8" rx="1.5" fill="#FFC56B"></rect>
+<rect x="286" y="118" width="4" height="6" rx="1.5" fill="#FFC56B" opacity="0.8"></rect>
+<circle cx="96" cy="140" r="14" fill="#FFC56B" opacity="0.22"></circle>
+<path d="M90 160V146a6 6 0 0 1 12 0V160Z" fill="#0D0A26"></path>
+<circle cx="96" cy="138" r="4.5" fill="#0D0A26"></circle>
+<circle cx="104" cy="148" r="2.6" fill="#FFD27A"></circle>
+<path d="M120 162V150a5 5 0 0 1 10 0V162Z" fill="#0D0A26"></path>
+<circle cx="125" cy="143" r="4" fill="#0D0A26"></circle>
+
+</svg>

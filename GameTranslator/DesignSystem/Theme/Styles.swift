@@ -89,6 +89,16 @@ extension View {
             .overlay { RoundedRectangle(cornerRadius: radius).strokeBorder(Color.appOutline, lineWidth: 1) }
     }
 
+    /// The status bar area covered in the screen's color, so scrolled content does not run under the time
+    /// and battery. For tab screens that scroll without a navigation bar.
+    func statusBarBackground() -> some View {
+        safeAreaInset(edge: .top, spacing: 0) {
+            Color.clear
+                .frame(height: 0)
+                .background(Color.appBackground.opacity(0.96), ignoresSafeAreaEdges: .top)
+        }
+    }
+
     /// Replaces the system grey of forms and lists.
     func appScreenBackground() -> some View {
         scrollContentBackground(.hidden)

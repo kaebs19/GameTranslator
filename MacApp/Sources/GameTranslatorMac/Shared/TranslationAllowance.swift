@@ -1,0 +1,1 @@
+../../../../GameTranslator/Core/Subscription/TranslationAllowance.swift

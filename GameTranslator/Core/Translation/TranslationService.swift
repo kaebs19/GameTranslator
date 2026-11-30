@@ -107,7 +107,13 @@ final class TranslationService: TranslationProviding, LanguagePreparing {
 
     // MARK: Preparing
 
-    func readiness(of pair: LanguagePair) async -> LanguageReadiness { await systemReadiness(pair) }
+    func readiness(of pair: LanguagePair) async -> LanguageReadiness {
+        #if DEBUG
+        // Store screenshots on the simulator, which has no translation models: -screenshotMode.
+        if ProcessInfo.processInfo.arguments.contains("-screenshotMode") { return .ready }
+        #endif
+        return await systemReadiness(pair)
+    }
 
     func prepare(_ pair: LanguagePair) async throws {
         guard isHostActive else { throw AppError.translationNeedsApp }

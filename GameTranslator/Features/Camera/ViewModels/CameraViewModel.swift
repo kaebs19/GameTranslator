@@ -44,6 +44,8 @@ final class CameraViewModel {
     private let history: any HistoryRecording
     private let tv: any TVPresenting
     private let refiner: (any TranslationRefining)?
+    /// Today's free time; the camera stops when it runs out.
+    private let allowance: (any TranslationTimeGating)?
     private let readableLanguages: Set<AppLanguage>
     /// A phone on a stand is not touched, and would lock in the middle of a game.
     private let keepScreenOn: (Bool) -> Void
@@ -61,6 +63,7 @@ final class CameraViewModel {
         camera: any CameraProviding, translator: any TranslationProviding, languages: any LanguagePreparing,
         speaker: any Speaking, settings: any SettingsStoring, history: any HistoryRecording,
         tv: any TVPresenting, refiner: (any TranslationRefining)? = nil, readableLanguages: Set<AppLanguage>,
+        allowance: (any TranslationTimeGating)? = nil,
         keepScreenOn: @escaping (Bool) -> Void,
         now: @escaping () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }
     ) {
@@ -72,6 +75,7 @@ final class CameraViewModel {
         self.history = history
         self.tv = tv
         self.refiner = refiner
+        self.allowance = allowance
         self.keepScreenOn = keepScreenOn
         self.now = now
         current = settings.load()
@@ -91,6 +95,7 @@ final class CameraViewModel {
         adoptSettings()
         guard !current.pair.isSameLanguage else { return state = .failed(.sameLanguage) }
         guard readableLanguages.contains(current.source) else { return state = .failed(.cameraLanguageUnsupported) }
+        if let allowance, !allowance.begin(.camera, onRunOut: { [weak self] in self?.stop() }) { return }
         state = .running
         if isTranslating { showOnTV() }
         applySpeed()
@@ -103,6 +108,7 @@ final class CameraViewModel {
     }
 
     func stop() {
+        allowance?.end(.camera)
         reading?.cancel()
         reading = nil
         camera.stop()

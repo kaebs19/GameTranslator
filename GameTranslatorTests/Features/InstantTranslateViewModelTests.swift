@@ -9,12 +9,30 @@ struct InstantTranslateViewModelTests {
     private let history = StubHistory()
 
     private func makeViewModel(
-        texts: [String] = ["Follow the car", "12:30"], photos: StubPhotoLibrary = StubPhotoLibrary()
+        texts: [String] = ["Follow the car", "12:30"], photos: StubPhotoLibrary = StubPhotoLibrary(),
+        refiner: StubRefiner? = nil
     ) -> InstantTranslateViewModel {
         InstantTranslateViewModel(
             translator: translator, recognizer: StubRecognizer(texts: texts), photos: photos, settings: settings,
-            history: history
+            history: history, refiner: refiner
         )
+    }
+
+    @Test func serverTranslationReplacesTheInstantOne() async throws {
+        let refiner = StubRefiner()
+        refiner.answer = ["Follow the car": "اتبع السيارة"]
+        let viewModel = makeViewModel(refiner: refiner)
+        let data = try TestImage.png(lines: ["x"])
+        viewModel.translate { data }
+        #expect(try await eventually { viewModel.result?.rows.first?.translation == "اتبع السيارة" })
+        #expect(refiner.requests.map(\.texts) == [["Follow the car"]])
+    }
+
+    @Test func noServerAnswerKeepsTheInstantOne() async throws {
+        let viewModel = makeViewModel(refiner: StubRefiner())
+        let data = try TestImage.png(lines: ["x"])
+        viewModel.translate { data }
+        #expect(try await result(of: viewModel).rows.map(\.translation) == ["ar:Follow the car"])
     }
 
     private func result(of viewModel: InstantTranslateViewModel) async throws -> TranslationResult {

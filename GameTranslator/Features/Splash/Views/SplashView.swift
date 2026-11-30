@@ -24,7 +24,7 @@ struct SplashView: View {
     private var name: some View {
         Text(.appName)
             .font(.title.bold())
-            .foregroundStyle(.white)
+            .foregroundStyle(Color.appTextPrimary)
             .fixedSize()
             .alignmentGuide(.bottom) { _ in -AppSpacing.large }
             .opacity(showsName ? 1 : 0)

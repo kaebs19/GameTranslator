@@ -1,3 +1,7 @@
+#if REMOTE_PLAY
+// Remote Play builds only (Debug, TestFlight). The App Store build has no PlayStation
+// or TV-setup code and does not link chiaki (AGPL): see Docs/APP_STORE_BUILD.md.
+
 import Foundation
 import Observation
 
@@ -60,3 +64,5 @@ final class TVSetupViewModel {
         link.styleDidChange()
     }
 }
+
+#endif

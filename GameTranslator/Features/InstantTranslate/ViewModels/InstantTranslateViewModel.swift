@@ -20,6 +20,8 @@ final class InstantTranslateViewModel {
     private let photos: any PhotoLibraryProviding
     private let settings: any SettingsStoring
     private let history: any HistoryRecording
+    /// The server's better translation, when the user turned it on; replaces the instant one.
+    private let refiner: (any TranslationRefining)?
     @ObservationIgnored private var usedSettings: AppSettings?
     @ObservationIgnored private var work: Task<Void, Never>?
 
@@ -28,13 +30,15 @@ final class InstantTranslateViewModel {
         recognizer: any TextRecognizing,
         photos: any PhotoLibraryProviding,
         settings: any SettingsStoring,
-        history: any HistoryRecording
+        history: any HistoryRecording,
+        refiner: (any TranslationRefining)? = nil
     ) {
         self.translator = translator
         self.recognizer = recognizer
         self.photos = photos
         self.settings = settings
         self.history = history
+        self.refiner = refiner
     }
 
     var isIdle: Bool {
@@ -124,6 +128,20 @@ final class InstantTranslateViewModel {
             pair: current.pair, source: .photo
         )
         state = .finished(result)
+        try await refine(image, blocks: blocks, translations: translations, pair: current.pair)
+    }
+
+    /// The on-device result shows at once; the server's, if any, redraws the picture a moment later.
+    private func refine(_ image: CGImage, blocks: [TextBlock], translations: [String: String], pair: LanguagePair) async throws {
+        guard let refiner else { return }
+        let better = await refiner.refined(blocks.map(\.text), pair: pair, context: [])
+        try Task.checkCancellation()
+        guard !better.isEmpty else { return }
+        let improved = try await makeResult(
+            image: image, blocks: blocks, translations: translations.merging(better) { _, server in server }, pair: pair
+        )
+        try Task.checkCancellation()
+        state = .finished(improved)
     }
 
     private func makeResult(

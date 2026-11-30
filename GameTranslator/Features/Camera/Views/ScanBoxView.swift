@@ -37,7 +37,7 @@ struct ScanBoxView: View {
         Canvas { context, size in
             var path = Path(CGRect(origin: .zero, size: size))
             path.addRoundedRect(in: frame, cornerSize: CGSize(width: Self.corner, height: Self.corner))
-            context.fill(path, with: .color(AppPalette.background.color.opacity(0.55)), style: FillStyle(eoFill: true))
+            context.fill(path, with: .color(AppPalette.background.dark.color.opacity(0.55)), style: FillStyle(eoFill: true))
         }
         .allowsHitTesting(false)
     }

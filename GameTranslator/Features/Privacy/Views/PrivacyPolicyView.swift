@@ -15,6 +15,7 @@ struct PrivacyPolicyView: View {
         Topic(title: .privacyTextTitle, text: .privacyTextText),
         Topic(title: .privacyServerTitle, text: .privacyServerText),
         Topic(title: .privacyCloudTitle, text: .privacyCloudText),
+        Topic(title: .privacyRemoteTitle, text: .privacyRemoteText),
         Topic(title: .privacyTvTitle, text: .privacyTvText),
         Topic(title: .privacyAppleTitle, text: .privacyAppleText),
         Topic(title: .privacyContactTitle, text: .privacyContactText),

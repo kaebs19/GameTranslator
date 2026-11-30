@@ -1,3 +1,7 @@
+#if REMOTE_PLAY
+// Remote Play builds only (Debug, TestFlight). The App Store build has no PlayStation
+// or TV-setup code and does not link chiaki (AGPL): see Docs/APP_STORE_BUILD.md.
+
 import SwiftUI
 
 /// Where in the game picture the subtitles are. Drag the box, or its corner to resize it.
@@ -68,3 +72,5 @@ struct RegionPicker: View {
             .onEnded { _ in start = nil }
     }
 }
+
+#endif

@@ -1,3 +1,7 @@
+#if REMOTE_PLAY
+// Remote Play builds only (Debug, TestFlight). The App Store build has no PlayStation
+// or TV-setup code and does not link chiaki (AGPL): see Docs/APP_STORE_BUILD.md.
+
 import SwiftUI
 
 /// Three steps to Arabic subtitles on the TV: connect the console, connect the TV, start.
@@ -34,20 +38,15 @@ struct PlayHomeScreen: View {
             .padding(AppSpacing.regular)
             .frame(maxWidth: .infinity)
         }
+        .statusBarBackground()
         .background(Color.appBackground.ignoresSafeArea())
         .task { await viewModel.didAppear() }
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: AppSpacing.small) {
-            Text(.playTitle)
-                .font(.largeTitle.weight(.bold))
-                .foregroundStyle(Color.appTextPrimary)
-            Text(.playSubtitle)
-                .font(.subheadline)
-                .foregroundStyle(Color.appTextSecondary)
+        ScreenHeader(title: .playTitle, subtitle: .playSubtitle) {
+            HistoryButton { open(.history) }
         }
-        .padding(.top, AppSpacing.regular)
     }
 
     @ViewBuilder private var languageWarning: some View {
@@ -246,3 +245,5 @@ extension SubtitleTranslator.Source {
         }
     }
 }
+
+#endif

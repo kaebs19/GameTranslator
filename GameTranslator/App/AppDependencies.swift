@@ -1,3 +1,4 @@
+import AVFoundation
 import UIKit
 import UserNotifications
 
@@ -9,6 +10,9 @@ final class AppDependencies {
     /// Lives as long as the process: Live Activity buttons use it without any view.
     let liveViewModel: LiveViewModel
     let tvLink: TVLink
+    /// Free daily time for live modes, unlimited while subscribed.
+    let allowance = TranslationAllowance(store: UserDefaultsDailyUsageStore())
+    let subscriptions = SubscriptionStore()
     private let notificationTaps: NotificationTapHandler
     private let notifications: any NotificationProviding
     private let cache: TranslationCache
@@ -17,6 +21,9 @@ final class AppDependencies {
     private let photos: any PhotoLibraryProviding
     private let history: HistoryStore
     private let keys: any KeyStoring = KeychainKeyStore()
+    #if REMOTE_PLAY
+    private let consoleStore: any RegisteredConsoleStoring = KeychainConsoleStore()
+    #endif
     private let cloudTranslator: any CloudTranslating = GoogleCloudTranslator()
     private let refiner: ServerRefiner
 
@@ -35,9 +42,11 @@ final class AppDependencies {
         liveViewModel = LiveViewModel(
             feed: Self.makeFeed(settings: settings), translator: translationService, settings: settings,
             activity: SystemLiveActivityController(), notifications: notifications, history: history,
-            isAppActive: { UIApplication.shared.applicationState == .active }
+            isAppActive: { UIApplication.shared.applicationState == .active }, allowance: allowance
         )
         tvLink = TVLink(store: AppGroupPairedTVStore(), settings: settings, channel: LiveChannel.appGroup())
+        let allowance = allowance
+        subscriptions.onChange = { allowance.isSubscribed = $0 }
         notificationTaps = NotificationTapHandler { AppRouter.shared.open(.live) }
         // Both must be in place before launch finishes, or a tap that started the app is lost.
         UNUserNotificationCenter.current().delegate = notificationTaps
@@ -67,7 +76,8 @@ final class AppDependencies {
             recognizer: recognizer,
             photos: photos,
             settings: settings,
-            history: history
+            history: history,
+            refiner: refiner
         )
     }
 
@@ -81,25 +91,81 @@ final class AppDependencies {
         CameraViewModel(
             camera: SystemCamera(), translator: translationService, languages: translationService,
             speaker: SystemSpeaker(), settings: settings, history: history, tv: tvLink, refiner: refiner,
-            readableLanguages: recognizer.readableLanguages,
+            readableLanguages: recognizer.readableLanguages, allowance: allowance,
             keepScreenOn: { UIApplication.shared.isIdleTimerDisabled = $0 }
         )
+    }
+
+    func makeDevicesViewModel() -> DevicesViewModel {
+        let cameraAccess: () -> DevicesViewModel.CameraAccess = {
+            switch AVCaptureDevice.authorizationStatus(for: .video) {
+            case .authorized: .allowed
+            case .notDetermined: .notAsked
+            default: .denied
+            }
+        }
+        #if REMOTE_PLAY
+        let consoles = consoleStore, tv = tvLink
+        return DevicesViewModel(
+            allowance: allowance, live: liveViewModel, settings: settings, languages: translationService,
+            cameraAccess: cameraAccess, consoleName: { consoles.load()?.name }, tvName: { tv.paired?.name }
+        )
+        #else
+        return DevicesViewModel(
+            allowance: allowance, live: liveViewModel, settings: settings, languages: translationService,
+            cameraAccess: cameraAccess
+        )
+        #endif
+    }
+
+    func makeSubscriptionViewModel() -> SubscriptionViewModel {
+        SubscriptionViewModel(store: subscriptions, allowance: allowance)
     }
 
     func makeTranslationResultViewModel(_ result: TranslationResult) -> TranslationResultViewModel {
         TranslationResultViewModel(result: result, photos: photos)
     }
 
+    #if REMOTE_PLAY
     func makePlayHomeViewModel() -> PlayHomeViewModel {
         let live = liveViewModel
         return PlayHomeViewModel(
-            tv: tvLink, settings: settings, languages: translationService, isBroadcastRunning: { live.isRunning }
+            tv: tvLink, consoles: consoleStore, settings: settings, languages: translationService,
+            isBroadcastRunning: { live.isRunning }
+        )
+    }
+
+    func makeConsoleSetupViewModel() -> ConsoleSetupViewModel { ConsoleSetupViewModel(store: consoleStore) }
+
+    /// The app is open while the game streams, so the normal translation service (with its view host) is used.
+    func makeStreamViewModel() -> StreamViewModel {
+        let service = translationService
+        let cache = cache
+        let settings = settings
+        return StreamViewModel(
+            consoles: consoleStore, settings: settings,
+            makeTranslator: {
+                let current = settings.load()
+                let server = SubGGClient()
+                let style = current.server.style
+                let viaServer: SubtitleTranslator.Translate? = current.server.isEnabled
+                    ? { @Sendable texts, pair in try await server.translate(texts, pair: pair, style: style, context: []) }
+                    : nil
+                return SubtitleTranslator(
+                    phrases: .bundled, memory: cache,
+                    device: { @Sendable texts, pair in try await service.translations(for: texts, pair: pair) },
+                    server: viaServer
+                )
+            },
+            keepScreenOn: { UIApplication.shared.isIdleTimerDisabled = $0 },
+            allowance: allowance
         )
     }
 
     func makeTVSetupViewModel() -> TVSetupViewModel {
         TVSetupViewModel(link: tvLink, discovery: BonjourTVDiscovery(), settings: settings)
     }
+    #endif
 
     func makeSettingsViewModel() -> SettingsViewModel {
         SettingsViewModel(

@@ -92,11 +92,10 @@ struct IconTile: View {
     let tint: Color
 
     var body: some View {
-        Image(systemName: icon)
-            .font(.system(size: 16, weight: .semibold))
+        AppIcon(icon, size: 20, filled: true)
             .foregroundStyle(tint)
             .frame(width: Self.size, height: Self.size)
-            .background(tint.opacity(0.18), in: .rect(cornerRadius: 10))
+            .background(tint.opacity(0.16), in: .rect(cornerRadius: 10))
             .accessibilityHidden(true)
     }
 }

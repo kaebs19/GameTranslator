@@ -5,11 +5,16 @@ struct SettingsScreen: View {
     private let makeCloudViewModel: () -> CloudSettingsViewModel
     private let interface: InterfaceLanguageModel
     private let showOnboarding: () -> Void
+    private let allowance: TranslationAllowance
+    private let openSubscription: () -> Void
 
     init(
         viewModel: SettingsViewModel, makeCloudViewModel: @escaping () -> CloudSettingsViewModel,
-        interface: InterfaceLanguageModel, showOnboarding: @escaping () -> Void
+        interface: InterfaceLanguageModel, allowance: TranslationAllowance,
+        openSubscription: @escaping () -> Void, showOnboarding: @escaping () -> Void
     ) {
+        self.allowance = allowance
+        self.openSubscription = openSubscription
         _viewModel = State(initialValue: viewModel)
         self.makeCloudViewModel = makeCloudViewModel
         self.interface = interface
@@ -19,6 +24,11 @@ struct SettingsScreen: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    SubscriptionBanner(allowance: allowance, open: openSubscription)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
                 Group {
                     languagesSection
                     boxSection

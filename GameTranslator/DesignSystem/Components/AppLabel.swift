@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Localized title with an SF Symbol. `isWide` fills the available width, for full-size buttons.
+/// Localized title with an app icon (`gt.` names) or an SF Symbol. `isWide` fills the available width, for full-size buttons.
 struct AppLabel: View {
+    @ScaledMetric(relativeTo: .body) private var iconSize: CGFloat = 20
     let title: LocalizedStringResource
     let icon: String
     let isWide: Bool
@@ -14,7 +15,9 @@ struct AppLabel: View {
     }
 
     var body: some View {
-        Label { Text(title) } icon: { Image(systemName: icon) }
+        Label { Text(title) } icon: {
+            if AppIcon.isCustom(icon) { AppIcon(icon, size: iconSize) } else { Image(systemName: icon) }
+        }
             .frame(maxWidth: isWide ? .infinity : nil)
     }
 }
