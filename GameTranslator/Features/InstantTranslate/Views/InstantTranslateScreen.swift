@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// Shown over the home screen while an image is translated.
@@ -5,6 +6,7 @@ struct InstantTranslateScreen: View {
     let viewModel: InstantTranslateViewModel
     let makeResultViewModel: (TranslationResult) -> TranslationResultViewModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.requestReview) private var requestReview
 
     var body: some View {
         NavigationStack {
@@ -15,6 +17,16 @@ struct InstantTranslateScreen: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbar }
         }
+        .task(id: viewModel.asksForReview) { await askForReviewIfDue() }
+    }
+
+    /// Waits a moment so the person sees the translated picture before iOS may ask for a rating.
+    private func askForReviewIfDue() async {
+        guard viewModel.asksForReview else { return }
+        try? await Task.sleep(for: .seconds(2))
+        guard !Task.isCancelled else { return }
+        viewModel.asksForReview = false
+        requestReview()
     }
 
     @ViewBuilder private var content: some View {

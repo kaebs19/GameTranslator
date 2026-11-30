@@ -133,8 +133,16 @@ struct SettingsScreen: View {
             AppButton(.settingsShowOnboarding, icon: "questionmark.circle") {
                 showOnboarding()
             }
+            Link(destination: Self.sourceCode) {
+                AppLabel(.settingsSourceCode, icon: "chevron.left.forwardslash.chevron.right")
+            }
+        } footer: {
+            Text(.settingsSourceCodeFooter)
         }
     }
+
+    /// AGPL-3.0 (chiaki-ng) requires offering the full source to everyone who gets the app.
+    private static let sourceCode = URL(string: "https://github.com/kaebs19/GameTranslator")!
 
     private var liveSection: some View {
         Section {

@@ -21,6 +21,7 @@ final class AppDependencies {
     private let photos: any PhotoLibraryProviding
     private let history: HistoryStore
     private let keys: any KeyStoring = KeychainKeyStore()
+    private let reviewPrompt: any ReviewPrompting = ReviewPrompt()
     #if REMOTE_PLAY
     private let consoleStore: any RegisteredConsoleStoring = KeychainConsoleStore()
     #endif
@@ -77,7 +78,8 @@ final class AppDependencies {
             photos: photos,
             settings: settings,
             history: history,
-            refiner: refiner
+            refiner: refiner,
+            reviewPrompt: reviewPrompt
         )
     }
 

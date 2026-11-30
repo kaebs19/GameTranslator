@@ -13,6 +13,8 @@ final class InstantTranslateViewModel {
     }
 
     private(set) var state: State = .idle
+    /// Set after enough successful translations; the view asks iOS for a rating and clears it.
+    var asksForReview = false
     private var image: CGImage?
 
     private let translator: any TranslationProviding
@@ -22,6 +24,7 @@ final class InstantTranslateViewModel {
     private let history: any HistoryRecording
     /// The server's better translation, when the user turned it on; replaces the instant one.
     private let refiner: (any TranslationRefining)?
+    private let reviewPrompt: (any ReviewPrompting)?
     @ObservationIgnored private var usedSettings: AppSettings?
     @ObservationIgnored private var work: Task<Void, Never>?
 
@@ -31,7 +34,8 @@ final class InstantTranslateViewModel {
         photos: any PhotoLibraryProviding,
         settings: any SettingsStoring,
         history: any HistoryRecording,
-        refiner: (any TranslationRefining)? = nil
+        refiner: (any TranslationRefining)? = nil,
+        reviewPrompt: (any ReviewPrompting)? = nil
     ) {
         self.translator = translator
         self.recognizer = recognizer
@@ -39,6 +43,7 @@ final class InstantTranslateViewModel {
         self.settings = settings
         self.history = history
         self.refiner = refiner
+        self.reviewPrompt = reviewPrompt
     }
 
     var isIdle: Bool {
@@ -128,6 +133,7 @@ final class InstantTranslateViewModel {
             pair: current.pair, source: .photo
         )
         state = .finished(result)
+        if reviewPrompt?.recordSuccess() == true { asksForReview = true }
         try await refine(image, blocks: blocks, translations: translations, pair: current.pair)
     }
 

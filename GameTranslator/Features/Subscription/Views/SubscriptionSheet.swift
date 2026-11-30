@@ -1,7 +1,7 @@
 import StoreKit
 import SwiftUI
 
-/// "Game Translator Pro": unlimited live translation, weekly or monthly.
+/// "Game Translator Pro": unlimited live translation, weekly, monthly or yearly, with a free trial when offered.
 struct SubscriptionSheet: View {
     let viewModel: SubscriptionViewModel
     @Environment(\.dismiss) private var dismiss
@@ -127,19 +127,26 @@ struct SubscriptionSheet: View {
             } label: {
                 HStack(spacing: AppSpacing.small) {
                     if viewModel.isWorking { ProgressView().tint(.white) }
-                    Text(.subscriptionContinue)
+                    Text(viewModel.selectedPlan?.trialDays == nil ? .subscriptionContinue : .subscriptionStartTrial)
                 }
                 .frame(maxWidth: .infinity)
             }
             .buttonStyle(.primary)
             .disabled(viewModel.selectedID == nil || viewModel.isWorking)
-            Text(.subscriptionRenewsNote)
+            Text(renewalNote)
                 .font(.footnote)
                 .foregroundStyle(Color.appTextSecondary)
+                .multilineTextAlignment(.center)
             if let message {
                 Text(message).font(.footnote.weight(.medium)).foregroundStyle(Color.appWarning)
             }
         }
+    }
+
+    /// With a free trial, says plainly what is charged when it ends (App Review asks for this).
+    private var renewalNote: LocalizedStringResource {
+        guard let plan = viewModel.selectedPlan, plan.trialDays != nil else { return .subscriptionRenewsNote }
+        return .subscriptionTrialNote("\(plan.price) \(String(localized: plan.period.everyPeriod))")
     }
 
     private var active: some View {
@@ -192,7 +199,7 @@ struct SubscriptionSheet: View {
     private static let privacy = URL(string: "https://subgg.app/privacy/")!
 }
 
-/// One plan: selection mark, name, price; the monthly one shows its weekly cost and saving.
+/// One plan: selection mark, name, price, free trial; longer plans show their weekly cost and saving.
 private struct PlanCard: View {
     let plan: SubscriptionViewModel.Plan
     let isSelected: Bool
@@ -206,10 +213,10 @@ private struct PlanCard: View {
                     .foregroundStyle(isSelected ? AnyShapeStyle(AppGradient.brand) : AnyShapeStyle(Color.appOutline))
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: AppSpacing.small) {
-                        Text(plan.period == .week ? .subscriptionWeekly : .subscriptionMonthly)
+                        Text(plan.period.name)
                             .font(.headline)
                             .foregroundStyle(Color.appTextPrimary)
-                        if plan.period == .month {
+                        if plan.isBestValue {
                             Text(.subscriptionBestValue)
                                 .font(.caption.weight(.bold))
                                 .foregroundStyle(.white)
@@ -217,6 +224,11 @@ private struct PlanCard: View {
                                 .padding(.vertical, 3)
                                 .background(AppGradient.brandHorizontal, in: .capsule)
                         }
+                    }
+                    if let days = plan.trialDays {
+                        Text(.subscriptionFreeTrialDays(days))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.appSuccess)
                     }
                     if let perWeek = plan.perWeek {
                         Text(.subscriptionPerWeekEquivalent(perWeek))
@@ -229,7 +241,7 @@ private struct PlanCard: View {
                     Text(verbatim: plan.price)
                         .font(.title3.weight(.bold))
                         .foregroundStyle(Color.appTextPrimary)
-                    Text(plan.period == .week ? .subscriptionEveryWeek : .subscriptionEveryMonth)
+                    Text(plan.period.everyPeriod)
                         .font(.caption)
                         .foregroundStyle(Color.appTextSecondary)
                     if let savings = plan.savings {
@@ -263,6 +275,24 @@ private struct SubscriptionGlow: View {
                 colors: [AppPalette.brandViolet.dark.color.opacity(colorScheme == .dark ? 0.38 : 0.2), .clear],
                 center: UnitPoint(x: 0.5, y: 0.08), startRadius: 0, endRadius: proxy.size.width * 0.75
             )
+        }
+    }
+}
+
+private extension SubscriptionViewModel.Plan.Period {
+    var name: LocalizedStringResource {
+        switch self {
+        case .week: .subscriptionWeekly
+        case .year: .subscriptionYearly
+        case .month, .other: .subscriptionMonthly
+        }
+    }
+
+    var everyPeriod: LocalizedStringResource {
+        switch self {
+        case .week: .subscriptionEveryWeek
+        case .year: .subscriptionEveryYear
+        case .month, .other: .subscriptionEveryMonth
         }
     }
 }

@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import StoreKit
 
-/// The weekly and monthly subscriptions (one App Store group, shared by the iPhone and Mac apps).
+/// The weekly, monthly and yearly subscriptions (one App Store group, shared by the iPhone and Mac apps).
 @Observable
 final class SubscriptionStore {
     enum Outcome: Equatable {
@@ -10,7 +10,9 @@ final class SubscriptionStore {
     }
 
     /// Created in App Store Connect under one subscription group; see Docs/SUBSCRIPTIONS.md.
-    static let productIDs = ["com.gametranslator.pro.weekly", "com.gametranslator.pro.monthly"]
+    static let productIDs = [
+        "com.gametranslator.pro.weekly", "com.gametranslator.pro.monthly", "com.gametranslator.pro.yearly",
+    ]
 
     /// Cheapest first.
     private(set) var products: [Product] = []

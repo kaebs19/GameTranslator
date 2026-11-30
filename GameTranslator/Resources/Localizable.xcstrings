@@ -5373,6 +5373,40 @@
         }
       }
     },
+    "settings.source_code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكود المصدري"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source Code"
+          }
+        }
+      }
+    },
+    "settings.source_code_footer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قسم البلايستيشن يستخدم مكتبة chiaki-ng مفتوحة المصدر برخصة AGPL-3.0، لذلك كود التطبيق كاملًا متاح للجميع."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The PlayStation part uses the open-source chiaki-ng library under the AGPL-3.0 license, so the app's full source code is available to everyone."
+          }
+        }
+      }
+    },
     "settings.target" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6206,6 +6240,23 @@
         }
       }
     },
+    "subscription.every_year" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل سنة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "per year"
+          }
+        }
+      }
+    },
     "subscription.failed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6236,6 +6287,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld free minutes of live translation left today."
+          }
+        }
+      }
+    },
+    "subscription.free_trial_days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld أيام مجانًا"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يومًا مجانًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "يوم واحد مجانًا"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يوم مجانًا"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "يومان مجانًا"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يوم مجانًا"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day free"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days free"
+                }
+              }
+            }
           }
         }
       }
@@ -6410,6 +6526,23 @@
         }
       }
     },
+    "subscription.start_trial" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ التجربة المجانية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Free Trial"
+          }
+        }
+      }
+    },
     "subscription.subscribe" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6478,6 +6611,23 @@
         }
       }
     },
+    "subscription.trial_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجانًا طوال التجربة، ثم %@. ألغِ قبل نهايتها بـ24 ساعة على الأقل حتى لا يُخصم شيء."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free during the trial, then %@. Cancel at least 24 hours before it ends and you will not be charged."
+          }
+        }
+      }
+    },
     "subscription.unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6508,6 +6658,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weekly"
+          }
+        }
+      }
+    },
+    "subscription.yearly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سنوي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yearly"
           }
         }
       }

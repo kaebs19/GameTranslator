@@ -6,14 +6,31 @@ import StoreKit
 @Observable
 final class SubscriptionViewModel {
     struct Plan: Identifiable, Equatable {
-        enum Period { case week, month, other }
+        enum Period {
+            case week, month, year, other
+
+            /// How many weeks one period lasts, to compare plans by their weekly cost.
+            var weeks: Decimal? {
+                switch self {
+                case .week: 1
+                case .month: Decimal(52) / 12
+                case .year: 52
+                case .other: nil
+                }
+            }
+        }
+
         let id: String
         let price: String
         let period: Period
-        /// For the monthly plan: what it costs a week, to compare with the weekly one.
+        /// For longer plans: what they cost a week, to compare with the weekly one.
         var perWeek: String?
-        /// For the monthly plan: how much cheaper it is than paying weekly, in percent.
+        /// How much cheaper than paying weekly, in percent.
         var savings: Int?
+        /// The plan with the biggest saving.
+        var isBestValue = false
+        /// Free trial length when this account can still use the introductory offer.
+        var trialDays: Int?
     }
 
     enum Message: Equatable {
@@ -48,15 +65,17 @@ final class SubscriptionViewModel {
             plans = [
                 Plan(id: "w", price: "١٤٫٩٩ ر.س", period: .week),
                 Plan(id: "m", price: "٣٩٫٩٩ ر.س", period: .month, perWeek: "٩٫٢٠ ر.س", savings: 38),
+                Plan(id: "y", price: "٢٤٩٫٩٩ ر.س", period: .year, perWeek: "٤٫٨١ ر.س", savings: 68,
+                     isBestValue: true, trialDays: 3),
             ]
             selectedID = selectedID ?? "m"
             return
         }
         #endif
         await store.loadProducts()
-        plans = Self.plans(from: store.products)
+        plans = await Self.plans(from: store.products)
         isUnavailable = plans.isEmpty
-        // Monthly is the better deal, so it starts selected.
+        // Monthly starts selected: the middle choice, cheaper than weekly without a long commitment.
         if selectedID == nil { selectedID = (plans.first { $0.period == .month } ?? plans.first)?.id }
     }
 
@@ -90,25 +109,51 @@ final class SubscriptionViewModel {
         switch product.subscription?.subscriptionPeriod.unit {
         case .week: .week
         case .month: .month
+        case .year: .year
         default: .other
         }
     }
 
-    /// The monthly plan shows its weekly cost and saving against the weekly plan.
-    private static func plans(from products: [Product]) -> [Plan] {
+    /// Longer plans show their weekly cost and saving against the weekly plan; the biggest saving is the best value.
+    private static func plans(from products: [Product]) async -> [Plan] {
         let weekly = products.first { period($0) == .week }
-        return products.map { product in
+        var plans: [Plan] = []
+        for product in products {
             var plan = Plan(id: product.id, price: product.displayPrice, period: period(product))
-            if plan.period == .month {
-                let perWeek = product.price * 12 / 52
+            if let weeks = plan.period.weeks, weeks > 1 {
+                let perWeek = product.price / weeks
                 plan.perWeek = perWeek.formatted(product.priceFormatStyle)
-                if let weekly, weekly.price > 0 {
-                    let saving = (1 - perWeek / weekly.price) * 100
-                    let rounded = NSDecimalNumber(decimal: saving).intValue
-                    if rounded >= 5 { plan.savings = rounded }
-                }
+                plan.savings = savings(perWeek: perWeek, weekly: weekly?.price)
             }
-            return plan
+            plan.trialDays = await freeTrialDays(product)
+            plans.append(plan)
         }
+        if let best = plans.filter({ $0.savings != nil }).max(by: { $0.savings! < $1.savings! }),
+           let index = plans.firstIndex(of: best) {
+            plans[index].isBestValue = true
+        }
+        return plans
+    }
+
+    static func savings(perWeek: Decimal, weekly: Decimal?) -> Int? {
+        guard let weekly, weekly > 0 else { return nil }
+        let rounded = NSDecimalNumber(decimal: (1 - perWeek / weekly) * 100).intValue
+        return rounded >= 5 ? rounded : nil
+    }
+
+    /// Only a free introductory offer the App Store says this account can still use.
+    private static func freeTrialDays(_ product: Product) async -> Int? {
+        guard let subscription = product.subscription,
+              let offer = subscription.introductoryOffer, offer.paymentMode == .freeTrial,
+              await subscription.isEligibleForIntroOffer else { return nil }
+        let days = switch offer.period.unit {
+        case .day: 1
+        case .week: 7
+        case .month: 30
+        case .year: 365
+        @unknown default: 0
+        }
+        let total = days * offer.period.value * max(offer.periodCount, 1)
+        return total > 0 ? total : nil
     }
 }
