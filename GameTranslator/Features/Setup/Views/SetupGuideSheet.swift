@@ -12,6 +12,7 @@ struct SetupGuideSheet: View {
     @AppStorage("setup.tv") private var tvChoice = ""
     @AppStorage("setup.step") private var stepName = SetupStep.chooseTV.rawValue
     @State private var showsTVHelp = false
+    @State private var showsExamples = false
 
     private var tv: SetupTV? { SetupTV(rawValue: tvChoice) }
     private var steps: [SetupStep] { SetupStep.steps(for: tv) }
@@ -99,6 +100,51 @@ struct SetupGuideSheet: View {
     @ViewBuilder private var extra: some View {
         if step == .installTVApp {
             TVAppInstall()
+        }
+        if !step.examples.isEmpty {
+            examples
+        }
+    }
+
+    /// Real screens, hidden until asked for: the animation explains, the photo shows exactly what appears.
+    private var examples: some View {
+        VStack(spacing: AppSpacing.medium) {
+            Button {
+                withAnimation(.snappy) { showsExamples.toggle() }
+            } label: {
+                AppLabel(showsExamples ? .setupExamplesHide : .setupExamplesShow, icon: "photo.on.rectangle")
+            }
+            .font(.subheadline.weight(.semibold))
+            .tint(Color.appAccent)
+            if showsExamples {
+                ForEach(step.examples, id: \.self) { name in
+                    VStack(spacing: AppSpacing.small) {
+                        if let image = UIImage(named: "example-\(name).jpg") {
+                            Image(uiImage: image)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(maxHeight: 260)
+                                .clipShape(.rect(cornerRadius: AppRadius.medium))
+                                .overlay { RoundedRectangle(cornerRadius: AppRadius.medium).strokeBorder(Color.appOutline, lineWidth: 1) }
+                                .accessibilityHidden(true)
+                        }
+                        Text(Self.caption(name))
+                            .font(.footnote)
+                            .foregroundStyle(Color.appTextSecondary)
+                            .multilineTextAlignment(.center)
+                    }
+                }
+            }
+        }
+        .onChange(of: step) { showsExamples = false }
+    }
+
+    private static func caption(_ name: String) -> LocalizedStringResource {
+        switch name {
+        case "remote-play": .setupExampleRemotePlay
+        case "rest-mode": .setupExampleRestMode
+        case "add-user": .setupExampleAddUser
+        default: .setupExampleLinkConsole
         }
     }
 

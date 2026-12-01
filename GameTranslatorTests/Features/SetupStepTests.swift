@@ -23,3 +23,23 @@ struct SetupStepTests {
         }
     }
 }
+
+#if REMOTE_PLAY
+import UIKit
+
+@MainActor
+struct SetupExampleTests {
+    @Test func everyExamplePictureIsInTheApp() {
+        for step in SetupStep.allCases {
+            for name in step.examples {
+                #expect(UIImage(named: "example-\(name).jpg") != nil, "missing example-\(name).jpg")
+            }
+        }
+    }
+
+    @Test func consoleStepsHaveRealScreens() {
+        #expect(!SetupStep.remotePlay.examples.isEmpty)
+        #expect(!SetupStep.linkConsole.examples.isEmpty)
+    }
+}
+#endif

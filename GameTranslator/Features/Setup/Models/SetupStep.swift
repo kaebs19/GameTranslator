@@ -34,6 +34,17 @@ nonisolated enum SetupStep: String, CaseIterable, Sendable {
         }
     }
 
+    /// Photos of the real screens for this step (`Resources/Examples/example-<name>.jpg`), names
+    /// and accounts hidden. The same pictures are on the website's guide.
+    var examples: [String] {
+        switch self {
+        case .remotePlay: ["remote-play", "rest-mode"]
+        case .secondAccount: ["add-user"]
+        case .linkConsole: ["link-console"]
+        default: []
+        }
+    }
+
     /// Only the steps for this TV, in order. Before a TV is chosen, only the first one.
     static func steps(for tv: SetupTV?) -> [SetupStep] {
         guard let tv else { return [.chooseTV] }

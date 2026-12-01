@@ -772,7 +772,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يُعثر على جهاز. تأكد أنه يعمل أو في وضع الراحة، أو اكتب عنوانه."
+            "value" : "لم يُعثر على جهاز. تأكد أنه يعمل أو في وضع السكون، أو اكتب عنوانه."
           }
         },
         "en" : {
@@ -823,7 +823,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "على جهاز الألعاب، بالحساب الثاني: الإعدادات ← النظام ← التشغيل عن بُعد ← ربط الجهاز."
+            "value" : "على جهاز الألعاب، بالحساب الثاني: الإعدادات ← النظام ← اللعب عن بُعد ← ربط الجهاز."
           }
         },
         "en" : {
@@ -1095,7 +1095,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "وضع الراحة"
+            "value" : "وضع السكون"
           }
         },
         "en" : {
@@ -1129,7 +1129,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نزّل تطبيق التشغيل عن بُعد الرسمي على هذا الجوال، وسجّل الدخول بالحساب الثاني."
+            "value" : "نزّل تطبيق اللعب عن بُعد الرسمي على هذا الجوال، وسجّل الدخول بالحساب الثاني."
           }
         },
         "en" : {
@@ -1163,7 +1163,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "على جهاز الألعاب: الإعدادات ← النظام ← التشغيل عن بُعد، ثم فعّل «تمكين التشغيل عن بُعد»."
+            "value" : "على جهاز الألعاب: الإعدادات ← النظام ← اللعب عن بُعد، ثم فعّل «تمكين اللعب عن بُعد»."
           }
         },
         "en" : {
@@ -4376,7 +4376,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الترجمة تعمل. ارجع إلى تطبيق التشغيل عن بُعد."
+            "value" : "الترجمة تعمل. ارجع إلى تطبيق اللعب عن بُعد."
           }
         },
         "en" : {
@@ -4954,7 +4954,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "التشغيل عن بُعد مع جهاز الألعاب"
+            "value" : "اللعب عن بُعد مع جهاز الألعاب"
           }
         },
         "en" : {
@@ -5124,13 +5124,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. تأكد أن جهاز الألعاب يعمل وعلى الشبكة نفسها، ثم اضغط «إعادة المحاولة».\n2. ليعمل من وضع الراحة: الإعدادات ← النظام ← توفير الطاقة ← الميزات المتوفرة في وضع الراحة، وفعّل «البقاء متصلًا بالإنترنت» و«تمكين تشغيل الجهاز من الشبكة».\n3. إن استمر: أعد تشغيل جهاز الألعاب والراوتر، ثم حاول.\n4. اضغط «نسخ التفاصيل» وأرسلها لنا إن لم يُحل."
+            "value" : "1. تأكد أن جهاز الألعاب يعمل وعلى الشبكة نفسها، ثم اضغط «إعادة المحاولة».\n2. ليعمل من وضع السكون: الإعدادات ← النظام ← توفير الطاقة ← الميزات المتوفرة في وضع السكون، وفعّل «ابق على اتصال دائم بالإنترنت» و«تمكين تشغيل جهاز PS5 من الشبكة».\n3. إن استمر: أعد تشغيل جهاز الألعاب والراوتر، ثم حاول.\n4. اضغط «نسخ التفاصيل» وأرسلها لنا إن لم يُحل."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. Make sure the console is on and on the same network, then tap Try again.\n2. To start it from rest mode: Settings → System → Power Saving → Features Available in Rest Mode, and turn on Stay Connected to the Internet and Enable Turning On from Network.\n3. Still failing: restart the console and the router, then try.\n4. Tap Copy details and send them to us if it isn't solved."
+            "value" : "1. Make sure the console is on and on the same network, then tap Try again.\n2. To start it from rest mode: Settings → System → Power Saving → Features Available in Rest Mode, and turn on Stay Connected to the Internet and Enable Turning On PS5 from Network.\n3. Still failing: restart the console and the router, then try.\n4. Tap Copy details and send them to us if it isn't solved."
           }
         }
       }
@@ -5158,7 +5158,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. الجوال وجهاز الألعاب على الشبكة نفسها (الراوتر نفسه). شبكة الضيوف تمنع الأجهزة من رؤية بعضها.\n2. جهاز الألعاب يعمل أو في وضع الراحة، وليس مطفأً تمامًا.\n3. اضغط «ابحث» مرة أخرى.\n4. إن لم يظهر: اكتب عنوانه. تجده في جهاز الألعاب: الإعدادات ← الشبكة ← حالة الاتصال ← عنوان IP."
+            "value" : "1. الجوال وجهاز الألعاب على الشبكة نفسها (الراوتر نفسه). شبكة الضيوف تمنع الأجهزة من رؤية بعضها.\n2. جهاز الألعاب يعمل أو في وضع السكون، وليس مطفأً تمامًا.\n3. اضغط «ابحث» مرة أخرى.\n4. إن لم يظهر: اكتب عنوانه. تجده في جهاز الألعاب: الإعدادات ← الشبكة ← حالة الاتصال ← عنوان IP."
           }
         },
         "en" : {
@@ -5294,7 +5294,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. أنشئ الرقم وأنت داخل الحساب الثاني على جهاز الألعاب: الإعدادات ← النظام ← التشغيل عن بُعد ← ربط الجهاز.\n2. الرقم يتغير بعد دقائق: اكتب الرقم الظاهر الآن مباشرة.\n3. إن رُفض: ارجع على الجهاز واطلب رقمًا جديدًا، ثم اكتبه."
+            "value" : "1. أنشئ الرقم وأنت داخل الحساب الثاني على جهاز الألعاب: الإعدادات ← النظام ← اللعب عن بُعد ← ربط الجهاز.\n2. الرقم يتغير بعد دقائق: اكتب الرقم الظاهر الآن مباشرة.\n3. إن رُفض: ارجع على الجهاز واطلب رقمًا جديدًا، ثم اكتبه."
           }
         },
         "en" : {
@@ -5396,7 +5396,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الحساب الثاني عليه رمز دخول في جهاز الألعاب، والتشغيل عن بُعد لا يقبله. أزل الرمز من: الإعدادات ← المستخدمون والحسابات ← تسجيل الدخول ← رمز دخول جهاز الألعاب، ثم اضغط «إعادة المحاولة»."
+            "value" : "الحساب الثاني عليه رمز دخول في جهاز الألعاب، واللعب عن بُعد لا يقبله. أزل الرمز من: الإعدادات ← المستخدمون والحسابات ← تسجيل الدخول ← رمز دخول جهاز الألعاب، ثم اضغط «إعادة المحاولة»."
           }
         },
         "en" : {
@@ -6314,13 +6314,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حساب جديد أو حساب أحد أفراد العائلة. تلعب بحسابك، والجوال يشاهد اللعبة بالحساب الثاني."
+            "value" : "حساب جديد أو حساب أحد أفراد العائلة. تلعب بحسابك، والجوال يشاهد اللعبة بالحساب الثاني. من الشاشة الرئيسية: صورة حسابك ← «تبديل المستخدم» ← «إضافة مستخدم»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A new one or a family member's. You play with yours; the phone watches with the second."
+            "value" : "A new one or a family member's. You play with yours; the phone watches with the second. From the home screen: your profile picture → Switch User → Add User."
           }
         }
       }
@@ -6474,6 +6474,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What TV do you have?"
+          }
+        }
+      }
+    },
+    "setup.example_add_user" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من الشاشة الرئيسية: صورة حسابك ← «تبديل المستخدم» ← «إضافة مستخدم»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the home screen: your profile picture → Switch User → Add User."
+          }
+        }
+      }
+    },
+    "setup.example_link_console" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "١ اختر جهازك ← ٢ اكتب الرقم واضغط «اربط» ← ٣ جهازك مربوط."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Pick your console → 2 type the code and tap Link → 3 linked."
+          }
+        }
+      }
+    },
+    "setup.example_remote_play" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«تمكين اللعب عن بُعد»: المفتاح مفعّل للحسابين."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable Remote Play: the switch is on for both accounts."
+          }
+        }
+      }
+    },
+    "setup.example_rest_mode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«الميزات المتوفرة في وضع السكون»: الخياران المحددان مفعّلان."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Features Available in Rest Mode: the two marked options are on."
+          }
+        }
+      }
+    },
+    "setup.examples_hide" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إخفاء المثال"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide example"
+          }
+        }
+      }
+    },
+    "setup.examples_show" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مثال من شاشة حقيقية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See the real screen"
           }
         }
       }
@@ -6722,13 +6824,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "على جهاز الألعاب: الإعدادات ← النظام ← التشغيل عن بُعد ← تفعيل. وليعمل من وضع الراحة: الإعدادات ← النظام ← توفير الطاقة ← الميزات المتوفرة في وضع الراحة ← فعّل الخيارين."
+            "value" : "على جهاز الألعاب: الإعدادات ← النظام ← اللعب عن بُعد ← «تمكين اللعب عن بُعد»، وفعّله للحسابين. وليعمل من وضع السكون: الإعدادات ← النظام ← توفير الطاقة ← الميزات المتوفرة في وضع السكون ← فعّل «ابق على اتصال دائم بالإنترنت» و«تمكين تشغيل جهاز PS5 من الشبكة»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the console: Settings → System → Remote Play → turn on. To start from rest mode: Settings → System → Power Saving → Features Available in Rest Mode → turn on both options."
+            "value" : "On the console: Settings → System → Remote Play → Enable Remote Play, on for both accounts. To start from rest mode: Settings → System → Power Saving → Features Available in Rest Mode → turn on both options."
           }
         }
       }
@@ -6739,7 +6841,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فعّل التشغيل عن بُعد"
+            "value" : "فعّل اللعب عن بُعد"
           }
         },
         "en" : {
@@ -7368,7 +7470,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ارجع إلى تطبيق التشغيل عن بُعد واترك اللعبة ظاهرة."
+            "value" : "ارجع إلى تطبيق اللعب عن بُعد واترك اللعبة ظاهرة."
           }
         },
         "en" : {
@@ -7657,7 +7759,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يوقظ جهاز الألعاب من وضع الراحة…"
+            "value" : "يوقظ جهاز الألعاب من وضع السكون…"
           }
         },
         "en" : {
