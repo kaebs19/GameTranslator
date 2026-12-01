@@ -130,6 +130,13 @@ struct SettingsScreen: View {
             } label: {
                 AppLabel(.privacyTitle, icon: "hand.raised")
             }
+            #if REMOTE_PLAY
+            NavigationLink {
+                CommonProblemsScreen()
+            } label: {
+                AppLabel(.problemsTitle, icon: "wrench.and.screwdriver")
+            }
+            #endif
             AppButton(.settingsShowOnboarding, icon: "questionmark.circle") {
                 showOnboarding()
             }

@@ -28,7 +28,7 @@ final class StreamViewModel {
     /// Live counters while streaming; shown when no picture has appeared, or on request.
     private(set) var stats: StreamPipeline.Stats?
     var showsStats = false
-    /// Shows the subtitle area over the picture, to check it covers the English.
+    /// Shows the subtitle area over the picture, to move it onto the English while playing.
     var showsRegion = false
     let display: FrameDisplay
 
@@ -55,16 +55,28 @@ final class StreamViewModel {
         self.keepScreenOn = keepScreenOn
         self.allowance = allowance
         display = FrameDisplay()
+        storedRegion = settings.load().remotePlay.region
     }
 
     /// Where subtitles are read, in the game picture (normalized, top-left).
-    var region: CGRect { settings.load().remotePlay.region }
+    /// Saved at once: the pipeline reads it again on the next frame, so moving the box works while playing.
+    var region: CGRect {
+        get { storedRegion }
+        set {
+            storedRegion = RemotePlaySettings.clamped(newValue)
+            var current = settings.load()
+            current.remotePlay.region = storedRegion
+            settings.save(current)
+        }
+    }
+    private var storedRegion: CGRect
 
     /// How the translation looks on a TV; the AirPlay screen draws it the same way as the TV app.
     var subtitleStyle: TVWire.Style { settings.load().tv.style }
 
     func start() {
         guard session == nil, state != .waking else { return }
+        storedRegion = settings.load().remotePlay.region
         guard let console = consoles.load() else { return state = .notLinked }
         if let allowance, !allowance.begin(.remotePlay, onRunOut: { [weak self] in self?.stop() }) { return }
         report = nil

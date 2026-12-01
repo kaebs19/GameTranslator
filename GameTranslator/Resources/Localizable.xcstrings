@@ -619,13 +619,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يكتمل تسجيل الدخول. حاول مرة أخرى."
+            "value" : "لم يكتمل تسجيل الدخول، وهذا يحدث أحيانًا. اضغط «تسجيل الدخول» مرة أخرى وأعد المحاولة، فغالبًا تنجح الثانية."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sign-in didn't finish. Try again."
+            "value" : "Sign-in didn't finish; this happens sometimes. Tap Sign in again and retry. The second try usually works."
           }
         }
       }
@@ -5118,6 +5118,516 @@
         }
       }
     },
+    "problems.cannot_connect_fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. تأكد أن جهاز الألعاب يعمل وعلى الشبكة نفسها، ثم اضغط «إعادة المحاولة».\n2. ليعمل من وضع الراحة: الإعدادات ← النظام ← توفير الطاقة ← الميزات المتوفرة في وضع الراحة، وفعّل «البقاء متصلًا بالإنترنت» و«تمكين تشغيل الجهاز من الشبكة».\n3. إن استمر: أعد تشغيل جهاز الألعاب والراوتر، ثم حاول.\n4. اضغط «نسخ التفاصيل» وأرسلها لنا إن لم يُحل."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Make sure the console is on and on the same network, then tap Try again.\n2. To start it from rest mode: Settings → System → Power Saving → Features Available in Rest Mode, and turn on Stay Connected to the Internet and Enable Turning On from Network.\n3. Still failing: restart the console and the router, then try.\n4. Tap Copy details and send them to us if it isn't solved."
+          }
+        }
+      }
+    },
+    "problems.cannot_connect_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«تعذّر الاتصال» أو «لم يرد جهاز الألعاب»"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"Couldn't connect\" or \"The console didn't answer\""
+          }
+        }
+      }
+    },
+    "problems.console_not_found_fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. الجوال وجهاز الألعاب على الشبكة نفسها (الراوتر نفسه). شبكة الضيوف تمنع الأجهزة من رؤية بعضها.\n2. جهاز الألعاب يعمل أو في وضع الراحة، وليس مطفأً تمامًا.\n3. اضغط «ابحث» مرة أخرى.\n4. إن لم يظهر: اكتب عنوانه. تجده في جهاز الألعاب: الإعدادات ← الشبكة ← حالة الاتصال ← عنوان IP."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. The phone and the console are on the same network (same router). A guest network keeps devices from seeing each other.\n2. The console is on or in rest mode, not fully off.\n3. Tap Search again.\n4. Still nothing: type its address. On the console: Settings → Network → Connection Status → IP address."
+          }
+        }
+      }
+    },
+    "problems.console_not_found_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التطبيق لا يجد جهاز الألعاب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app can't find the console"
+          }
+        }
+      }
+    },
+    "problems.contact" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم تُحل المشكلة؟ راسلنا"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not solved? Contact us"
+          }
+        }
+      }
+    },
+    "problems.contact_footer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اذكر طراز التلفزيون وجهاز الألعاب، وما الذي ظهر لك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tell us your TV and console model, and what you saw."
+          }
+        }
+      }
+    },
+    "problems.group_console" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جهاز الألعاب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The console"
+          }
+        }
+      }
+    },
+    "problems.group_playing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أثناء اللعب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "While playing"
+          }
+        }
+      }
+    },
+    "problems.group_tv" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The TV"
+          }
+        }
+      }
+    },
+    "problems.intro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على المشكلة لترى حلها. أغلب المشكلات تُحل بإعادة المحاولة مرة واحدة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a problem to see its fix. Most are solved by trying once more."
+          }
+        }
+      }
+    },
+    "problems.link_code_fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. أنشئ الرقم وأنت داخل الحساب الثاني على جهاز الألعاب: الإعدادات ← النظام ← التشغيل عن بُعد ← ربط الجهاز.\n2. الرقم يتغير بعد دقائق: اكتب الرقم الظاهر الآن مباشرة.\n3. إن رُفض: ارجع على الجهاز واطلب رقمًا جديدًا، ثم اكتبه."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Create the code while signed in to the second account on the console: Settings → System → Remote Play → Link Device.\n2. The code changes after a few minutes: type the one showing now, right away.\n3. If it's refused: request a new code on the console and type it."
+          }
+        }
+      }
+    },
+    "problems.link_code_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الجهاز لم يقبل رقم الربط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The console refused the link code"
+          }
+        }
+      }
+    },
+    "problems.no_translation_fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. فعّل الترجمة (Subtitles) باللغة الإنجليزية في إعدادات اللعبة.\n2. تأكد أن المربع يغطي سطر الإنجليزية (زر المربع أثناء اللعب).\n3. تأكد أن علامة التلفزيون في أعلى الشاشة «متصل».\n4. أول مرة: انتظر حتى تكتمل لغة الترجمة في الإعدادات ← اللغات."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Turn on English subtitles in the game's settings.\n2. Make sure the box covers the English line (box button while playing).\n3. Make sure the TV status at the top says Connected.\n4. First time: wait until the translation language finishes downloading in Settings → Languages."
+          }
+        }
+      }
+    },
+    "problems.no_translation_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تظهر أي ترجمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No translation shows at all"
+          }
+        }
+      }
+    },
+    "problems.not_over_game_fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. في تطبيق التلفزيون: تأكد أن «السماح بالظهور فوق التطبيقات» مفعّل.\n2. افتح تطبيق التلفزيون مرة بعد تشغيل التلفزيون، ثم حوّل إلى مدخل جهاز الألعاب (HDMI).\n3. اضغط «اختبار» في الجوال. إن ظهر السطر في التطبيق ولم يظهر فوق HDMI، فطراز تلفزيونك يمنع ذلك: استخدم AirPlay بدلًا منه."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. In the TV app: make sure Allow over other apps is on.\n2. Open the TV app once after turning the TV on, then switch to the console input (HDMI).\n3. Tap Test on the phone. If the line shows in the app but not over HDMI, your TV model blocks it: use AirPlay instead."
+          }
+        }
+      }
+    },
+    "problems.not_over_game_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الترجمة لا تظهر فوق اللعبة على التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Arabic doesn't show over the game on the TV"
+          }
+        }
+      }
+    },
+    "problems.passcode_fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحساب الثاني عليه رمز دخول في جهاز الألعاب، والتشغيل عن بُعد لا يقبله. أزل الرمز من: الإعدادات ← المستخدمون والحسابات ← تسجيل الدخول ← رمز دخول جهاز الألعاب، ثم اضغط «إعادة المحاولة»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The second account has a console passcode, which remote play can't use. Remove it in: Settings → Users and Accounts → Login Settings → console passcode, then tap Try again."
+          }
+        }
+      }
+    },
+    "problems.passcode_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يطلب رمز دخول الحساب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It asks for the account passcode"
+          }
+        }
+      }
+    },
+    "problems.show" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حلول المشكلات"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troubleshooting"
+          }
+        }
+      }
+    },
+    "problems.sign_in_fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا يحدث أحيانًا من صفحة الدخول نفسها، وليس خطأ منك.\n1. أغلق صفحة الدخول.\n2. اضغط «تسجيل الدخول» مرة أخرى وأعد كتابة البريد وكلمة المرور. غالبًا تنجح المحاولة الثانية.\n3. إن تكرر الخطأ: تأكد أن الإنترنت يعمل، أو استخدم «سجّل من متصفح آخر» في الصفحة نفسها.\nسجّل دائمًا بالحساب الثاني، لا بالحساب الذي تلعب به."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This sometimes comes from the sign-in page itself; it isn't your mistake.\n1. Close the sign-in page.\n2. Tap Sign in again and re-enter the email and password. The second try usually works.\n3. If it keeps failing: check the internet connection, or use \"Sign in from another browser\" on the same screen.\nAlways sign in with the second account, not the one you play with."
+          }
+        }
+      }
+    },
+    "problems.sign_in_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فشل تسجيل الدخول أو انتهت المهلة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign-in failed or timed out"
+          }
+        }
+      }
+    },
+    "problems.slow_fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. الأفضل: جهاز الألعاب بسلك شبكة، والجوال على Wi‑Fi بتردد 5GHz وقريب من الراوتر.\n2. صغّر المربع ليغطي سطر الترجمة فقط.\n3. أبقِ الجوال على الشاحن وأغلق التطبيقات الأخرى."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Best: the console on a network cable, the phone on 5 GHz Wi‑Fi near the router.\n2. Shrink the box to cover only the subtitle line.\n3. Keep the phone charging and close other apps."
+          }
+        }
+      }
+    },
+    "problems.slow_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الترجمة متأخرة أو الصورة تتقطع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The translation is late or the picture stutters"
+          }
+        }
+      }
+    },
+    "problems.stopped_fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. أبقِ التطبيق مفتوحًا والشاشة تعمل: الترجمة تتوقف إن قُفل الجوال أو انتقلت إلى تطبيق آخر.\n2. في النسخة المجانية: انتهت دقائق اليوم المجانية. تتجدد غدًا، أو اشترك في Pro.\n3. إن انقطع الاتصال: اضغط «إعادة المحاولة»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Keep the app open and the screen on: translation stops if the phone locks or you switch apps.\n2. Free version: today's free minutes ran out. They renew tomorrow, or subscribe to Pro.\n3. If the connection dropped: tap Try again."
+          }
+        }
+      }
+    },
+    "problems.stopped_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقفت الترجمة فجأة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The translation stopped suddenly"
+          }
+        }
+      }
+    },
+    "problems.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشكلات شائعة وحلولها"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Common Problems"
+          }
+        }
+      }
+    },
+    "problems.tv_not_found_fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. افتح «مترجم الألعاب TV» على التلفزيون واتركه ظاهرًا أثناء الربط.\n2. الجوال والتلفزيون على الشبكة نفسها، وليست شبكة ضيوف.\n3. امسح الرمز الظاهر على التلفزيون بدل البحث."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Open Game Translator TV on the TV and keep it showing while you link.\n2. The phone and the TV are on the same network, not a guest network.\n3. Scan the code on the TV instead of searching."
+          }
+        }
+      }
+    },
+    "problems.tv_not_found_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الجوال لا يجد التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The phone can't find the TV"
+          }
+        }
+      }
+    },
+    "problems.wrong_place_fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المربع لا يغطي سطر الإنجليزية، أو يغطي معه نصًّا آخر (خريطة، جوال داخل اللعبة).\n1. أثناء اللعب اضغط زر المربع في أعلى الشاشة.\n2. اسحب المربع فوق سطر الإنجليزية، وصغّره من النقطة البيضاء في زاويته حتى يغطي السطر فقط.\n3. اضغط زر المربع مرة أخرى لإخفائه. التلفزيون يكتب العربية في مكان المربع."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The box doesn't cover the English line, or covers other text with it (a map, an in-game phone).\n1. While playing, tap the box button at the top.\n2. Drag the box onto the English line and shrink it from the white dot in its corner until it covers only that line.\n3. Tap the box button again to hide it. The TV writes the Arabic where the box is."
+          }
+        }
+      }
+    },
+    "problems.wrong_place_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العربية في مكان خاطئ، أو تُترجم نصًّا غير الترجمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Arabic is in the wrong place, or translates the wrong text"
+          }
+        }
+      }
+    },
     "progress.loading" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5906,13 +6416,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حرّك المربع ليغطي الترجمة الإنجليزية فقط. كلما كان أصغر كان أسرع."
+            "value" : "حرّك المربع ليغطي سطر الإنجليزية فقط. وتستطيع تعديله أثناء اللعب فوق صورة اللعبة الحقيقية: اضغط زر المربع في أعلى الشاشة."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move the box so it covers only the English subtitles. Smaller is faster."
+            "value" : "Move the box so it covers only the English line. You can also adjust it while playing, over the real game picture: tap the box button at the top."
           }
         }
       }
@@ -6076,13 +6586,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "سجّل الدخول بالحساب الثاني، واختر جهازك، واكتب الرقم الظاهر على التلفزيون."
+            "value" : "سجّل الدخول بالحساب الثاني، واختر جهازك، واكتب الرقم الظاهر على التلفزيون. إن فشل الدخول أو انتهت المهلة فسجّل مرة أخرى."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sign in with the second account, pick your console, and type the number shown on the TV."
+            "value" : "Sign in with the second account, pick your console, and type the number shown on the TV. If sign-in fails or times out, sign in again."
           }
         }
       }
@@ -6212,13 +6722,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "على جهاز الألعاب: الإعدادات ← النظام ← التشغيل عن بُعد ← تفعيل."
+            "value" : "على جهاز الألعاب: الإعدادات ← النظام ← التشغيل عن بُعد ← تفعيل. وليعمل من وضع الراحة: الإعدادات ← النظام ← توفير الطاقة ← الميزات المتوفرة في وضع الراحة ← فعّل الخيارين."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the console: Settings → System → Remote Play → turn on."
+            "value" : "On the console: Settings → System → Remote Play → turn on. To start from rest mode: Settings → System → Power Saving → Features Available in Rest Mode → turn on both options."
           }
         }
       }
@@ -6773,13 +7283,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حرّك المربع ليغطي الترجمة الإنجليزية فقط. كلما صغر كان أسرع وأدق. يمكن تعديله أثناء اللعب."
+            "value" : "ضعه تقريبًا هنا، ثم عدّله بدقة أثناء اللعب: اضغط زر المربع في أعلى الشاشة، واسحبه فوق سطر الإنجليزية، وصغّره من النقطة البيضاء."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move the box over the English subtitles only. Smaller is faster and more accurate. You can change it while playing."
+            "value" : "Place it roughly here, then fine-tune it while playing: tap the box button at the top, drag it onto the English line, and shrink it from the white dot."
           }
         }
       }
@@ -7028,13 +7538,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعذّر الاتصال: %@. تأكد أن جهاز الألعاب يعمل وعلى الشبكة نفسها."
+            "value" : "تعذّر الاتصال: %@. تأكد أن جهاز الألعاب يعمل وعلى الشبكة نفسها، ثم أعد المحاولة."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't connect: %@. Make sure the console is on and on the same network."
+            "value" : "Couldn't connect: %@. Make sure the console is on and on the same network, then try again."
           }
         }
       }
@@ -7113,13 +7623,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إظهار منطقة الترجمة"
+            "value" : "تعديل مكان الترجمة"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show subtitle area"
+            "value" : "Adjust subtitle area"
           }
         }
       }

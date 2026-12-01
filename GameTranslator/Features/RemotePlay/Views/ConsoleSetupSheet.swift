@@ -10,6 +10,7 @@ struct ConsoleSetupSheet: View {
     @Bindable var viewModel: ConsoleSetupViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var showsSignIn = false
+    @State private var showsProblems = false
 
     var body: some View {
         NavigationStack {
@@ -25,6 +26,11 @@ struct ConsoleSetupSheet: View {
                         Text(failure.message)
                             .font(.subheadline)
                             .foregroundStyle(Color.appWarning)
+                        Button { showsProblems = true } label: {
+                            AppLabel(.problemsShow, icon: "wrench.and.screwdriver")
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .tint(Color.appAccent)
                     }
                 }
                 .frame(maxWidth: AppSpacing.maxContentWidth)
@@ -40,6 +46,9 @@ struct ConsoleSetupSheet: View {
                 }
             }
             .task { if viewModel.stage == .finding, viewModel.consoles.isEmpty { await viewModel.find() } }
+            .sheet(isPresented: $showsProblems) {
+                CommonProblemsScreen(isSheet: true, opening: viewModel.failure?.problem)
+            }
             .sheet(isPresented: $showsSignIn) {
                 PSNSignInSheet { code in
                     showsSignIn = false
@@ -203,6 +212,16 @@ private struct SafariSignInPanel: View {
 }
 
 extension ConsoleSetupViewModel.Failure {
+    /// The fix opened first in Common Problems.
+    var problem: CommonProblem {
+        switch self {
+        case .notFound: .consoleNotFound
+        case .signIn: .signIn
+        case .pin: .linkCode
+        case .unavailable: .cannotConnect
+        }
+    }
+
     var message: LocalizedStringResource {
         switch self {
         case .notFound: .consoleFailNotFound

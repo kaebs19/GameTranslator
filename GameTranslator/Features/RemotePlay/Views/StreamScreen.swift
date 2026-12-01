@@ -10,6 +10,7 @@ struct StreamScreen: View {
     let viewModel: StreamViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var showsAirPlayHelp = false
+    @State private var problem: CommonProblem?
     private let external = ExternalScreen.shared
 
     var body: some View {
@@ -23,7 +24,8 @@ struct StreamScreen: View {
                 topBar
                 Spacer()
                 if viewModel.showsStats { statsPanel }
-                translationBar
+                // Hidden while the box is edited, so it never covers the bottom of the picture.
+                if !viewModel.showsRegion { translationBar }
             }
             .padding(AppSpacing.regular)
         }
@@ -40,6 +42,9 @@ struct StreamScreen: View {
             viewModel.stop()
             if external.stream === viewModel { external.stream = nil }
             Self.rotate(to: .portrait)
+        }
+        .sheet(item: $problem) { problem in
+            CommonProblemsScreen(isSheet: true, opening: problem)
         }
         .sheet(isPresented: $showsAirPlayHelp) {
             AirPlayHelpSheet()
@@ -134,6 +139,9 @@ struct StreamScreen: View {
             if !showsProgress {
                 HStack(spacing: AppSpacing.small) {
                     AppButton(.streamRetry, icon: "arrow.clockwise", action: viewModel.start)
+                    AppButton(.problemsShow, icon: "wrench.and.screwdriver") {
+                        problem = viewModel.state == .needsLoginPIN ? .passcode : .cannotConnect
+                    }
                     if !viewModel.diagnostics.isEmpty {
                         AppButton(.streamCopyLog, icon: "doc.on.doc") {
                             UIPasteboard.general.string = viewModel.detailsText
@@ -183,19 +191,16 @@ struct StreamScreen: View {
         scene.keyWindow?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
     }
 
-    /// The subtitle area, drawn over the 16:9 picture.
+    /// The subtitle area over the real 16:9 picture: drag it onto the English line, drag its corner to resize.
     private var regionOverlay: some View {
         GeometryReader { proxy in
             let picture = SubtitleReader.fittedGameRect(in: proxy.size)
-            let region = viewModel.region
-            Rectangle()
-                .strokeBorder(Color.appAccent, style: StrokeStyle(lineWidth: 2, dash: [8, 6]))
-                .frame(width: region.width * picture.width, height: region.height * picture.height)
-                .offset(x: picture.minX + region.minX * picture.width, y: picture.minY + region.minY * picture.height)
+            @Bindable var model = viewModel
+            RegionBox(region: $model.region, size: picture.size)
+                .offset(x: picture.minX, y: picture.minY)
         }
         .ignoresSafeArea()
         .environment(\.layoutDirection, .leftToRight)
-        .allowsHitTesting(false)
     }
 }
 

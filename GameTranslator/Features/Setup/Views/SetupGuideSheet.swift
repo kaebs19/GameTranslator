@@ -49,6 +49,13 @@ struct SetupGuideSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     AppButton(.commonClose) { dismiss() }
                 }
+                ToolbarItem(placement: .primaryAction) {
+                    NavigationLink {
+                        CommonProblemsScreen()
+                    } label: {
+                        AppLabel(.problemsShow, icon: "wrench.and.screwdriver")
+                    }
+                }
             }
         }
     }
