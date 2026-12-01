@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -167,15 +168,34 @@ class MainActivity : Activity() {
             if (bold) setTypeface(typeface, Typeface.BOLD)
         }
 
+    /** Remote-friendly: the focused button is filled with the brand color, so it is clear which one OK presses. */
     private fun button(title: String, action: () -> Unit) = Button(this).apply {
         text = title
         isAllCaps = false
         textSize = 17f
+        setTextColor(Color.WHITE)
+        stateListAnimator = null
+        background = StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_focused), shape(FOCUSED, FOCUSED_EDGE))
+            addState(intArrayOf(android.R.attr.state_pressed), shape(FOCUSED, FOCUSED_EDGE))
+            addState(intArrayOf(), shape(NORMAL, NORMAL_EDGE))
+        }
+        setOnFocusChangeListener { view, hasFocus -> view.animate().scaleX(if (hasFocus) 1.03f else 1f).scaleY(if (hasFocus) 1.03f else 1f).setDuration(120).start() }
         setOnClickListener { action() }
+    }
+
+    private fun shape(fill: Int, edge: Int) = GradientDrawable().apply {
+        setColor(fill)
+        cornerRadius = 18f
+        setStroke(4, edge)
     }
 
     companion object {
         private val SECONDARY = Color.rgb(167, 177, 207)
+        private val NORMAL = Color.rgb(29, 39, 67)
+        private val NORMAL_EDGE = Color.rgb(44, 56, 90)
+        private val FOCUSED = Color.rgb(124, 77, 235)
+        private val FOCUSED_EDGE = Color.WHITE
 
         fun qrBitmap(text: String, size: Int): Bitmap {
             val matrix = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, size, size, mapOf(EncodeHintType.MARGIN to 1))

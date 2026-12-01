@@ -5192,7 +5192,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم تُحل المشكلة؟ راسلنا"
+            "value" : "لم تُحل المشكلة؟ تواصل معنا"
           }
         },
         "en" : {
@@ -6546,6 +6546,91 @@
         }
       }
     },
+    "setup.example_tv_allow_button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "١ افتح «مترجم الألعاب TV» واضغط الزر البنفسجي «السماح بالظهور فوق التطبيقات»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Open Game Translator TV and press the purple Allow over other apps button."
+          }
+        }
+      }
+    },
+    "setup.example_tv_downloader" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في Downloader اضغط على شريط العنوان واكتب subgg.app/tv.apk. إن ظهرت أولًا «صفحة الويب غير متاحة» فتجاهلها."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Downloader, click the address bar and type subgg.app/tv.apk. If \"Webpage not available\" shows first, ignore it."
+          }
+        }
+      }
+    },
+    "setup.example_tv_overlay_switch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "٢ تفتح قائمة: انزل إلى «مترجم الألعاب TV» واضغط OK حتى يصبح «مسموح به»، ثم ارجع."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 A list opens: go down to Game Translator TV and press OK until it says Allowed, then go back."
+          }
+        }
+      }
+    },
+    "setup.example_tv_ready" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "٣ يظهر «جاهز» في التطبيق، ويصبح الزر «عرض سطر تجريبي»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 The app says Ready, and the button becomes Show test line."
+          }
+        }
+      }
+    },
+    "setup.example_tv_test_line" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هكذا يظهر السطر التجريبي فوق الشاشة. إن رأيته فوق صورة جهاز الألعاب فتلفزيونك جاهز."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is how the test line shows over the screen. If you see it over the console picture, your TV is ready."
+          }
+        }
+      }
+    },
     "setup.examples_hide" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6739,13 +6824,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح «مترجم الألعاب TV» على التلفزيون، واضغط «السماح بالظهور فوق التطبيقات»."
+            "value" : "افتح «مترجم الألعاب TV» واضغط «السماح بالظهور فوق التطبيقات». في القائمة التي تفتح: اختر «مترجم الألعاب TV» حتى يصبح «مسموح به»، ثم ارجع."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Game Translator TV on the TV and press Allow over other apps."
+            "value" : "Open Game Translator TV and press Allow over other apps. In the list that opens, pick Game Translator TV until it says Allowed, then go back."
           }
         }
       }
@@ -8392,6 +8477,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yearly"
+          }
+        }
+      }
+    },
+    "support.email" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "راسلنا بالبريد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email us"
+          }
+        }
+      }
+    },
+    "support.website" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نموذج التواصل في الموقع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact form on the website"
+          }
+        }
+      }
+    },
+    "support.x" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تواصل معنا على X"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact us on X"
           }
         }
       }

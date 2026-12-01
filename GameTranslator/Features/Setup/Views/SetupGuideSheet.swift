@@ -144,6 +144,11 @@ struct SetupGuideSheet: View {
         case "remote-play": .setupExampleRemotePlay
         case "rest-mode": .setupExampleRestMode
         case "add-user": .setupExampleAddUser
+        case "tv-downloader": .setupExampleTvDownloader
+        case "tv-allow-button": .setupExampleTvAllowButton
+        case "tv-overlay-switch": .setupExampleTvOverlaySwitch
+        case "tv-ready": .setupExampleTvReady
+        case "tv-test-line": .setupExampleTvTestLine
         default: .setupExampleLinkConsole
         }
     }

@@ -130,6 +130,7 @@ struct SettingsScreen: View {
             } label: {
                 AppLabel(.privacyTitle, icon: "hand.raised")
             }
+            SupportLinks()
             #if REMOTE_PLAY
             NavigationLink {
                 CommonProblemsScreen()

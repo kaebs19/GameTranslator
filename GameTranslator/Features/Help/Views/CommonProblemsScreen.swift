@@ -57,10 +57,10 @@ struct CommonProblemsScreen: View {
                 }
             }
             Section {
-                Link(destination: URL(string: "https://subgg.app/contact/")!) {
-                    AppLabel(.problemsContact, icon: "envelope")
-                }
-                .listRowBackground(Color.appSurface)
+                SupportLinks()
+                    .listRowBackground(Color.appSurface)
+            } header: {
+                Text(.problemsContact)
             } footer: {
                 Text(.problemsContactFooter)
             }

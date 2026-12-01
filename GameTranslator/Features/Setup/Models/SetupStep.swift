@@ -41,6 +41,9 @@ nonisolated enum SetupStep: String, CaseIterable, Sendable {
         case .remotePlay: ["remote-play", "rest-mode"]
         case .secondAccount: ["add-user"]
         case .linkConsole: ["link-console"]
+        case .installTVApp: ["tv-downloader"]
+        case .allowOverlay: ["tv-allow-button", "tv-overlay-switch", "tv-ready"]
+        case .testOnTV: ["tv-test-line"]
         default: []
         }
     }
