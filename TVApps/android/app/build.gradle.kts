@@ -12,7 +12,8 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.gametranslator.tv"
+        // Not com.gametranslator.tv: that name is already used on Android with someone else's key.
+        applicationId = "app.subgg.tv"
         minSdk = 26
         targetSdk = 35
         versionCode = 3

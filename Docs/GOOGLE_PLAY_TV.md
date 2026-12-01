@@ -1,12 +1,12 @@
 # نشر تطبيق التلفزيون على Google Play
 
-التطبيق: `TVApps/android`. المعرّف `com.gametranslator.tv`، والنسخة `2.0` (versionCode 3).
+التطبيق: `TVApps/android`. المعرّف `app.subgg.tv`، والنسخة `2.0` (versionCode 3).
 
 ## نموذج «Create app» في Play Console
 | الحقل | القيمة |
 |---|---|
 | App name | `Game Translator TV` (وأضف الاسم العربي `مترجم الألعاب TV` لاحقًا في ترجمات الصفحة) |
-| Package name | `com.gametranslator.tv` (**حرفيًا**: هو `applicationId` في التطبيق ولا يتغير بعد الإنشاء) |
+| Package name | `app.subgg.tv` (**حرفيًا**: هو `applicationId` في التطبيق ولا يتغير بعد الإنشاء). الاسم `com.gametranslator.tv` مستخدم على أندرويد بمفتاح شخص آخر، فلا يمكن تسجيله. |
 | Default language | English (United States) أو Arabic، كما تفضّل |
 | App or game | App |
 | Free or paid | Free |

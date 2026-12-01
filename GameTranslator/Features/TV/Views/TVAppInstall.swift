@@ -9,7 +9,7 @@ struct TVAppInstall: View {
     static let isOnGooglePlay = false
 
     /// Opened only when tapped; the app itself makes no request.
-    static let playStoreURL = URL(string: "https://play.google.com/store/apps/details?id=com.gametranslator.tv")!
+    static let playStoreURL = URL(string: "https://play.google.com/store/apps/details?id=app.subgg.tv")!
     static let guideURL = URL(string: "https://subgg.app/tv/")!
 
     @State private var showsOtherWays = false

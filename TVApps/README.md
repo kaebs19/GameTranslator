@@ -24,7 +24,7 @@ APK: `app/build/outputs/apk/debug/app-debug.apk` (debug-signed; a release key is
 1. On the TV: Settings → System → About → press *Build* 7 times; then Developer options → USB/Network debugging on.
 2. `adb connect <tv-ip>` then `adb install -r app-debug.apk` (or copy the APK with an app like *Downloader*).
 3. Open *Game Translator TV* and allow *Display over other apps*. If the TV hides that screen:
-   `adb shell appops set com.gametranslator.tv SYSTEM_ALERT_WINDOW allow`
+   `adb shell appops set app.subgg.tv SYSTEM_ALERT_WINDOW allow`
 4. The app shows a QR code and 6 digits. In the iPhone app: Play → Connect your TV → scan, or pick the TV and type the digits.
 5. Switch the TV to the PlayStation input and press *Test on the TV* on the phone. **If the line shows over
    the game, that TV works.** If it doesn't, that TV model does not allow overlays over HDMI; write it in the table below.
