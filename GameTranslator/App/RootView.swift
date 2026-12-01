@@ -164,7 +164,7 @@ struct RootView: View {
         case .start:
             StartSheet(viewModel: play, stream: stream)
         case .playGuide:
-            PlayGuideSheet()
+            SetupGuideSheet(isConsoleReady: play.isConsoleReady, isTVPaired: play.tv.isPaired, open: { self.sheet = $0 })
         #endif
         case .image:
             InstantTranslateScreen(

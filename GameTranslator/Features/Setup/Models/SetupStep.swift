@@ -1,0 +1,48 @@
+import Foundation
+
+/// The kind of TV, chosen first: it decides which steps a beginner sees.
+nonisolated enum SetupTV: String, CaseIterable, Sendable {
+    /// Google TV / Android TV: our TV app draws the Arabic over the game.
+    case android
+    /// Samsung, LG and any AirPlay TV: the phone sends the game and the Arabic.
+    case airplay
+    /// No TV: the game and the Arabic on the phone.
+    case none
+}
+
+/// One screen of the setup guide, with its animation (`Resources/Animations`).
+nonisolated enum SetupStep: String, CaseIterable, Sendable {
+    case chooseTV, remotePlay, secondAccount, linkConsole
+    case installTVApp, allowOverlay, scanCode, testOnTV
+    case airplay
+    case subtitles, subtitleBox, play
+
+    var animation: String {
+        switch self {
+        case .chooseTV: "01-choose-tv"
+        case .remotePlay: "02-console-remote-play"
+        case .secondAccount: "03-second-account"
+        case .linkConsole: "04-link-console"
+        case .installTVApp: "05-install-tv-app"
+        case .allowOverlay: "06-allow-overlay"
+        case .scanCode: "07-scan-tv-code"
+        case .airplay: "08-airplay-mirror"
+        case .subtitles: "09-turn-on-subtitles"
+        case .subtitleBox: "10-set-subtitle-box"
+        case .play: "11-arabic-on-tv"
+        case .testOnTV: "12-test-on-tv"
+        }
+    }
+
+    /// Only the steps for this TV, in order. Before a TV is chosen, only the first one.
+    static func steps(for tv: SetupTV?) -> [SetupStep] {
+        guard let tv else { return [.chooseTV] }
+        let console: [SetupStep] = [.chooseTV, .remotePlay, .secondAccount, .linkConsole]
+        let game: [SetupStep] = [.subtitles, .subtitleBox, .play]
+        switch tv {
+        case .android: return console + [.installTVApp, .allowOverlay, .scanCode, .testOnTV] + game
+        case .airplay: return console + [.airplay] + game
+        case .none: return console + game
+        }
+    }
+}

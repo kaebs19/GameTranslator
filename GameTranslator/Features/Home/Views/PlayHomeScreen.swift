@@ -14,6 +14,7 @@ struct PlayHomeScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppSpacing.large) {
                 header
+                if !viewModel.isConsoleReady { setupCard }
                 SubscriptionBanner(allowance: allowance) { open(.subscription) }
                 if viewModel.isBroadcasting {
                     LiveTVCard(report: viewModel.tv.report, adjust: { open(.start) })
@@ -52,6 +53,27 @@ struct PlayHomeScreen: View {
                 HistoryButton { open(.history) }
             }
         }
+    }
+
+    /// First thing a beginner sees: what it looks like, and one button into the step-by-step setup.
+    private var setupCard: some View {
+        VStack(spacing: AppSpacing.medium) {
+            LottieView(name: SetupStep.play.animation)
+                .frame(maxWidth: .infinity)
+            VStack(spacing: 4) {
+                Text(.setupHeroTitle)
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Color.appTextPrimary)
+                Text(.setupHeroDetail)
+                    .font(.subheadline)
+                    .foregroundStyle(Color.appTextSecondary)
+            }
+            .multilineTextAlignment(.center)
+            AppButton(.setupHeroAction, icon: "play.fill", isWide: true) { open(.playGuide) }
+                .buttonStyle(.primary)
+        }
+        .padding(AppSpacing.regular)
+        .card()
     }
 
     @ViewBuilder private var languageWarning: some View {

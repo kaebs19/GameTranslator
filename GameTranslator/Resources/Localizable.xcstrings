@@ -2483,176 +2483,6 @@
         }
       }
     },
-    "guide.airplay_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سامسونج وإل جي: عبر AirPlay"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Samsung and LG: with AirPlay"
-          }
-        }
-      }
-    },
-    "guide.console_link" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "في التطبيق: «اربط جهازك» ← سجّل الدخول بالحساب الثاني ← اختر جهازك من القائمة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In the app: Connect your console → sign in with the second account → pick your console."
-          }
-        }
-      }
-    },
-    "guide.intro" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تلعب على التلفزيون كالمعتاد. الجوال يشاهد اللعبة بحساب ثانٍ ويقرأ الترجمة الإنجليزية، ثم يرسل العربية إلى التلفزيون فتظهر فوق اللعبة."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You play on the TV as usual. The phone watches the game with a second account, reads the English subtitles and sends the Arabic to the TV, where it shows over the game."
-          }
-        }
-      }
-    },
-    "guide.need_console" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "جهاز ألعاب يدعم التشغيل عن بُعد، وعليه حسابان: حسابك الذي تلعب به، وحساب ثانٍ للجوال."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A console that supports Remote Play, with two accounts: the one you play with and a second one for the phone."
-          }
-        }
-      }
-    },
-    "guide.need_network" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الجوال وجهاز الألعاب والتلفزيون على شبكة البيت نفسها."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The phone, the console and the TV on the same home network."
-          }
-        }
-      }
-    },
-    "guide.need_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ما تحتاجه"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What You Need"
-          }
-        }
-      }
-    },
-    "guide.need_tv" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تلفزيون أندرويد (Google TV أو Android TV) لعرض الترجمة فوق اللعبة، أو أي تلفزيون يدعم AirPlay مثل سامسونج وإل جي، فتظهر عليه اللعبة والترجمة من الجوال."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "An Android TV (Google TV or Android TV) to show the translation over the game, or any AirPlay TV such as Samsung or LG, which shows the game and the translation from the phone."
-          }
-        }
-      }
-    },
-    "guide.step" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الخطوة %lld"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Step %lld"
-          }
-        }
-      }
-    },
-    "guide.tip_tv_only" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إن لم تظهر الترجمة على التلفزيون: افتح تطبيق التلفزيون، وتأكد أنه مسموح له بالظهور فوق التطبيقات، ثم اضغط «اختبار على التلفزيون» من خطوة الربط."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Translation not showing on the TV? Open the TV app, make sure it may draw over other apps, then press Test on the TV in the TV step."
-          }
-        }
-      }
-    },
-    "guide.tips_title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نصائح"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tips"
-          }
-        }
-      }
-    },
     "guide.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2666,23 +2496,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "How to Set Up"
-          }
-        }
-      }
-    },
-    "guide.tv_pair" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اجعل الجوال والتلفزيون على الشبكة نفسها، ثم في هذا التطبيق: «اربط التلفزيون» ← امسح الرمز الظاهر على التلفزيون."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the phone and TV on the same network, then in this app: Connect your TV → scan the code shown on the TV."
           }
         }
       }
@@ -5981,6 +5794,754 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Settings"
+          }
+        }
+      }
+    },
+    "setup.account_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حساب جديد أو حساب أحد أفراد العائلة. تلعب بحسابك، والجوال يشاهد اللعبة بالحساب الثاني."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A new one or a family member's. You play with yours; the phone watches with the second."
+          }
+        }
+      }
+    },
+    "setup.account_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف حسابًا ثانيًا"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a second account"
+          }
+        }
+      }
+    },
+    "setup.airplay_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مركز التحكم ← «انعكاس الشاشة» ← اختر تلفزيونك، قبل أن تبدأ اللعب."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Control Center → Screen Mirroring → pick your TV, before you start playing."
+          }
+        }
+      }
+    },
+    "setup.airplay_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض على التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show on the TV"
+          }
+        }
+      }
+    },
+    "setup.back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السابق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        }
+      }
+    },
+    "setup.box_action" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضبط المربع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the Box"
+          }
+        }
+      }
+    },
+    "setup.box_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حرّك المربع ليغطي الترجمة الإنجليزية فقط. كلما كان أصغر كان أسرع."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the box so it covers only the English subtitles. Smaller is faster."
+          }
+        }
+      }
+    },
+    "setup.box_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضع المربع على الترجمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put the box on the subtitles"
+          }
+        }
+      }
+    },
+    "setup.choose_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعرض لك الخطوات التي تناسبه فقط."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You'll only see the steps for it."
+          }
+        }
+      }
+    },
+    "setup.choose_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما نوع تلفزيونك؟"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What TV do you have?"
+          }
+        }
+      }
+    },
+    "setup.hero_action" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ الإعداد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Setup"
+          }
+        }
+      }
+    },
+    "setup.hero_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خطوات قصيرة مع رسوم توضيحية، مرة واحدة فقط."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Short illustrated steps, only once."
+          }
+        }
+      }
+    },
+    "setup.hero_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاهز خلال دقائق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready in minutes"
+          }
+        }
+      }
+    },
+    "setup.install_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرة واحدة فقط."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only once."
+          }
+        }
+      }
+    },
+    "setup.install_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثبّت تطبيق التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install the TV app"
+          }
+        }
+      }
+    },
+    "setup.link_action" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اربط جهازك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link Console"
+          }
+        }
+      }
+    },
+    "setup.link_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل الدخول بالحساب الثاني، واختر جهازك، واكتب الرقم الظاهر على التلفزيون."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with the second account, pick your console, and type the number shown on the TV."
+          }
+        }
+      }
+    },
+    "setup.link_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اربط الجوال بالجهاز"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link the phone to the console"
+          }
+        }
+      }
+    },
+    "setup.next" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التالي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        }
+      }
+    },
+    "setup.overlay_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح «مترجم الألعاب TV» على التلفزيون، واضغط «السماح بالظهور فوق التطبيقات»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Game Translator TV on the TV and press Allow over other apps."
+          }
+        }
+      }
+    },
+    "setup.overlay_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمح له بالظهور فوق اللعبة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let it show over the game"
+          }
+        }
+      }
+    },
+    "setup.play_action" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ اللعب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Playing"
+          }
+        }
+      }
+    },
+    "setup.play_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تظهر العربية مكان الإنجليزية وأنت تلعب كالمعتاد."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Arabic replaces the English while you play as usual."
+          }
+        }
+      }
+    },
+    "setup.play_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العب بالعربي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play in Arabic"
+          }
+        }
+      }
+    },
+    "setup.remote_play_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "على جهاز الألعاب: الإعدادات ← النظام ← التشغيل عن بُعد ← تفعيل."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the console: Settings → System → Remote Play → turn on."
+          }
+        }
+      }
+    },
+    "setup.remote_play_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فعّل التشغيل عن بُعد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Remote Play"
+          }
+        }
+      }
+    },
+    "setup.scan_action" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امسح الرمز"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan Code"
+          }
+        }
+      }
+    },
+    "setup.scan_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امسح بالجوال الرمز الظاهر على التلفزيون، والاثنان على الشبكة نفسها."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan the code on the TV with the phone, both on the same network."
+          }
+        }
+      }
+    },
+    "setup.scan_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امسح الرمز"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan the code"
+          }
+        }
+      }
+    },
+    "setup.step_of" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخطوة %1$lld من %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "setup.subtitles_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من إعدادات اللعبة: الترجمة (Subtitles) ← تشغيل، باللغة الإنجليزية."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the game's settings: Subtitles → on, in English."
+          }
+        }
+      }
+    },
+    "setup.subtitles_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فعّل الترجمة في اللعبة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on subtitles in the game"
+          }
+        }
+      }
+    },
+    "setup.test_action" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختبار"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test"
+          }
+        }
+      }
+    },
+    "setup.test_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حوّل التلفزيون إلى مدخل جهاز الألعاب واضغط «اختبار». إن ظهر السطر فوق اللعبة فكل شيء جاهز."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch the TV to the console input and press Test. If the line shows over the game, you're set."
+          }
+        }
+      }
+    },
+    "setup.test_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب على التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test on the TV"
+          }
+        }
+      }
+    },
+    "setup.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإعداد خطوة بخطوة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step-by-Step Setup"
+          }
+        }
+      }
+    },
+    "setup.tv_airplay" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سامسونج أو إل جي أو غيرها"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samsung, LG or other"
+          }
+        }
+      }
+    },
+    "setup.tv_airplay_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عبر AirPlay، بلا تطبيق على التلفزيون."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With AirPlay, no app on the TV."
+          }
+        }
+      }
+    },
+    "setup.tv_android" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلفزيون أندرويد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android TV"
+          }
+        }
+      }
+    },
+    "setup.tv_android_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google TV أو Android TV. الترجمة تظهر فوق اللعبة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google TV or Android TV. The Arabic shows over the game."
+          }
+        }
+      }
+    },
+    "setup.tv_none" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدون تلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No TV"
+          }
+        }
+      }
+    },
+    "setup.tv_none_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اللعبة والترجمة على الجوال."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The game and the Arabic on the phone."
+          }
+        }
+      }
+    },
+    "setup.tv_unsure" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا أعرف نوع تلفزيوني"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I don't know my TV type"
+          }
+        }
+      }
+    },
+    "setup.tv_unsure_help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح قائمة التطبيقات في التلفزيون: إن وجدت «Google Play» فهو أندرويد، وإلا فاختر سامسونج أو إل جي أو غيرها."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the TV's app list: if you see Google Play, it's Android. Otherwise pick Samsung, LG or other."
           }
         }
       }
