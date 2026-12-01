@@ -14,6 +14,9 @@ nonisolated final class FrameDisplay: @unchecked Sendable {
     /// Its renderer takes frames from any one thread at a time.
     private let renderer: AVSampleBufferVideoRenderer
     private var format: CMVideoFormatDescription?
+    /// A second picture on an AirPlay TV; set on the main thread, used on the video thread.
+    private let mirrorLock = NSLock()
+    private var mirror: AVSampleBufferVideoRenderer?
 
     @MainActor init() {
         let layer = AVSampleBufferDisplayLayer()
@@ -39,9 +42,29 @@ nonisolated final class FrameDisplay: @unchecked Sendable {
         }
         if renderer.status == .failed { renderer.flush() }
         renderer.enqueue(sample)
+        if let mirror = mirrorLock.withLock({ mirror }) {
+            if mirror.status == .failed { mirror.flush() }
+            mirror.enqueue(sample)
+        }
     }
 
-    func clear() { renderer.flush(removingDisplayedImage: true, completionHandler: nil) }
+    func clear() {
+        renderer.flush(removingDisplayedImage: true, completionHandler: nil)
+        mirrorLock.withLock { mirror }?.flush(removingDisplayedImage: true, completionHandler: nil)
+    }
+
+    /// The same frames, also drawn on an external screen (AirPlay). One at a time.
+    @MainActor func makeMirrorLayer() -> AVSampleBufferDisplayLayer {
+        let layer = AVSampleBufferDisplayLayer()
+        layer.videoGravity = .resizeAspect
+        layer.backgroundColor = CGColor(gray: 0, alpha: 1)
+        mirrorLock.withLock { mirror = layer.sampleBufferRenderer }
+        return layer
+    }
+
+    @MainActor func removeMirrorLayer() {
+        mirrorLock.withLock { mirror = nil }
+    }
 
     var status: String {
         switch renderer.status {

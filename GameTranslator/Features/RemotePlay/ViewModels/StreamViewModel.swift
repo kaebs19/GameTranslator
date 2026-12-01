@@ -60,6 +60,9 @@ final class StreamViewModel {
     /// Where subtitles are read, in the game picture (normalized, top-left).
     var region: CGRect { settings.load().remotePlay.region }
 
+    /// How the translation looks on a TV; the AirPlay screen draws it the same way as the TV app.
+    var subtitleStyle: TVWire.Style { settings.load().tv.style }
+
     func start() {
         guard session == nil, state != .waking else { return }
         guard let console = consoles.load() else { return state = .notLinked }

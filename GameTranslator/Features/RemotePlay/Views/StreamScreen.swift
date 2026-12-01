@@ -9,6 +9,8 @@ import SwiftUI
 struct StreamScreen: View {
     let viewModel: StreamViewModel
     @Environment(\.dismiss) private var dismiss
+    @State private var showsAirPlayHelp = false
+    private let external = ExternalScreen.shared
 
     var body: some View {
         ZStack {
@@ -31,11 +33,17 @@ struct StreamScreen: View {
         .environment(\.colorScheme, .dark)
         .onAppear {
             Self.rotate(to: .landscape)
+            external.stream = viewModel
             viewModel.start()
         }
         .onDisappear {
             viewModel.stop()
+            if external.stream === viewModel { external.stream = nil }
             Self.rotate(to: .portrait)
+        }
+        .sheet(isPresented: $showsAirPlayHelp) {
+            AirPlayHelpSheet()
+                .presentationDetents([.medium, .large])
         }
     }
 
@@ -47,6 +55,13 @@ struct StreamScreen: View {
             }
             .buttonStyle(.icon)
             Spacer()
+            Button {
+                showsAirPlayHelp = true
+            } label: {
+                AppLabel(external.isConnected ? .airplayOnTv : .airplayShow, icon: "airplayvideo")
+            }
+            .buttonStyle(.icon)
+            .tint(external.isConnected ? Color.appSuccess : nil)
             if let report = viewModel.report {
                 StatusBadge(title: report.tvState.title, isActive: report.tvState == .connected)
                     .padding(.horizontal, AppSpacing.medium)
@@ -192,33 +207,6 @@ extension RemotePlayReport.TVState {
         case .connected: .playTvStateConnected
         case .refused: .playTvStateRefused
         case .unreachable: .playTvStateUnreachable
-        }
-    }
-}
-
-/// Hosts the display layer, sized to the view.
-private struct VideoLayerView: UIViewRepresentable {
-    let layer: AVSampleBufferDisplayLayer
-
-    func makeUIView(context: Context) -> LayerHost {
-        let view = LayerHost()
-        view.backgroundColor = .black
-        view.layer.addSublayer(layer)
-        view.hosted = layer
-        return view
-    }
-
-    func updateUIView(_ view: LayerHost, context: Context) {}
-
-    final class LayerHost: UIView {
-        var hosted: CALayer?
-
-        override func layoutSubviews() {
-            super.layoutSubviews()
-            CATransaction.begin()
-            CATransaction.setDisableActions(true)
-            hosted?.frame = bounds
-            CATransaction.commit()
         }
     }
 }

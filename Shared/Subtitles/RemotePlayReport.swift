@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 /// What the broadcast tells the app about remote play to the TV. Written on every change, read by the home screen.
@@ -17,6 +18,8 @@ nonisolated struct RemotePlayReport: Codable, Equatable, Sendable {
     var tvName: String?
     var original: [String] = []
     var translation: [String] = []
+    /// Where the original subtitle is, in the 16:9 game picture (normalized, top-left); for drawing over it.
+    var box: CGRect?
     var source: SubtitleTranslator.Source?
     /// The last subtitle could not be translated (no model and not remembered).
     var missedTranslation = false

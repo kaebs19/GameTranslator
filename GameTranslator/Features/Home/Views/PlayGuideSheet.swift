@@ -29,6 +29,7 @@ struct PlayGuideSheet: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Color.appTextSecondary)
                     }
+                    section(icon: "airplayvideo", title: .guideAirplayTitle, note: .airplayNote, steps: AirPlayHelpSheet.steps)
                     section(icon: "play.fill", title: .playStartTitle, number: 3, steps: [
                         .consoleStepSubtitles, .startRegionNote, .startStepOpen, .startStepPlay,
                     ])

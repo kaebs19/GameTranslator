@@ -1,6 +1,142 @@
 {
   "sourceLanguage" : "ar",
   "strings" : {
+    "airplay.intro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لتلفزيونات سامسونج وإل جي وغيرها مما يدعم AirPlay، بلا تطبيق على التلفزيون: تظهر اللعبة كاملة على التلفزيون والترجمة العربية فوق الإنجليزية، والجوال يبقى للتحكم."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For Samsung, LG and other TVs with AirPlay, with no app on the TV: the whole game shows on the TV with the Arabic over the English, and the phone stays the remote."
+          }
+        }
+      }
+    },
+    "airplay.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصورة تمر عبر الجوال، فهناك تأخير بسيط: ممتاز لألعاب القصة والحوار، وأقل مناسبة لألعاب القتال السريعة. شكل الترجمة وحجمها من إعدادات التلفزيون."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The picture goes through the phone, so there is a small delay: great for story games, less so for fast fighting games. The translation's look and size come from the TV settings."
+          }
+        }
+      }
+    },
+    "airplay.on_tv" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معروض على التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the TV"
+          }
+        }
+      }
+    },
+    "airplay.show" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرض على التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show on TV"
+          }
+        }
+      }
+    },
+    "airplay.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اجعل الجوال والتلفزيون على الشبكة نفسها."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the phone and the TV on the same network."
+          }
+        }
+      }
+    },
+    "airplay.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح مركز التحكم ← «انعكاس الشاشة»، واختر تلفزيونك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Control Center → Screen Mirroring, and pick your TV."
+          }
+        }
+      }
+    },
+    "airplay.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ارجع إلى هذا التطبيق وابدأ اللعب: تظهر اللعبة على التلفزيون مع الترجمة، وتتحكم بيد التحكم كالمعتاد."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come back to this app and start playing: the game shows on the TV with the translation, and you play with your controller as usual."
+          }
+        }
+      }
+    },
+    "airplay.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "على أي تلفزيون بـ AirPlay"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On any AirPlay TV"
+          }
+        }
+      }
+    },
     "app.name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2330,6 +2466,40 @@
         }
       }
     },
+    "external.idle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ اللعب من الجوال، وستظهر اللعبة هنا مع الترجمة العربية."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start playing on the phone, and the game will show here with the Arabic translation."
+          }
+        }
+      }
+    },
+    "guide.airplay_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سامسونج وإل جي: عبر AirPlay"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samsung and LG: with AirPlay"
+          }
+        }
+      }
+    },
     "guide.console_link" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2421,13 +2591,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تلفزيون نظامه أندرويد مدمج فيه (Google TV أو Android TV) لعرض الترجمة. بدونه تظهر الترجمة على الجوال فقط."
+            "value" : "تلفزيون أندرويد (Google TV أو Android TV) لعرض الترجمة فوق اللعبة، أو أي تلفزيون يدعم AirPlay مثل سامسونج وإل جي، فتظهر عليه اللعبة والترجمة من الجوال."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A TV with Android built in (Google TV or Android TV) to show the translation. Without one, it shows on the phone only."
+            "value" : "An Android TV (Google TV or Android TV) to show the translation over the game, or any AirPlay TV such as Samsung or LG, which shows the game and the translation from the phone."
           }
         }
       }

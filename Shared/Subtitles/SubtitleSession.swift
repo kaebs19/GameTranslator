@@ -118,6 +118,7 @@ nonisolated final class SubtitleSession: @unchecked Sendable {
             connection?.send(.clear(generation: generation))
             state.original = []
             state.translation = []
+            state.box = nil
             state.missedTranslation = false
             publish()
         }
@@ -144,6 +145,7 @@ nonisolated final class SubtitleSession: @unchecked Sendable {
             // Nothing is better than a wrong or stale line: the TV keeps showing nothing for this one.
             connection?.send(.clear(generation: generation))
             state.translation = []
+            state.box = nil
             state.missedTranslation = true
             return publish()
         }
@@ -151,6 +153,7 @@ nonisolated final class SubtitleSession: @unchecked Sendable {
             generation: generation, lines: result.lines, originals: texts, box: box, isRTL: pair.isTargetRightToLeft
         ))
         state.translation = result.lines
+        state.box = box
         state.source = result.source
         state.missedTranslation = false
         publish()
