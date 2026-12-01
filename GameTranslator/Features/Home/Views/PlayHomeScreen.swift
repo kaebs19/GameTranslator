@@ -14,8 +14,7 @@ struct PlayHomeScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppSpacing.large) {
                 header
-                if !viewModel.isConsoleReady { setupCard }
-                SubscriptionBanner(allowance: allowance) { open(.subscription) }
+                if !viewModel.isConsoleReady { setupStrip }
                 if viewModel.isBroadcasting {
                     LiveTVCard(report: viewModel.tv.report, adjust: { open(.start) })
                 }
@@ -31,6 +30,7 @@ struct PlayHomeScreen: View {
                         }
                     }
                 }
+                SubscriptionBanner(allowance: allowance) { open(.subscription) }
                 if !viewModel.translatesNewLinesDuringPlay {
                     Text(.playOlderSystemNote)
                         .font(.footnote)
@@ -55,25 +55,40 @@ struct PlayHomeScreen: View {
         }
     }
 
-    /// First thing a beginner sees: what it looks like, and one button into the step-by-step setup.
-    private var setupCard: some View {
-        VStack(spacing: AppSpacing.medium) {
-            LottieView(name: SetupStep.play.animation)
-                .frame(maxWidth: .infinity)
-            VStack(spacing: 4) {
-                Text(.setupHeroTitle)
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(Color.appTextPrimary)
-                Text(.setupHeroDetail)
-                    .font(.subheadline)
-                    .foregroundStyle(Color.appTextSecondary)
+    /// A slim strip at the top for a beginner: a small preview and one button into the step-by-step setup.
+    private var setupStrip: some View {
+        Button { open(.playGuide) } label: {
+            HStack(spacing: AppSpacing.medium) {
+                LottieView(name: SetupStep.play.animation)
+                    .frame(width: 72)
+                    .background(Color.appSurfaceRaised, in: .rect(cornerRadius: AppRadius.small))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(.setupHeroTitle)
+                        .font(.headline)
+                        .foregroundStyle(Color.appTextPrimary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Text(.setupHeroDetail)
+                        .font(.footnote)
+                        .foregroundStyle(Color.appTextSecondary)
+                        .lineLimit(2)
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                Text(.setupHeroAction)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, AppSpacing.medium)
+                    .padding(.vertical, AppSpacing.small)
+                    .background(AppGradient.action, in: .capsule)
+                    .fixedSize()
             }
-            .multilineTextAlignment(.center)
-            AppButton(.setupHeroAction, icon: "play.fill", isWide: true) { open(.playGuide) }
-                .buttonStyle(.primary)
+            .padding(AppSpacing.medium)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.appSurface, in: .rect(cornerRadius: AppRadius.large))
+            .overlay { RoundedRectangle(cornerRadius: AppRadius.large).strokeBorder(AppGradient.brand, lineWidth: 1.5) }
         }
-        .padding(AppSpacing.regular)
-        .card()
+        .buttonStyle(.plain)
     }
 
     @ViewBuilder private var languageWarning: some View {
