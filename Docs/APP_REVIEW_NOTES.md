@@ -1,5 +1,41 @@
 # App Review notes
 
+## Version 1.1 (paste into App Store Connect → App Review Information → Notes)
+
+About 2,450 of the 4,000 characters allowed. Before sending: create the yearly plan and its free trial, attach screenshots of the TV overlay and the game screen if possible.
+
+```
+Version 1.1 adds Arabic subtitles on the TV while playing, a beginner setup guide, and a yearly plan. Demo video (real iPhone, from launch): https://youtube.com/shorts/WiyjCt8Qtrw
+
+HOW TO REVIEW (no login, no console needed)
+1. Translate tab > Latest Screenshot or Pick a Picture: any image with English text. The Arabic is drawn over it.
+2. Translate tab > Camera: point at any screen with English text.
+3. Translate tab > Phone Games > Start Broadcast, confirm, open any app with English text, return: translated lines are listed. The user starts the broadcast explicitly; nothing is recorded or uploaded.
+4. Play tab > crown button or Pro card: subscription screen with weekly, monthly and yearly plans, free trial for eligible users, Restore Purchases, Terms and Privacy. Sandbox purchases work.
+5. Play tab > "?" opens the step-by-step setup guide with animations and photos of real screens.
+
+NEW IN 1.1 (optional, needs the user's own devices)
+- Play tab: the user links their own game console on their home network with a second account (signing in on the console maker's own page; the app keeps only the account ID). The game picture is shown inside the app, the subtitle area is read on device and the Arabic is sent as text only to:
+  - our free Android TV app on the same network (pairing by QR code or 6 digits), or
+  - any AirPlay TV, using the standard external display.
+- The game screen has a screenshot button: it saves one picture with the translation to Photos only when tapped (Add Photos permission).
+- My Corrections, a Control Center button, a common-problems page and a share link.
+This part needs the reviewer's own console and cannot run in the simulator; everything else works without it. We can send a longer video if needed.
+
+PRIVACY
+No account, ads, analytics or tracking. Images and frames stay in memory and are never stored unless the user saves a picture. Optional features, off by default and text only: Enhanced Translation (our server, anonymous token) and Cloud Translation (user's own key, after consent).
+
+The app contains no game content, names, logos or trademarks. Remote play uses the open-source chiaki-ng library (AGPL-3.0); full source: https://github.com/kaebs19/GameTranslator
+
+Subscriptions: com.gametranslator.pro.weekly, .monthly, .yearly (auto-renewable). They remove the 30-minute daily limit on live translation; instant translation stays free.
+
+Support: kaebs19@gmail.com, https://subgg.app/contact/
+```
+
+---
+
+# Version 1.0 (approved 2026-12-01, kept for reference)
+
 Paste the English block into **App Store Connect → App Review Information → Notes**.
 Replace every `<...>` first.
 
