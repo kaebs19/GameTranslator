@@ -9,6 +9,9 @@ enum TranslationActivity: String, Sendable {
 /// Lets a live mode run only while there is time left today, or a subscription.
 protocol TranslationTimeGating: AnyObject {
     var hasTime: Bool { get }
+    var isSubscribed: Bool { get }
+    /// Today's free minutes left, rounded up; meaningless for subscribers.
+    var freeMinutesLeft: Int { get }
     /// Starts counting. Returns false, and asks for the subscription offer, when today's free time is
     /// used up. `onRunOut` is called once if the time runs out while the activity runs.
     func begin(_ activity: TranslationActivity, onRunOut: @escaping () -> Void) -> Bool

@@ -49,3 +49,54 @@ struct StreamToolsTests {
     }
 }
 #endif
+
+#if REMOTE_PLAY
+@MainActor
+struct StreamUpgradeTests {
+    final class FakeAllowance: TranslationTimeGating {
+        var hasTime: Bool
+        var isSubscribed: Bool
+        var freeMinutesLeft: Int
+        init(hasTime: Bool = true, isSubscribed: Bool = false, freeMinutesLeft: Int = 30) {
+            self.hasTime = hasTime
+            self.isSubscribed = isSubscribed
+            self.freeMinutesLeft = freeMinutesLeft
+        }
+        func begin(_ activity: TranslationActivity, onRunOut: @escaping () -> Void) -> Bool { hasTime }
+        func end(_ activity: TranslationActivity) {}
+    }
+
+    struct OneConsole: RegisteredConsoleStoring {
+        func load() -> RegisteredConsole? {
+            RegisteredConsole(id: "1", name: "Console", address: "192.168.1.2", isPS5: true, target: 0, registKey: Data(count: 16), rpKey: Data(count: 16), accountID: Data(count: 8))
+        }
+        func save(_ console: RegisteredConsole) throws {}
+        func remove() {}
+    }
+
+    private func model(_ allowance: FakeAllowance) -> StreamViewModel {
+        StreamViewModel(
+            consoles: OneConsole(), settings: InMemorySettingsStore(),
+            makeTranslator: { fatalError("not used: the stream never starts here") },
+            keepScreenOn: { _ in }, allowance: allowance,
+            preferences: UserDefaults(suiteName: "StreamUpgradeTests")!
+        )
+    }
+
+    @Test func noFreeTimeShowsTheOfferInsteadOfABlackScreen() {
+        let stream = model(FakeAllowance(hasTime: false, freeMinutesLeft: 0))
+        stream.start()
+        #expect(stream.state == .outOfTime)
+    }
+
+    @Test func subscribersSeeNoMinutes() {
+        #expect(model(FakeAllowance(isSubscribed: true)).freeMinutesLeft == nil)
+        #expect(model(FakeAllowance(freeMinutesLeft: 12)).freeMinutesLeft == 12)
+    }
+
+    @Test func lowTimeBannerOnlyWhilePlaying() {
+        let stream = model(FakeAllowance(freeMinutesLeft: 3))
+        #expect(!stream.showsLowTime)
+    }
+}
+#endif

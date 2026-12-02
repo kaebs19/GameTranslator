@@ -11,6 +11,7 @@ struct StreamScreen: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showsAirPlayHelp = false
     @State private var problem: CommonProblem?
+    @State private var showsSubscription = false
     private let external = ExternalScreen.shared
 
     var body: some View {
@@ -31,6 +32,7 @@ struct StreamScreen: View {
                     topBar.transition(.move(edge: .top).combined(with: .opacity))
                 }
                 Spacer()
+                if viewModel.showsLowTime { lowTimeBanner }
                 if viewModel.showsStats { statsPanel }
                 // Hidden while the box is edited, so it never covers the bottom of the picture.
                 if !viewModel.showsRegion { translationBar }
@@ -56,6 +58,15 @@ struct StreamScreen: View {
             viewModel.stop()
             if external.stream === viewModel { external.stream = nil }
             OrientationLock.set(OrientationLock.free, turnTo: .portrait)
+        }
+        .sheet(isPresented: $showsSubscription) {
+            if let make = viewModel.makeSubscription {
+                SubscriptionSheet(viewModel: make())
+            }
+        }
+        .onChange(of: showsSubscription) { _, isOpen in
+            // Coming back from the offer: if the user subscribed, carry on playing.
+            if !isOpen, viewModel.state == .outOfTime, viewModel.freeMinutesLeft == nil { viewModel.start() }
         }
         .sheet(item: $problem) { problem in
             CommonProblemsScreen(isSheet: true, opening: problem)
@@ -95,6 +106,9 @@ struct StreamScreen: View {
                         .background(.black.opacity(0.55), in: .capsule)
                 }
             }
+            if let left = viewModel.freeMinutesLeft, viewModel.makeSubscription != nil {
+                upgradeChip(minutesLeft: left)
+            }
             Button(action: viewModel.takeSnapshot) {
                 AppLabel(.streamSnapshot, icon: "camera")
             }
@@ -107,6 +121,95 @@ struct StreamScreen: View {
                 AppLabel(.streamShowRegion, icon: viewModel.showsRegion ? "rectangle.dashed.badge.record" : "rectangle.dashed")
             }
             .buttonStyle(.icon)
+        }
+    }
+
+    /// Free users see today's minutes; a tap opens the offer.
+    private func upgradeChip(minutesLeft: Int) -> some View {
+        Button { showsSubscription = true } label: {
+            HStack(spacing: AppSpacing.small) {
+                AppIcon("gt.pro", size: 14, filled: true)
+                Text(.streamUpgradeChip(minutesLeft))
+                    .font(.caption.weight(.bold))
+                    .monospacedDigit()
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, AppSpacing.medium)
+            .padding(.vertical, AppSpacing.small)
+            .background(AppGradient.brand, in: .capsule)
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// Once per play, when a few free minutes are left.
+    private var lowTimeBanner: some View {
+        HStack(spacing: AppSpacing.medium) {
+            AppIcon("gt.pro", size: 20, filled: true)
+                .foregroundStyle(.white)
+                .frame(width: 40, height: 40)
+                .background(AppGradient.brand, in: .rect(cornerRadius: 12))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(.streamLowTimeTitle(viewModel.freeMinutesLeft ?? 0))
+                    .font(.subheadline.weight(.bold))
+                Text(.streamLowTimeDetail)
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.8))
+            }
+            .foregroundStyle(.white)
+            Spacer(minLength: AppSpacing.small)
+            AppButton(.subscriptionSubscribe) { showsSubscription = true }
+                .buttonStyle(.primary)
+                .fixedSize()
+            Button { withAnimation { viewModel.dismissedLowTime = true } } label: {
+                Image(systemName: "xmark")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.white.opacity(0.8))
+                    .frame(width: 32, height: 32)
+            }
+            .accessibilityLabel(Text(.commonClose))
+        }
+        .padding(AppSpacing.medium)
+        .background(.black.opacity(0.8), in: .rect(cornerRadius: AppRadius.medium))
+        .overlay { RoundedRectangle(cornerRadius: AppRadius.medium).strokeBorder(AppGradient.brand, lineWidth: 1.5) }
+        .frame(maxWidth: 620)
+        .transition(.move(edge: .bottom).combined(with: .opacity))
+    }
+
+    /// The free time is used up: what Pro gives, and the way back tomorrow.
+    private var outOfTimePanel: some View {
+        VStack(spacing: AppSpacing.medium) {
+            AppIcon("gt.pro", size: 30, filled: true)
+                .foregroundStyle(.white)
+                .frame(width: 60, height: 60)
+                .background(AppGradient.brand, in: .rect(cornerRadius: 18))
+            Text(.streamOutOfTimeTitle)
+                .font(.title3.weight(.bold))
+            VStack(alignment: .leading, spacing: AppSpacing.small) {
+                benefit(.subscriptionBenefitUnlimited)
+                benefit(.streamBenefitTv)
+                benefit(.subscriptionBenefitModes)
+                benefit(.subscriptionBenefitCancel)
+            }
+            if viewModel.makeSubscription != nil {
+                AppButton(.subscriptionSubscribe, icon: "sparkles", isWide: true) { showsSubscription = true }
+                    .buttonStyle(.primary)
+            }
+            Text(.streamOutOfTimeTomorrow)
+                .font(.footnote)
+                .foregroundStyle(.white.opacity(0.75))
+        }
+        .foregroundStyle(.white)
+        .multilineTextAlignment(.center)
+        .padding(AppSpacing.large)
+        .background(.black.opacity(0.8), in: .rect(cornerRadius: AppRadius.large))
+        .frame(maxWidth: 460)
+    }
+
+    private func benefit(_ text: LocalizedStringResource) -> some View {
+        Label {
+            Text(text).font(.subheadline)
+        } icon: {
+            Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.appSuccess)
         }
     }
 
@@ -199,6 +302,8 @@ struct StreamScreen: View {
             message(.streamNotLinked)
         case .needsLoginPIN:
             message(.streamNeedsLoginPin)
+        case .outOfTime:
+            outOfTimePanel
         case .ended(let reason):
             message(.streamEnded(reason))
         case .failed(let reason):

@@ -7685,6 +7685,23 @@
         }
       }
     },
+    "stream.benefit_tv" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العربية على التلفزيون فوق اللعبة طوال اللعب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arabic on the TV over the game, the whole time"
+          }
+        }
+      }
+    },
     "stream.connecting" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7787,6 +7804,40 @@
         }
       }
     },
+    "stream.low_time_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اشترك في Pro لتكمل اللعب بالعربي بلا حد."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscribe to Pro to keep playing in Arabic without limits."
+          }
+        }
+      }
+    },
+    "stream.low_time_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بقي %lld د من وقتك المجاني اليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld free minutes left today"
+          }
+        }
+      }
+    },
     "stream.needs_login_pin" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7817,6 +7868,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Link your console first in step 1."
+          }
+        }
+      }
+    },
+    "stream.out_of_time_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتهت دقائقك المجانية لليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's free minutes are used up"
+          }
+        }
+      }
+    },
+    "stream.out_of_time_tomorrow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أو انتظر: تتجدد 30 دقيقة مجانية كل يوم."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or wait: 30 free minutes come back every day."
           }
         }
       }
@@ -8038,6 +8123,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tools"
+          }
+        }
+      }
+    },
+    "stream.upgrade_chip" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld د مجانية · ترقية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld free min · Upgrade"
           }
         }
       }

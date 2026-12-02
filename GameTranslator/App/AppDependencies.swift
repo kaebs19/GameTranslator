@@ -163,7 +163,8 @@ final class AppDependencies {
             },
             keepScreenOn: { UIApplication.shared.isIdleTimerDisabled = $0 },
             allowance: allowance,
-            photos: photos
+            photos: photos,
+            makeSubscription: { [unowned self] in self.makeSubscriptionViewModel() }
         )
     }
 

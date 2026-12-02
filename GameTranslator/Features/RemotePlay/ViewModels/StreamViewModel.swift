@@ -17,6 +17,8 @@ final class StreamViewModel {
         /// No console is linked yet.
         case notLinked
         case needsLoginPIN
+        /// Today's free minutes are used up; the subscription removes the limit.
+        case outOfTime
         case ended(String)
         case failed(String)
     }
@@ -75,8 +77,10 @@ final class StreamViewModel {
         makeTranslator: @escaping () -> SubtitleTranslator, keepScreenOn: @escaping (Bool) -> Void,
         allowance: (any TranslationTimeGating)? = nil,
         photos: any PhotoLibraryProviding = SystemPhotoLibrary(),
-        preferences: UserDefaults = .standard
+        preferences: UserDefaults = .standard,
+        makeSubscription: (() -> SubscriptionViewModel)? = nil
     ) {
+        self.makeSubscription = makeSubscription
         self.consoles = consoles
         self.settings = settings
         self.makeTranslator = makeTranslator
@@ -89,6 +93,28 @@ final class StreamViewModel {
         fillsScreen = preferences.bool(forKey: Key.fills)
         textSize = preferences.string(forKey: Key.textSize).flatMap(TextSize.init) ?? .medium
         display.setFills(fillsScreen)
+    }
+
+    /// For the upgrade chip: minutes left today, or nil for subscribers (and when nothing counts time).
+    var freeMinutesLeft: Int? {
+        guard let allowance, !allowance.isSubscribed else { return nil }
+        return allowance.freeMinutesLeft
+    }
+
+    /// The "a few minutes left" banner shows once per play, from this many minutes.
+    static let lowTimeMinutes = 5
+    var dismissedLowTime = false
+    var showsLowTime: Bool {
+        guard !dismissedLowTime, state == .streaming, let left = freeMinutesLeft else { return false }
+        return left <= Self.lowTimeMinutes
+    }
+
+    /// Opens the subscription offer over the game.
+    let makeSubscription: (() -> SubscriptionViewModel)?
+
+    private func runOutOfTime() {
+        stop()
+        state = .outOfTime
     }
 
     /// Saves the current game picture, with the Arabic drawn over the English, to Photos.
@@ -147,8 +173,11 @@ final class StreamViewModel {
         guard session == nil, state != .waking else { return }
         storedRegion = settings.load().remotePlay.region
         guard let console = consoles.load() else { return state = .notLinked }
-        if let allowance, !allowance.begin(.remotePlay, onRunOut: { [weak self] in self?.stop() }) { return }
+        if let allowance, !allowance.begin(.remotePlay, onRunOut: { [weak self] in self?.runOutOfTime() }) {
+            return state = .outOfTime
+        }
         report = nil
+        dismissedLowTime = false
         diagnostics = []
         state = .connecting
         Task { await wakeIfNeeded(console) }
