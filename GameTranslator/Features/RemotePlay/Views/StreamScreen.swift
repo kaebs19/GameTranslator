@@ -18,30 +18,44 @@ struct StreamScreen: View {
             Color.black.ignoresSafeArea()
             VideoLayerView(layer: viewModel.display.layer)
                 .ignoresSafeArea()
+                .contentShape(.rect)
+                // A tap on the picture hides the buttons, to see the whole game; another brings them back.
+                .onTapGesture {
+                    guard !viewModel.showsRegion else { return }
+                    withAnimation(.easeInOut(duration: 0.2)) { viewModel.showsControls.toggle() }
+                }
                 .overlay { if viewModel.showsRegion { regionOverlay } }
             stateOverlay
             VStack {
-                topBar
+                if viewModel.showsControls || viewModel.showsRegion {
+                    topBar.transition(.move(edge: .top).combined(with: .opacity))
+                }
                 Spacer()
                 if viewModel.showsStats { statsPanel }
                 // Hidden while the box is edited, so it never covers the bottom of the picture.
                 if !viewModel.showsRegion { translationBar }
             }
             .padding(AppSpacing.regular)
+            snapshotNotice
         }
         .statusBarHidden()
         .persistentSystemOverlays(.hidden)
         // The game picture is around everything: always the dark colors.
         .environment(\.colorScheme, .dark)
         .onAppear {
-            Self.rotate(to: .landscape)
+            OrientationLock.set(.landscape, turnTo: .landscapeRight)
             external.stream = viewModel
             viewModel.start()
+        }
+        .task {
+            // The first request can come while the cover is still sliding in; ask once more after it.
+            try? await Task.sleep(for: .milliseconds(600))
+            if !OrientationLock.isLandscape { OrientationLock.set(.landscape, turnTo: .landscapeRight) }
         }
         .onDisappear {
             viewModel.stop()
             if external.stream === viewModel { external.stream = nil }
-            Self.rotate(to: .portrait)
+            OrientationLock.set(OrientationLock.free, turnTo: .portrait)
         }
         .sheet(item: $problem) { problem in
             CommonProblemsScreen(isSheet: true, opening: problem)
@@ -81,12 +95,12 @@ struct StreamScreen: View {
                         .background(.black.opacity(0.55), in: .capsule)
                 }
             }
-            Button {
-                viewModel.showsStats.toggle()
-            } label: {
-                AppLabel(.streamShowDetails, icon: "info.circle")
+            Button(action: viewModel.takeSnapshot) {
+                AppLabel(.streamSnapshot, icon: "camera")
             }
             .buttonStyle(.icon)
+            .disabled(viewModel.state != .streaming || viewModel.snapshot == .saving)
+            tools
             Button {
                 viewModel.showsRegion.toggle()
             } label: {
@@ -96,10 +110,73 @@ struct StreamScreen: View {
         }
     }
 
+    /// Less used settings, in one menu so the picture stays clear.
+    private var tools: some View {
+        Menu {
+            Button {
+                viewModel.fillsScreen.toggle()
+            } label: {
+                AppLabel(
+                    viewModel.fillsScreen ? .streamFit : .streamFill,
+                    icon: viewModel.fillsScreen ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right"
+                )
+            }
+            Button {
+                if OrientationLock.isLandscape {
+                    OrientationLock.set(.portrait)
+                } else {
+                    OrientationLock.set(.landscape, turnTo: .landscapeRight)
+                }
+            } label: {
+                AppLabel(.streamRotate, icon: "rectangle.portrait.rotate")
+            }
+            Picker(selection: Bindable(viewModel).textSize) {
+                Text(.streamTextSmall).tag(StreamViewModel.TextSize.small)
+                Text(.streamTextMedium).tag(StreamViewModel.TextSize.medium)
+                Text(.streamTextLarge).tag(StreamViewModel.TextSize.large)
+            } label: {
+                AppLabel(.streamTextSize, icon: "textformat.size")
+            }
+            .pickerStyle(.menu)
+            Button {
+                viewModel.showsStats.toggle()
+            } label: {
+                AppLabel(.streamShowDetails, icon: "info.circle")
+            }
+        } label: {
+            AppLabel(.streamTools, icon: "slider.horizontal.3")
+        }
+        .buttonStyle(.icon)
+    }
+
+    @ViewBuilder private var snapshotNotice: some View {
+        switch viewModel.snapshot {
+        case .idle, .saving:
+            EmptyView()
+        case .saved, .failed:
+            let saved = viewModel.snapshot == .saved
+            AppLabel(saved ? .streamSnapshotSaved : .streamSnapshotFailed, icon: saved ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, AppSpacing.regular)
+                .padding(.vertical, AppSpacing.small)
+                .background(.black.opacity(0.75), in: .capsule)
+                .transition(.opacity)
+        }
+    }
+
+    private var translationFont: Font {
+        switch viewModel.textSize {
+        case .small: .subheadline
+        case .medium: .headline
+        case .large: .title2.weight(.semibold)
+        }
+    }
+
     @ViewBuilder private var translationBar: some View {
         if let line = viewModel.report?.translation.joined(separator: "\n"), !line.isEmpty {
             Text(verbatim: line)
-                .font(.headline)
+                .font(translationFont)
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
                 .environment(\.layoutDirection, .rightToLeft)
@@ -183,18 +260,23 @@ struct StreamScreen: View {
         .environment(\.layoutDirection, .leftToRight)
     }
 
-    /// The game is wide: the screen turns sideways while it shows, and back afterwards.
-    private static func rotate(to orientations: UIInterfaceOrientationMask) {
-        guard let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene
-        else { return }
-        scene.requestGeometryUpdate(.iOS(interfaceOrientations: orientations)) { _ in }
-        scene.keyWindow?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
+    /// Where the 16:9 game picture is on screen. Fill makes it larger than the screen (centered,
+    /// edges cut off), so the box over it must follow the same rectangle.
+    static func gameRect(in screen: CGSize, fills: Bool) -> CGRect {
+        guard fills, screen.width > 0, screen.height > 0 else { return SubtitleReader.fittedGameRect(in: screen) }
+        let ratio = SubtitleReader.gameAspectRatio
+        if screen.width / screen.height > ratio {
+            let height = screen.width / ratio
+            return CGRect(x: 0, y: (screen.height - height) / 2, width: screen.width, height: height)
+        }
+        let width = screen.height * ratio
+        return CGRect(x: (screen.width - width) / 2, y: 0, width: width, height: screen.height)
     }
 
     /// The subtitle area over the real 16:9 picture: drag it onto the English line, drag its corner to resize.
     private var regionOverlay: some View {
         GeometryReader { proxy in
-            let picture = SubtitleReader.fittedGameRect(in: proxy.size)
+            let picture = Self.gameRect(in: proxy.size, fills: viewModel.fillsScreen)
             @Bindable var model = viewModel
             RegionBox(region: $model.region, size: picture.size)
                 .offset(x: picture.minX, y: picture.minY)

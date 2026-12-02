@@ -13,6 +13,10 @@ struct SetupGuideSheet: View {
     @AppStorage("setup.step") private var stepName = SetupStep.chooseTV.rawValue
     @State private var showsTVHelp = false
     @State private var showsExamples = false
+    @State private var zoomed: String?
+    // A full-screen cover does not inherit the chosen interface language: pass it on.
+    @Environment(\.locale) private var locale
+    @Environment(\.layoutDirection) private var layoutDirection
 
     private var tv: SetupTV? { SetupTV(rawValue: tvChoice) }
     private var steps: [SetupStep] { SetupStep.steps(for: tv) }
@@ -120,13 +124,24 @@ struct SetupGuideSheet: View {
                 ForEach(step.examples, id: \.self) { name in
                     VStack(spacing: AppSpacing.small) {
                         if let image = UIImage(named: "example-\(name).jpg") {
-                            Image(uiImage: image)
-                                .resizable()
-                                .scaledToFit()
-                                .frame(maxHeight: 260)
-                                .clipShape(.rect(cornerRadius: AppRadius.medium))
-                                .overlay { RoundedRectangle(cornerRadius: AppRadius.medium).strokeBorder(Color.appOutline, lineWidth: 1) }
-                                .accessibilityHidden(true)
+                            Button { zoomed = name } label: {
+                                Image(uiImage: image)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(maxHeight: 260)
+                                    .clipShape(.rect(cornerRadius: AppRadius.medium))
+                                    .overlay { RoundedRectangle(cornerRadius: AppRadius.medium).strokeBorder(Color.appOutline, lineWidth: 1) }
+                                    .overlay(alignment: .bottomLeading) {
+                                        Image(systemName: "arrow.up.left.and.arrow.down.right")
+                                            .font(.caption.weight(.bold))
+                                            .foregroundStyle(.white)
+                                            .padding(6)
+                                            .background(.black.opacity(0.55), in: .circle)
+                                            .padding(6)
+                                    }
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text(.setupExampleZoom))
                         }
                         Text(Self.caption(name))
                             .font(.footnote)
@@ -137,6 +152,13 @@ struct SetupGuideSheet: View {
             }
         }
         .onChange(of: step) { showsExamples = false }
+        .fullScreenCover(item: Binding(get: { zoomed.map(ZoomTarget.init) }, set: { zoomed = $0?.name })) { target in
+            if let image = UIImage(named: "example-\(target.name).jpg") {
+                ZoomableImageView(image: image, caption: Self.caption(target.name))
+                    .environment(\.locale, locale)
+                    .environment(\.layoutDirection, layoutDirection)
+            }
+        }
     }
 
     private static func caption(_ name: String) -> LocalizedStringResource {
@@ -242,6 +264,11 @@ struct SetupGuideSheet: View {
         default: false
         }
     }
+}
+
+private struct ZoomTarget: Identifiable {
+    let name: String
+    var id: String { name }
 }
 
 private struct SetupAction {

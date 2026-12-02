@@ -3,6 +3,7 @@
 // or TV-setup code and does not link chiaki (AGPL): see Docs/APP_STORE_BUILD.md.
 
 import AVFoundation
+import CoreImage
 import CoreMedia
 import Foundation
 import os
@@ -17,6 +18,9 @@ nonisolated final class FrameDisplay: @unchecked Sendable {
     /// A second picture on an AirPlay TV; set on the main thread, used on the video thread.
     private let mirrorLock = NSLock()
     private var mirror: AVSampleBufferVideoRenderer?
+    /// A waiting "take a picture" request, answered with the next frame. Nothing else keeps frames.
+    private let captureLock = NSLock()
+    private var captureRequest: (@Sendable (CGImage?) -> Void)?
 
     @MainActor init() {
         let layer = AVSampleBufferDisplayLayer()
@@ -46,6 +50,23 @@ nonisolated final class FrameDisplay: @unchecked Sendable {
             if mirror.status == .failed { mirror.flush() }
             mirror.enqueue(sample)
         }
+        if let done = captureLock.withLock({ () -> (@Sendable (CGImage?) -> Void)? in
+            defer { captureRequest = nil }
+            return captureRequest
+        }) {
+            let image = CIImage(cvPixelBuffer: picture)
+            done(CIContext().createCGImage(image, from: image.extent))
+        }
+    }
+
+    /// The next frame as a picture, on chiaki's video thread. A newer request replaces an older one.
+    func captureNext(_ done: @escaping @Sendable (CGImage?) -> Void) {
+        captureLock.withLock { captureRequest = done }
+    }
+
+    /// Fill crops the sides (or top and bottom) so the picture covers the screen; fit shows it whole.
+    @MainActor func setFills(_ fills: Bool) {
+        layer.videoGravity = fills ? .resizeAspectFill : .resizeAspect
     }
 
     func clear() {

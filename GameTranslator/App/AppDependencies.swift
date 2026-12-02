@@ -162,7 +162,8 @@ final class AppDependencies {
                 )
             },
             keepScreenOn: { UIApplication.shared.isIdleTimerDisabled = $0 },
-            allowance: allowance
+            allowance: allowance,
+            photos: photos
         )
     }
 

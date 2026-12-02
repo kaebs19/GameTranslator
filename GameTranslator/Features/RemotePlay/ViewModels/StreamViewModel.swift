@@ -30,6 +30,30 @@ final class StreamViewModel {
     var showsStats = false
     /// Shows the subtitle area over the picture, to move it onto the English while playing.
     var showsRegion = false
+    /// The buttons over the picture; a tap on the picture hides or shows them.
+    var showsControls = true
+
+    enum SnapshotState: Equatable { case idle, saving, saved, failed }
+    private(set) var snapshot = SnapshotState.idle
+
+    /// How the Arabic line on the phone is sized.
+    enum TextSize: String, CaseIterable, Sendable { case small, medium, large }
+
+    /// Remembered between plays.
+    var fillsScreen: Bool {
+        didSet {
+            preferences.set(fillsScreen, forKey: Key.fills)
+            display.setFills(fillsScreen)
+        }
+    }
+    var textSize: TextSize {
+        didSet { preferences.set(textSize.rawValue, forKey: Key.textSize) }
+    }
+
+    private enum Key {
+        static let fills = "stream.fillsScreen"
+        static let textSize = "stream.textSize"
+    }
     let display: FrameDisplay
 
     private let consoles: any RegisteredConsoleStoring
@@ -38,6 +62,8 @@ final class StreamViewModel {
     private let keepScreenOn: (Bool) -> Void
     /// Today's free time; the stream stops when it runs out.
     private let allowance: (any TranslationTimeGating)?
+    private let photos: any PhotoLibraryProviding
+    private let preferences: UserDefaults
     @ObservationIgnored private var session: RemotePlaySession?
     @ObservationIgnored private var pipeline: StreamPipeline?
     @ObservationIgnored private var watchdog: Task<Void, Never>?
@@ -47,7 +73,9 @@ final class StreamViewModel {
     init(
         consoles: any RegisteredConsoleStoring, settings: any SettingsStoring,
         makeTranslator: @escaping () -> SubtitleTranslator, keepScreenOn: @escaping (Bool) -> Void,
-        allowance: (any TranslationTimeGating)? = nil
+        allowance: (any TranslationTimeGating)? = nil,
+        photos: any PhotoLibraryProviding = SystemPhotoLibrary(),
+        preferences: UserDefaults = .standard
     ) {
         self.consoles = consoles
         self.settings = settings
@@ -56,6 +84,47 @@ final class StreamViewModel {
         self.allowance = allowance
         display = FrameDisplay()
         storedRegion = settings.load().remotePlay.region
+        self.photos = photos
+        self.preferences = preferences
+        fillsScreen = preferences.bool(forKey: Key.fills)
+        textSize = preferences.string(forKey: Key.textSize).flatMap(TextSize.init) ?? .medium
+        display.setFills(fillsScreen)
+    }
+
+    /// Saves the current game picture, with the Arabic drawn over the English, to Photos.
+    func takeSnapshot() {
+        guard snapshot != .saving, state == .streaming else { return }
+        snapshot = .saving
+        let lines = report?.translation ?? []
+        let box = report?.box
+        display.captureNext { [weak self] picture in
+            let data = picture.flatMap { StreamSnapshot.jpeg($0, lines: lines, box: box) }
+            Task { @MainActor in await self?.save(data) }
+        }
+        // No frame within 3 seconds (the stream stopped): give up instead of waiting forever.
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(3))
+            if self?.snapshot == .saving { self?.finishSnapshot(.failed) }
+        }
+    }
+
+    private func save(_ data: Data?) async {
+        guard snapshot == .saving else { return }
+        guard let data else { return finishSnapshot(.failed) }
+        do {
+            try await photos.save(data)
+            finishSnapshot(.saved)
+        } catch {
+            finishSnapshot(.failed)
+        }
+    }
+
+    private func finishSnapshot(_ result: SnapshotState) {
+        snapshot = result
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(2))
+            if self?.snapshot == result { self?.snapshot = .idle }
+        }
     }
 
     /// Where subtitles are read, in the game picture (normalized, top-left).
