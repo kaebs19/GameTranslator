@@ -14,23 +14,15 @@ struct PlayHomeScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppSpacing.large) {
                 header
-                if !viewModel.isConsoleReady { setupStrip }
                 if viewModel.isBroadcasting {
                     LiveTVCard(report: viewModel.tv.report, adjust: { open(.start) })
+                } else {
+                    hero
                 }
                 languageWarning
-                VStack(spacing: AppSpacing.medium) {
-                    ForEach(PlayHomeViewModel.Step.allCases) { step in
-                        StepCard(
-                            number: step.rawValue + 1, icon: step.icon, title: step.title,
-                            detail: detail(for: step), isDone: viewModel.isDone(step),
-                            isNext: viewModel.nextStep == step && !viewModel.isDone(step)
-                        ) {
-                            action(for: step)
-                        }
-                    }
-                }
+                steps
                 SubscriptionBanner(allowance: allowance) { open(.subscription) }
+                shareCard
                 if !viewModel.translatesNewLinesDuringPlay {
                     Text(.playOlderSystemNote)
                         .font(.footnote)
@@ -55,38 +47,102 @@ struct PlayHomeScreen: View {
         }
     }
 
-    /// A slim strip at the top for a beginner: a small preview and one button into the step-by-step setup.
-    private var setupStrip: some View {
-        Button { open(.playGuide) } label: {
-            HStack(spacing: AppSpacing.medium) {
+    /// Where the player stands: an animation, the steps done so far and one button for what comes next.
+    private var hero: some View {
+        let isReady = viewModel.isConsoleReady
+        let done = [PlayHomeViewModel.Step.console, .tv].filter(viewModel.isDone).count
+        return VStack(alignment: .leading, spacing: AppSpacing.regular) {
+            HStack(alignment: .center, spacing: AppSpacing.regular) {
+                VStack(alignment: .leading, spacing: AppSpacing.small) {
+                    Text(isReady ? .playHeroReadyTitle : .playHeroStartTitle)
+                        .font(.title3.weight(.bold))
+                        .foregroundStyle(Color.appTextPrimary)
+                    Text(isReady ? .playHeroReadyDetail : .playHeroStartDetail)
+                        .font(.subheadline)
+                        .foregroundStyle(Color.appTextSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
                 LottieView(name: SetupStep.play.animation)
-                    .frame(width: 72)
+                    .frame(width: 104, height: 70)
                     .background(Color.appSurfaceRaised, in: .rect(cornerRadius: AppRadius.small))
+                    .accessibilityHidden(true)
+            }
+            HStack(spacing: AppSpacing.small) {
+                ForEach(0..<2, id: \.self) { index in
+                    Capsule()
+                        .fill(index < done ? AnyShapeStyle(AppGradient.brand) : AnyShapeStyle(Color.appOutline))
+                        .frame(height: 6)
+                }
+                Text(verbatim: "\(done)/2")
+                    .font(.caption.weight(.bold).monospacedDigit())
+                    .foregroundStyle(Color.appTextSecondary)
+                    .environment(\.locale, Locale(identifier: "en"))
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: "\(done)/2"))
+            AppButton(heroAction.title, icon: heroAction.icon, isWide: true) { open(heroAction.sheet) }
+                .buttonStyle(.primary)
+            if !isReady {
+                Button { open(.playGuide) } label: {
+                    AppLabel(.playHeroGuide, icon: "play.rectangle")
+                }
+                .font(.subheadline.weight(.semibold))
+                .tint(Color.appAccent)
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .padding(AppSpacing.regular)
+        .background(Color.appSurface, in: .rect(cornerRadius: AppRadius.large))
+        .overlay { RoundedRectangle(cornerRadius: AppRadius.large).strokeBorder(AppGradient.brand, lineWidth: 1.5) }
+    }
+
+    private var heroAction: (title: LocalizedStringResource, icon: String, sheet: HomeSheet) {
+        if !viewModel.isConsoleReady { return (.setupLinkAction, "gamecontroller.fill", .console) }
+        return (.setupPlayAction, "play.fill", .start)
+    }
+
+    /// The three steps as one timeline, numbered 1-2-3.
+    private var steps: some View {
+        VStack(spacing: 0) {
+            ForEach(PlayHomeViewModel.Step.allCases) { step in
+                StepRow(
+                    number: step.rawValue + 1, icon: step.icon, title: step.title,
+                    detail: detail(for: step), isDone: viewModel.isDone(step),
+                    isNext: viewModel.nextStep == step && !viewModel.isDone(step),
+                    isLast: step == PlayHomeViewModel.Step.allCases.last
+                ) {
+                    action(for: step)
+                }
+            }
+        }
+        .padding(.vertical, AppSpacing.small)
+        .card()
+    }
+
+    private var shareCard: some View {
+        ShareLink(item: SupportContact.appStore, subject: Text(.shareAppSubject), message: Text(.shareAppMessage)) {
+            HStack(spacing: AppSpacing.medium) {
+                AppIcon("gt.share", size: 22)
+                    .foregroundStyle(Color.appAccent)
+                    .frame(width: 44, height: 44)
+                    .background(Color.appAccent.opacity(0.15), in: .rect(cornerRadius: 13))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(.setupHeroTitle)
+                    Text(.shareAppTitle)
                         .font(.headline)
                         .foregroundStyle(Color.appTextPrimary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                    Text(.setupHeroDetail)
-                        .font(.footnote)
+                    Text(.shareAppDetail)
+                        .font(.subheadline)
                         .foregroundStyle(Color.appTextSecondary)
-                        .lineLimit(2)
                 }
                 .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
-                Text(.setupHeroAction)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, AppSpacing.medium)
-                    .padding(.vertical, AppSpacing.small)
-                    .background(AppGradient.action, in: .capsule)
-                    .fixedSize()
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color.appTextSecondary)
             }
-            .padding(AppSpacing.medium)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.appSurface, in: .rect(cornerRadius: AppRadius.large))
-            .overlay { RoundedRectangle(cornerRadius: AppRadius.large).strokeBorder(AppGradient.brand, lineWidth: 1.5) }
+            .padding(AppSpacing.regular)
+            .card()
         }
         .buttonStyle(.plain)
     }
@@ -139,9 +195,9 @@ struct PlayHomeScreen: View {
 private extension PlayHomeViewModel.Step {
     var icon: String {
         switch self {
-        case .console: "gamecontroller.fill"
-        case .tv: "tv.fill"
-        case .start: "play.fill"
+        case .console: "gt.tab-home"
+        case .tv: "gt.tab-devices"
+        case .start: "gt.subtitles-box"
         }
     }
 
@@ -154,74 +210,98 @@ private extension PlayHomeViewModel.Step {
     }
 }
 
-/// One numbered step: done, next, or waiting.
-private struct StepCard: View {
+/// One step of the timeline: an icon tile with its number, a line down to the next step.
+private struct StepRow: View {
     let number: Int
     let icon: String
     let title: LocalizedStringResource
     let detail: LocalizedStringResource
     let isDone: Bool
     let isNext: Bool
+    let isLast: Bool
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: AppSpacing.regular) {
-                badge
+            HStack(alignment: .top, spacing: AppSpacing.regular) {
+                VStack(spacing: 0) {
+                    tile
+                    if !isLast {
+                        Rectangle()
+                            .fill(isDone ? AnyShapeStyle(Color.appSuccess.opacity(0.6)) : AnyShapeStyle(Color.appOutline))
+                            .frame(width: 2)
+                            .frame(maxHeight: .infinity)
+                            .padding(.vertical, 4)
+                    }
+                }
+                .frame(width: 52)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(title)
-                        .font(.headline)
-                        .foregroundStyle(Color.appTextPrimary)
+                    HStack(spacing: AppSpacing.small) {
+                        Text(title)
+                            .font(.headline)
+                            .foregroundStyle(Color.appTextPrimary)
+                        if isDone {
+                            Text(.playStepDone)
+                                .font(.caption2.weight(.bold))
+                                .foregroundStyle(Color.appSuccess)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Color.appSuccess.opacity(0.15), in: .capsule)
+                        } else if isNext {
+                            Text(.playStepNext)
+                                .font(.caption2.weight(.bold))
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(AppGradient.action, in: .capsule)
+                        }
+                    }
                     Text(detail)
                         .font(.subheadline)
                         .foregroundStyle(Color.appTextSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .multilineTextAlignment(.leading)
+                .padding(.bottom, isLast ? 0 : AppSpacing.regular)
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.forward")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Color.appTextSecondary)
+                    .padding(.top, 16)
                     .accessibilityHidden(true)
             }
-            .padding(AppSpacing.regular)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(isNext ? Color.appSurfaceRaised : Color.appSurface, in: .rect(cornerRadius: AppRadius.large))
-            .overlay {
-                RoundedRectangle(cornerRadius: AppRadius.large)
-                    .strokeBorder(
-                        isNext ? AnyShapeStyle(AppGradient.brand) : AnyShapeStyle(Color.appOutline),
-                        lineWidth: isNext ? 2 : 1
-                    )
-            }
+            .padding(.horizontal, AppSpacing.regular)
+            .padding(.top, AppSpacing.small)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityValue(Text(isDone ? .playStepDone : .playStepNotDone))
     }
 
-    private var badge: some View {
+    private var tile: some View {
         ZStack {
-            Circle()
-                .fill(isDone ? AnyShapeStyle(Color.appSuccess.opacity(0.2)) : AnyShapeStyle(AppGradient.action))
+            RoundedRectangle(cornerRadius: 15)
+                .fill(isDone ? AnyShapeStyle(Color.appSuccess.opacity(0.18))
+                      : isNext ? AnyShapeStyle(AppGradient.action) : AnyShapeStyle(Color.appSurfaceRaised))
             if isDone {
-                Image(systemName: "checkmark")
-                    .font(.headline.weight(.bold))
+                AppIcon("gt.ready", size: 24, filled: true)
                     .foregroundStyle(Color.appSuccess)
             } else {
-                Image(systemName: icon)
-                    .font(.headline)
-                    .foregroundStyle(.white)
+                AppIcon(icon, size: 24, filled: true)
+                    .foregroundStyle(isNext ? Color.white : Color.appAccent)
             }
         }
-        .frame(width: 48, height: 48)
+        .frame(width: 52, height: 52)
         .overlay(alignment: .topLeading) {
-            Text(number, format: .number)
-                .font(.caption2.weight(.bold))
+            // Western digits on purpose, as on the console and the TV.
+            Text(verbatim: String(number))
+                .font(.caption2.weight(.heavy))
                 .foregroundStyle(Color.appTextPrimary)
                 .frame(width: 20, height: 20)
                 .background(Color.appBackground, in: .circle)
-                .offset(x: -4, y: -4)
+                .overlay { Circle().strokeBorder(Color.appOutline, lineWidth: 1) }
+                .offset(x: -6, y: -6)
         }
         .accessibilityHidden(true)
     }

@@ -2,6 +2,7 @@
 // Remote Play builds only (Debug, TestFlight). The App Store build has no PlayStation
 // or TV-setup code and does not link chiaki (AGPL): see Docs/APP_STORE_BUILD.md.
 
+import StoreKit
 import SwiftUI
 
 /// Step 3: where the subtitles are, then the broadcast that reads them.
@@ -10,6 +11,7 @@ struct StartSheet: View {
     let stream: StreamViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var showsStream = false
+    @Environment(\.requestReview) private var requestReview
 
     var body: some View {
         NavigationStack {
@@ -50,7 +52,7 @@ struct StartSheet: View {
                     .buttonStyle(.primary)
                     .disabled(!viewModel.isConsoleReady)
             }
-            .fullScreenCover(isPresented: $showsStream) {
+            .fullScreenCover(isPresented: $showsStream, onDismiss: askForReviewIfDue) {
                 StreamScreen(viewModel: stream)
             }
             .background(Color.appBackground.ignoresSafeArea())
@@ -61,6 +63,16 @@ struct StartSheet: View {
                     AppButton(.commonClose) { dismiss() }
                 }
             }
+        }
+    }
+
+    /// After a play that showed Arabic, once the game is closed and the screen has turned back.
+    private func askForReviewIfDue() {
+        guard stream.asksForReview else { return }
+        stream.asksForReview = false
+        Task {
+            try? await Task.sleep(for: .seconds(1))
+            requestReview()
         }
     }
 }

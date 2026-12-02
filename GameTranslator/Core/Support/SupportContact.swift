@@ -8,4 +8,6 @@ enum SupportContact {
     static let emailAddress = "kaebs19@gmail.com"
     static let email = URL(string: "mailto:kaebs19@gmail.com")!
     static let website = URL(string: "https://subgg.app/contact/")!
+    /// What friends get when the app is shared.
+    static let appStore = URL(string: "https://apps.apple.com/app/id6838929274")!
 }

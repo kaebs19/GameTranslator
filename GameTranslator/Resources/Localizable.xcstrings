@@ -4285,6 +4285,91 @@
         }
       }
     },
+    "play.hero_guide" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جديد؟ شاهد الشرح خطوة بخطوة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New? Watch the step-by-step guide"
+          }
+        }
+      }
+    },
+    "play.hero_ready_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل اللعبة على التلفزيون واضغط «ابدأ اللعب»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start the game on the TV and tap Start Playing."
+          }
+        }
+      }
+    },
+    "play.hero_ready_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاهز للعب بالعربي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready to play in Arabic"
+          }
+        }
+      }
+    },
+    "play.hero_start_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اربط جهاز الألعاب بالجوال، ثم التلفزيون. مرة واحدة فقط."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link your console to the phone, then the TV. Only once."
+          }
+        }
+      }
+    },
+    "play.hero_start_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ من هنا"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start here"
+          }
+        }
+      }
+    },
     "play.language_missing" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4417,6 +4502,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Done"
+          }
+        }
+      }
+    },
+    "play.step_next" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التالي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
           }
         }
       }
@@ -7256,6 +7358,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open the TV's app list: if you see Google Play, it's Android. Otherwise pick Samsung, LG or other."
+          }
+        }
+      }
+    },
+    "share.app_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أرسل الرابط لأصدقائك اللاعبين"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send the link to your gamer friends"
+          }
+        }
+      }
+    },
+    "share.app_message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ألعب ألعابي بالعربي مع «مترجم الألعاب»: الترجمة العربية تظهر على التلفزيون فوق اللعبة. جرّبه:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I play my games in Arabic with Game Translator: the Arabic shows on the TV over the game. Try it:"
+          }
+        }
+      }
+    },
+    "share.app_subject" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مترجم الألعاب"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Translator"
+          }
+        }
+      }
+    },
+    "share.app_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شارك التطبيق مع أصدقائك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share the App with Friends"
           }
         }
       }

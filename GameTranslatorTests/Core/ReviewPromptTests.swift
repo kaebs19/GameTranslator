@@ -9,22 +9,50 @@ struct ReviewPromptTests {
         return UserDefaults(suiteName: name)!
     }
 
-    private func successes(_ prompt: ReviewPrompt, _ count: Int) -> [Bool] {
-        (0..<count).map { _ in prompt.recordSuccess() }
+    private final class Clock {
+        var date = Date(timeIntervalSince1970: 1_800_000_000)
+        func advance(days: Double) { date += days * 24 * 60 * 60 }
     }
 
-    @Test func asksAfterTheThirdSuccessOnly() {
-        let prompt = ReviewPrompt(defaults: freshDefaults(), version: "1.0")
-        #expect(successes(prompt, 3) == [false, false, true])
-        #expect(!successes(prompt, 50).contains(true))
+    private func prompt(_ defaults: UserDefaults, _ clock: Clock) -> ReviewPrompt {
+        ReviewPrompt(defaults: defaults, now: { clock.date })
     }
 
-    @Test func asksAgainInANewVersionAfterThirtyMore() {
+    @Test func neverAsksOnTheFirstDay() {
+        let clock = Clock()
+        let review = prompt(freshDefaults(), clock)
+        let answers = (0..<10).map { _ in review.recordSuccess() }
+        #expect(!answers.contains(true))
+    }
+
+    @Test func asksAfterADayAtTheNextSuccess() {
+        let clock = Clock()
+        let review = prompt(freshDefaults(), clock)
+        #expect(!review.recordSuccess())
+        clock.advance(days: 1.1)
+        #expect(review.recordSuccess())
+        #expect(!review.recordSuccess())
+    }
+
+    @Test func needsTwoSuccessesEvenAfterADay() {
+        let clock = Clock()
+        let review = prompt(freshDefaults(), clock)
+        clock.advance(days: 3)
+        #expect(!review.recordSuccess())
+        #expect(review.recordSuccess())
+    }
+
+    @Test func asksAgainEveryThirtyDays() {
+        let clock = Clock()
         let defaults = freshDefaults()
-        #expect(successes(ReviewPrompt(defaults: defaults, version: "1.0"), 3).last == true)
-        let next = ReviewPrompt(defaults: defaults, version: "1.1")
-        let answers = successes(next, 30)
-        #expect(answers.firstIndex(of: true) == 29)
+        let review = prompt(defaults, clock)
+        clock.advance(days: 2)
+        _ = review.recordSuccess()
+        #expect(review.recordSuccess())
+        clock.advance(days: 29)
+        #expect(!review.recordSuccess())
+        clock.advance(days: 1.5)
+        #expect(prompt(defaults, clock).recordSuccess())
     }
 
     @Test func savingsAgainstWeekly() {

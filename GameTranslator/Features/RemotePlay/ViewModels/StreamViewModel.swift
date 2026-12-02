@@ -24,7 +24,12 @@ final class StreamViewModel {
     }
 
     private(set) var state = State.idle
-    private(set) var report: RemotePlayReport?
+    private(set) var report: RemotePlayReport? {
+        didSet { if report?.translation.isEmpty == false { translatedThisSession = true } }
+    }
+    /// Set after a play that showed Arabic, when it is a good moment to ask for a rating.
+    var asksForReview = false
+    @ObservationIgnored private var translatedThisSession = false
     /// chiaki's last messages, shown when connecting fails or takes too long.
     private(set) var diagnostics: [String] = []
     /// Live counters while streaming; shown when no picture has appeared, or on request.
@@ -65,6 +70,7 @@ final class StreamViewModel {
     /// Today's free time; the stream stops when it runs out.
     private let allowance: (any TranslationTimeGating)?
     private let photos: any PhotoLibraryProviding
+    private let reviewPrompt: (any ReviewPrompting)?
     private let preferences: UserDefaults
     @ObservationIgnored private var session: RemotePlaySession?
     @ObservationIgnored private var pipeline: StreamPipeline?
@@ -78,8 +84,10 @@ final class StreamViewModel {
         allowance: (any TranslationTimeGating)? = nil,
         photos: any PhotoLibraryProviding = SystemPhotoLibrary(),
         preferences: UserDefaults = .standard,
-        makeSubscription: (() -> SubscriptionViewModel)? = nil
+        makeSubscription: (() -> SubscriptionViewModel)? = nil,
+        reviewPrompt: (any ReviewPrompting)? = nil
     ) {
+        self.reviewPrompt = reviewPrompt
         self.makeSubscription = makeSubscription
         self.consoles = consoles
         self.settings = settings
@@ -229,6 +237,10 @@ final class StreamViewModel {
     }
 
     func stop() {
+        if translatedThisSession {
+            translatedThisSession = false
+            if reviewPrompt?.recordSuccess() == true { asksForReview = true }
+        }
         allowance?.end(.remotePlay)
         watchdog?.cancel()
         watchdog = nil
