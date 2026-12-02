@@ -71,6 +71,9 @@ nonisolated enum AppPalette {
     static let pink = AdaptiveColor(light: 0xBE185D, dark: 0xF472B6)
     static let success = AdaptiveColor(light: 0x047857, dark: 0x34D399)
     static let warning = AdaptiveColor(light: 0x9A4A06, dark: 0xFBBF24)
+    /// Pro crown only (a symbol, never text): light and deep gold.
+    static let goldLight = AdaptiveColor(light: 0xF5B301, dark: 0xFFD66B)
+    static let goldDeep = AdaptiveColor(light: 0xC77700, dark: 0xF59E0B)
 
     static let textColors = [textPrimary, textSecondary, accent, pink, success, warning]
     static let surfaces = [background, surface, surfaceRaised]
@@ -103,6 +106,13 @@ enum AppGradient {
     static let brand = LinearGradient(
         colors: [AppPalette.brandBlue.color, AppPalette.brandViolet.color, AppPalette.brandPink.color],
         startPoint: .topLeading, endPoint: .bottomTrailing
+    )
+}
+
+extension AppGradient {
+    /// The Pro crown.
+    static let gold = LinearGradient(
+        colors: [AppPalette.goldLight.color, AppPalette.goldDeep.color], startPoint: .top, endPoint: .bottom
     )
 }
 

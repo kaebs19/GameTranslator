@@ -53,4 +53,10 @@ struct InterfaceLanguageTests {
     @Test func systemIsAlwaysOneOfOurs() {
         #expect(["ar", "en"].contains(InterfaceLanguage.system.code))
     }
+
+    @Test func numbersAreWesternDigitsInArabic() {
+        let locale = InterfaceLanguage.arabic.locale(current: Locale(identifier: "ar_SA"))
+        #expect(30.formatted(.number.locale(locale)) == "30")
+        #expect(locale.language.languageCode == "ar")
+    }
 }

@@ -28,12 +28,14 @@ nonisolated enum InterfaceLanguage: String, CaseIterable, Sendable {
         Bundle.preferredLocalizations(from: ["ar", "en"], forPreferences: preferred).first ?? "ar"
     }
 
-    /// Keeps the user's region, so dates and numbers stay familiar.
+    /// Keeps the user's region, so dates stay familiar. Numbers are always Western digits (1 2 3),
+    /// as on the console and the TV, also in Arabic (owner's choice, 2026-12-02).
     func locale(current: Locale = .current) -> Locale {
         var components = Locale.Components(locale: current)
         components.languageComponents = Locale.Language.Components(
             languageCode: Locale.LanguageCode(code), script: nil, region: components.languageComponents.region
         )
+        components.numberingSystem = "latn"
         return Locale(components: components)
     }
 

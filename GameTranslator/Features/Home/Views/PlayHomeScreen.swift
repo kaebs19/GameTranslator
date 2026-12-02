@@ -41,6 +41,7 @@ struct PlayHomeScreen: View {
     private var header: some View {
         ScreenHeader(title: .playTitle, subtitle: .playSubtitle) {
             HStack(spacing: AppSpacing.small) {
+                ProCrownButton(isSubscribed: allowance.isSubscribed) { open(.subscription) }
                 HeaderIconButton(icon: "questionmark", label: .guideTitle) { open(.playGuide) }
                 HistoryButton { open(.history) }
             }
