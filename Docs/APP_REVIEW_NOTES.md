@@ -17,6 +17,7 @@ HOW TO REVIEW (no login, no console needed)
 NEW IN 1.1 (optional, needs the user's own devices)
 - Play tab: the user links their own game console on their home network with a second account (signing in on the console maker's own page; the app keeps only the account ID). The game picture is shown inside the app, the subtitle area is read on device and the Arabic is sent as text only to:
   - our free Android TV app on the same network (pairing by QR code or 6 digits), or
+  - a page the user opens in their LG TV's browser (pairing by 6 digits); the text passes encrypted through our server, which has no key and keeps nothing, or
   - any AirPlay TV, using the standard external display.
 - The game screen has a screenshot button: it saves one picture with the translation to Photos only when tapped (Add Photos permission).
 - My Corrections, a Control Center button, a common-problems page and a share link.

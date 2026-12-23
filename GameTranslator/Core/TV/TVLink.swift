@@ -67,7 +67,7 @@ final class TVLink: TVPresenting {
     nonisolated static func systemConnection(
         _ endpoint: TVConnection.Endpoint, _ mode: TVConnection.Mode, _ onEvent: @escaping @Sendable (TVConnection.Event) -> Void
     ) -> any TVLinking {
-        TVConnection(endpoint: endpoint, mode: mode, phoneID: PhoneIdentity.id, phoneName: "iPhone", onEvent: onEvent)
+        endpoint.connection(mode: mode, onEvent: onEvent)
     }
 
     var isPaired: Bool { paired != nil }
@@ -87,6 +87,13 @@ final class TVLink: TVPresenting {
         pair(TVConnection.Endpoint(host: "", port: TVWire.port, serviceName: tv.serviceName), code: digits, name: tv.name)
     }
 
+    /// With the 6 digits on the LG page.
+    func pairLG(code: String) {
+        let digits = code.filter(\.isNumber)
+        guard digits.count == 6 else { return pairing = .failed(.invalidCode) }
+        pair(.relay(), code: digits, name: nil)
+    }
+
     private func pair(_ endpoint: TVConnection.Endpoint, code: String, name: String?) {
         pairingConnection?.stop()
         pairing = .working
@@ -94,6 +101,13 @@ final class TVLink: TVPresenting {
         let link = makeConnection(endpoint, .pair(code: code)) { [weak self] event in
             Task { @MainActor in
                 guard let self else { return }
+                // Once paired, this same connection carries the test and the camera's lines.
+                guard self.pairingConnection != nil else {
+                    self.handle(event)
+                    // A pairing link does not reconnect by itself: the next line opens a normal one.
+                    if case .failed = event { self.disconnect() }
+                    return
+                }
                 switch event {
                 case .resolved(let host, let port):
                     self.pairingEndpoint?.host = host
@@ -103,7 +117,8 @@ final class TVLink: TVPresenting {
                     let tv = PairedTV(
                         id: id, name: tvName.isEmpty ? (name ?? "TV") : tvName,
                         host: resolved.host.isEmpty ? endpoint.host : resolved.host, port: resolved.port,
-                        serviceName: endpoint.serviceName ?? tvName
+                        serviceName: endpoint.relayRoom == nil ? endpoint.serviceName ?? tvName : nil,
+                        relayRoom: endpoint.relayRoom == nil ? nil : id
                     )
                     self.didPair(tv, secret: secret)
                 case .failed(let failure):
@@ -203,7 +218,7 @@ final class TVLink: TVPresenting {
         if connection != nil { return true }
         guard let (tv, secret) = store.load() else { return false }
         let link = makeConnection(
-            TVConnection.Endpoint(host: tv.host, port: tv.port, serviceName: tv.serviceName), .auth(secret: secret)
+            tv.endpoint, .auth(secret: secret)
         ) { [weak self] event in
             Task { @MainActor in self?.handle(event) }
         }

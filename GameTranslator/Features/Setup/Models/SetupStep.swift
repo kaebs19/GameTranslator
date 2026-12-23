@@ -4,7 +4,9 @@ import Foundation
 nonisolated enum SetupTV: String, CaseIterable, Sendable {
     /// Google TV / Android TV: our TV app draws the Arabic over the game.
     case android
-    /// Samsung, LG and any AirPlay TV: the phone sends the game and the Arabic.
+    /// LG: our page in the TV's browser shows the HDMI picture with the Arabic over it.
+    case lg
+    /// Samsung and any other AirPlay TV: the phone sends the game and the Arabic.
     case airplay
     /// No TV: the game and the Arabic on the phone.
     case none
@@ -14,6 +16,7 @@ nonisolated enum SetupTV: String, CaseIterable, Sendable {
 nonisolated enum SetupStep: String, CaseIterable, Sendable {
     case chooseTV, remotePlay, secondAccount, linkConsole
     case installTVApp, allowOverlay, scanCode, testOnTV
+    case openLGPage, enterLGCode
     case airplay
     case subtitles, subtitleBox, play
 
@@ -26,6 +29,9 @@ nonisolated enum SetupStep: String, CaseIterable, Sendable {
         case .installTVApp: "05-install-tv-app"
         case .allowOverlay: "06-allow-overlay"
         case .scanCode: "07-scan-tv-code"
+        // Generic pictures (a TV being chosen, a phone linking to it) until LG has its own.
+        case .openLGPage: "01-choose-tv"
+        case .enterLGCode: "07-scan-tv-code"
         case .airplay: "08-airplay-mirror"
         case .subtitles: "09-turn-on-subtitles"
         case .subtitleBox: "10-set-subtitle-box"
@@ -55,6 +61,7 @@ nonisolated enum SetupStep: String, CaseIterable, Sendable {
         let game: [SetupStep] = [.subtitles, .subtitleBox, .play]
         switch tv {
         case .android: return console + [.installTVApp, .allowOverlay, .scanCode, .testOnTV] + game
+        case .lg: return console + [.openLGPage, .enterLGCode, .testOnTV] + game
         case .airplay: return console + [.airplay] + game
         case .none: return console + game
         }

@@ -92,7 +92,7 @@ struct SetupGuideSheet: View {
                         .accessibilityLabel(Text(.playStepDone))
                 }
             }
-            Text(step.detail)
+            Text(step == .testOnTV && tv == .lg ? .setupLgTestDetail : step.detail)
                 .font(.body)
                 .foregroundStyle(Color.appTextSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -104,6 +104,9 @@ struct SetupGuideSheet: View {
     @ViewBuilder private var extra: some View {
         if step == .installTVApp {
             TVAppInstall()
+        }
+        if step == .openLGPage {
+            LGPageAddress()
         }
         if !step.examples.isEmpty {
             examples
@@ -178,6 +181,7 @@ struct SetupGuideSheet: View {
     private var choices: some View {
         VStack(spacing: AppSpacing.medium) {
             choice(.android, icon: "tv", title: .setupTvAndroid, detail: .setupTvAndroidDetail)
+            choice(.lg, icon: "tv", title: .setupTvLg, detail: .setupTvLgDetail)
             choice(.airplay, icon: "airplayvideo", title: .setupTvAirplay, detail: .setupTvAirplayDetail)
             choice(.none, icon: "iphone", title: .setupTvNone, detail: .setupTvNoneDetail)
             Button { showsTVHelp.toggle() } label: {
@@ -260,7 +264,7 @@ struct SetupGuideSheet: View {
     private func isDone(_ step: SetupStep) -> Bool {
         switch step {
         case .linkConsole: isConsoleReady
-        case .scanCode: isTVPaired
+        case .scanCode, .enterLGCode: isTVPaired
         default: false
         }
     }
@@ -288,6 +292,8 @@ private extension SetupStep {
         case .allowOverlay: .setupOverlayTitle
         case .scanCode: .setupScanTitle
         case .testOnTV: .setupTestTitle
+        case .openLGPage: .setupLgPageTitle
+        case .enterLGCode: .setupLgCodeTitle
         case .airplay: .setupAirplayTitle
         case .subtitles: .setupSubtitlesTitle
         case .subtitleBox: .setupBoxTitle
@@ -305,6 +311,8 @@ private extension SetupStep {
         case .allowOverlay: .setupOverlayDetail
         case .scanCode: .setupScanDetail
         case .testOnTV: .setupTestDetail
+        case .openLGPage: .setupLgPageDetail
+        case .enterLGCode: .setupLgCodeDetail
         case .airplay: .setupAirplayDetail
         case .subtitles: .setupSubtitlesDetail
         case .subtitleBox: .setupBoxDetail
@@ -316,6 +324,7 @@ private extension SetupStep {
         switch self {
         case .linkConsole: SetupAction(title: .setupLinkAction, icon: "gamecontroller.fill", sheet: .console)
         case .scanCode: SetupAction(title: .setupScanAction, icon: "qrcode.viewfinder", sheet: .tv)
+        case .enterLGCode: SetupAction(title: .setupLgCodeAction, icon: "tv", sheet: .tv)
         case .testOnTV: SetupAction(title: .setupTestAction, icon: "tv", sheet: .tv)
         case .subtitleBox: SetupAction(title: .setupBoxAction, icon: "rectangle.dashed", sheet: .start)
         case .play: SetupAction(title: .setupPlayAction, icon: "play.fill", sheet: .start)

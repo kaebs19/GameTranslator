@@ -3,8 +3,9 @@ import Foundation
 import ImageIO
 
 /// Remote play in the broadcast extension: reads the subtitle region, translates, and sends the
-/// Arabic straight to the TV app over the home network. Nothing goes through the internet unless
-/// the user turned on server translation, and even then only as a last resort.
+/// Arabic to the TV: straight to the Android TV app over the home network, or sealed through the
+/// server to an LG page. Text to translate leaves the phone only if the user turned on server
+/// translation, and even then only as a last resort.
 ///
 /// `@unchecked`: everything mutable is used on `queue` only.
 nonisolated final class SubtitleSession: @unchecked Sendable {
@@ -14,7 +15,7 @@ nonisolated final class SubtitleSession: @unchecked Sendable {
     private let settings: any SettingsStoring
     private let report: (RemotePlayReport) -> Void
     private var tracker = SubtitleTracker()
-    private var connection: TVConnection?
+    private var connection: (any TVLinking)?
     private var pairedTV: PairedTV?
     private let pairs: any PairedTVStoring
     private var state = RemotePlayReport()
@@ -52,10 +53,7 @@ nonisolated final class SubtitleSession: @unchecked Sendable {
         }
         pairedTV = tv
         state.tvName = tv.name
-        let connection = TVConnection(
-            endpoint: .init(host: tv.host, port: tv.port, serviceName: tv.serviceName),
-            mode: .auth(secret: secret), phoneID: PhoneIdentity.id, phoneName: "iPhone"
-        ) { [weak self] event in
+        let connection = tv.endpoint.connection(mode: .auth(secret: secret)) { [weak self] event in
             guard let self else { return }
             self.queue.async { self.handle(event) }
         }

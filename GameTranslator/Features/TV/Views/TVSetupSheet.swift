@@ -11,6 +11,8 @@ struct TVSetupSheet: View {
     @Bindable var viewModel: TVSetupViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var scans = false
+    /// The TV chosen in the setup guide; changing it here changes it there.
+    @AppStorage("setup.tv") private var tvChoice = ""
 
     var body: some View {
         NavigationStack {
@@ -20,8 +22,19 @@ struct TVSetupSheet: View {
                         PairedTVPanel(tv: tv, viewModel: viewModel)
                         LookPanel(viewModel: viewModel)
                     } else {
-                        install
-                        pairPanel
+                        Picker(selection: Binding(get: { isLG }, set: { tvChoice = ($0 ? SetupTV.lg : .android).rawValue })) {
+                            Text(.setupTvAndroid).tag(false)
+                            Text(verbatim: "LG").tag(true)
+                        } label: {
+                            Text(.setupChooseTitle)
+                        }
+                        .pickerStyle(.segmented)
+                        if isLG {
+                            LGPairPanel(viewModel: viewModel)
+                        } else {
+                            install
+                            pairPanel
+                        }
                     }
                 }
                 .frame(maxWidth: AppSpacing.maxContentWidth)
@@ -53,6 +66,8 @@ struct TVSetupSheet: View {
             }
         }
     }
+
+    private var isLG: Bool { tvChoice == SetupTV.lg.rawValue }
 
     private var install: some View {
         Panel(title: .tvInstallTitle, note: .tvInstallNote) {
@@ -106,15 +121,26 @@ struct TVSetupSheet: View {
     }
 }
 
-/// The address to type in Downloader on the TV, large enough to copy from across the room.
 /// The address typed into the TV's Downloader app; also shown in the Play guide.
 struct DownloadAddress: View {
+    var body: some View { TVAddress(address: "subgg.app/tv.apk") }
+}
+
+/// The page opened in an LG TV's browser.
+struct LGPageAddress: View {
+    var body: some View { TVAddress(address: "subgg.app/lg") }
+}
+
+/// An address to type on the TV, large enough to copy from across the room.
+private struct TVAddress: View {
+    let address: String
+
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(.tvInstallAddress)
                 .font(.footnote)
                 .foregroundStyle(Color.appTextSecondary)
-            Text(verbatim: "subgg.app/tv.apk")
+            Text(verbatim: address)
                 .font(.title2.weight(.bold).monospaced())
                 .foregroundStyle(Color.appAccent)
                 .textSelection(.enabled)
@@ -126,9 +152,55 @@ struct DownloadAddress: View {
     }
 }
 
+/// LG: open the page on the TV, then type its 6 digits here.
+private struct LGPairPanel: View {
+    @Bindable var viewModel: TVSetupViewModel
+
+    var body: some View {
+        Panel(title: .tvLgTitle, note: .tvLgNote) {
+            VStack(alignment: .leading, spacing: AppSpacing.regular) {
+                LGPageAddress()
+                StepList(steps: [.tvLgStep1, .tvLgStep2, .tvLgStep3])
+                TVCodeField(code: $viewModel.code, submit: viewModel.submitLGCode)
+                PairingStatus(pairing: viewModel.link.pairing, isLG: true)
+                AppButton(.tvConnect, isWide: true, action: viewModel.submitLGCode)
+                    .buttonStyle(.primary)
+                    .disabled(viewModel.code.count != 6 || viewModel.link.pairing == .working)
+            }
+            .padding(AppSpacing.regular)
+        }
+    }
+}
+
+/// Six digits from the TV; submits by itself when they are complete.
+private struct TVCodeField: View {
+    @Binding var code: String
+    let submit: () -> Void
+
+    var body: some View {
+        TextField(text: $code) { Text(verbatim: "000000") }
+            .keyboardType(.numberPad)
+            .textContentType(.oneTimeCode)
+            .font(.system(size: 40, weight: .bold, design: .monospaced))
+            .multilineTextAlignment(.center)
+            .environment(\.layoutDirection, .leftToRight)
+            .padding(AppSpacing.regular)
+            .card()
+            .onChange(of: code) { _, new in
+                let digits = String(new.filter(\.isNumber).prefix(6))
+                if digits != new {
+                    code = digits
+                } else if digits.count == 6 {
+                    submit()
+                }
+            }
+    }
+}
+
 /// Working, or why pairing failed.
 private struct PairingStatus: View {
     let pairing: TVLink.Pairing
+    var isLG = false
 
     var body: some View {
         switch pairing {
@@ -142,7 +214,7 @@ private struct PairingStatus: View {
             .font(.subheadline)
             .foregroundStyle(Color.appTextSecondary)
         case .failed(let failure):
-            Text(failure.message)
+            Text(failure.message(isLG: isLG))
                 .font(.subheadline)
                 .foregroundStyle(Color.appWarning)
         }
@@ -150,8 +222,10 @@ private struct PairingStatus: View {
 }
 
 extension TVLink.Failure {
-    var message: LocalizedStringResource {
+    func message(isLG: Bool) -> LocalizedStringResource {
         switch self {
+        case .unreachable where isLG: .tvLgFailUnreachable
+        case .refused where isLG: .tvLgFailRefused
         case .refused: .tvFailRefused
         case .locked: .tvFailLocked
         case .unreachable: .tvFailUnreachable
@@ -170,20 +244,8 @@ private struct CodeEntrySheet: View {
             Text(.tvCodePrompt(tv.name))
                 .font(.headline)
                 .multilineTextAlignment(.center)
-            TextField(text: $viewModel.code) { Text(verbatim: "000000") }
-                .keyboardType(.numberPad)
-                .textContentType(.oneTimeCode)
-                .font(.system(size: 40, weight: .bold, design: .monospaced))
-                .multilineTextAlignment(.center)
-                .environment(\.layoutDirection, .leftToRight)
+            TVCodeField(code: $viewModel.code, submit: viewModel.submitCode)
                 .focused($isFocused)
-                .padding(AppSpacing.regular)
-                .card()
-                .onChange(of: viewModel.code) { _, code in
-                    let digits = String(code.filter(\.isNumber).prefix(6))
-                    if digits != code { viewModel.code = digits }
-                    if digits.count == 6 { viewModel.submitCode() }
-                }
             PairingStatus(pairing: viewModel.link.pairing)
             AppButton(.tvConnect, isWide: true, action: viewModel.submitCode)
                 .buttonStyle(.primary)
@@ -203,7 +265,7 @@ private struct PairedTVPanel: View {
     @State private var confirmsRemoval = false
 
     var body: some View {
-        Panel(title: .tvPairedTitle, note: .tvTestNote) {
+        Panel(title: .tvPairedTitle, note: tv.isLG ? .tvLgTestNote : .tvTestNote) {
             PanelRow(icon: "tv.fill", tint: .appSuccess, title: .tvFoundName(tv.name)) {
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.appSuccess)
             }
@@ -232,7 +294,7 @@ private struct PairedTVPanel: View {
         case .shown:
             Text(.tvTestShown).font(.footnote).foregroundStyle(Color.appSuccess)
         case .failed(let failure):
-            Text(failure.message).font(.footnote).foregroundStyle(Color.appWarning).lineLimit(2)
+            Text(failure.message(isLG: tv.isLG)).font(.footnote).foregroundStyle(Color.appWarning).lineLimit(2)
         }
     }
 }

@@ -46,6 +46,11 @@ final class TVSetupViewModel {
         link.pair(chosen, code: code)
     }
 
+    func submitLGCode() {
+        guard link.pairing != .working else { return }
+        link.pairLG(code: code)
+    }
+
     func sendTest(text: String) { link.sendTest(text: text) }
 
     func forget() { link.forget() }

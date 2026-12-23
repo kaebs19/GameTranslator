@@ -4580,13 +4580,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ثبّت تطبيقنا على تلفزيون أندرويد وامسح الرمز الظاهر عليه."
+            "value" : "تلفزيون أندرويد: ثبّت تطبيقنا عليه. تلفزيون LG: افتح صفحتنا في متصفحه."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Install our app on your Android TV and scan the code it shows."
+            "value" : "Android TV: install our app on it. LG TV: open our page in its browser."
           }
         }
       }
@@ -4682,13 +4682,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "التلفزيون غير متاح. هل التطبيق مفتوح على الشبكة نفسها؟"
+            "value" : "التلفزيون غير متاح. هل التطبيق (أو صفحة LG) مفتوح عليه؟"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "TV not reachable. Is its app open on the same network?"
+            "value" : "TV not reachable. Is its app (or the LG page) open?"
           }
         }
       }
@@ -5192,13 +5192,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يعمل إلا بعد أن تربط تلفزيونًا. يُرسل النص المترجم، والأصلي إن اخترت ذلك، إلى تطبيق التلفزيون الذي ربطته فقط، مباشرة داخل شبكتك المحلية ودون المرور بالإنترنت. الاتصال غير مشفّر، لكن كل اتصال يُثبت بمفتاح يتفق عليه الجهازان عند الربط. لا تُرسل الصور ولا الفيديو. يُحفظ المفتاح في Keychain، ويمكنك إزالة التلفزيون من شاشة «اربط التلفزيون»."
+            "value" : "لا يعمل إلا بعد أن تربط تلفزيونًا. يُرسل النص المترجم، والأصلي إن اخترت ذلك، إلى التلفزيون الذي ربطته فقط. مع تطبيق Android TV يُرسل مباشرة داخل شبكتك المحلية ودون المرور بالإنترنت. الاتصال غير مشفّر، لكن كل اتصال يُثبت بمفتاح يتفق عليه الجهازان عند الربط. ومع تلفزيون LG يمر النص عبر الإنترنت من خادمنا إلى الصفحة المفتوحة في متصفح التلفزيون، مشفّرًا بمفتاح يتفق عليه الجوال والتلفزيون ولا يُرسل إلى الخادم؛ لا يحفظ الخادم هذا النص ولا يسجله. لا تُرسل الصور ولا الفيديو. يُحفظ المفتاح في Keychain، ويمكنك إزالة التلفزيون من شاشة «اربط التلفزيون»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Works only after you connect a TV. Translated text, and the original if you choose, is sent only to the TV app you connected, directly inside your local network without passing through the internet. The link is not encrypted, but every connection is proven with a key the two devices agree on when you connect them. Images and video are never sent. The key is stored in the Keychain; you can remove the TV on the Connect your TV screen."
+            "value" : "Works only after you connect a TV. Translated text, and the original if you choose, is sent only to the TV you connected. With the Android TV app it goes directly inside your local network without passing through the internet. The link is not encrypted, but every connection is proven with a key the two devices agree on when you connect them. With an LG TV the text goes over the internet through our server to the page open in the TV's browser, encrypted with a key the phone and the TV agree on and that is never sent to the server; the server does not keep or log this text. Images and video are never sent. The key is stored in the Keychain; you can remove the TV on the Connect your TV screen."
           }
         }
       }
@@ -6869,6 +6869,108 @@
         }
       }
     },
+    "setup.lg_code_action" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل الرمز"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter Code"
+          }
+        }
+      }
+    },
+    "setup.lg_code_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعرض الصفحة 6 أرقام. اكتبها في الجوال ليرتبط بالتلفزيون."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The page shows 6 digits. Type them on the phone to link it to the TV."
+          }
+        }
+      }
+    },
+    "setup.lg_code_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب رمز التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the TV's code"
+          }
+        }
+      }
+    },
+    "setup.lg_page_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل جهاز الألعاب أولًا. ثم افتح متصفح الويب في تلفزيون LG، واكتب العنوان، واختر المدخل الموصول به الجهاز. تظهر اللعبة داخل الصفحة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn the console on first. Then open the web browser on the LG TV, type the address, and pick the input the console is on. The game shows inside the page."
+          }
+        }
+      }
+    },
+    "setup.lg_page_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح الصفحة على التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the page on the TV"
+          }
+        }
+      }
+    },
+    "setup.lg_test_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اترك صفحة التلفزيون مفتوحة واللعبة ظاهرة فيها، واضغط «اختبار». إن ظهر السطر فوق اللعبة فكل شيء جاهز."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the TV page open with the game showing in it, and press Test. If the line shows over the game, you're set."
+          }
+        }
+      }
+    },
     "setup.link_action" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7232,13 +7334,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "سامسونج أو إل جي أو غيرها"
+            "value" : "سامسونج أو غيرها"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Samsung, LG or other"
+            "value" : "Samsung or other"
           }
         }
       }
@@ -7290,6 +7392,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Google TV or Android TV. The Arabic shows over the game."
+          }
+        }
+      }
+    },
+    "setup.tv_lg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلفزيون LG"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LG TV"
+          }
+        }
+      }
+    },
+    "setup.tv_lg_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من متصفح التلفزيون، بلا تثبيت. الترجمة تظهر فوق اللعبة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the TV's browser, nothing to install. The Arabic shows over the game."
           }
         }
       }
@@ -7351,13 +7487,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح قائمة التطبيقات في التلفزيون: إن وجدت «Google Play» فهو أندرويد، وإلا فاختر سامسونج أو إل جي أو غيرها."
+            "value" : "افتح قائمة التطبيقات في التلفزيون: إن وجدت «Google Play» فهو أندرويد. وإن كان من شركة LG فاختر LG. وإلا فاختر «سامسونج أو غيرها»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open the TV's app list: if you see Google Play, it's Android. Otherwise pick Samsung, LG or other."
+            "value" : "Open the TV's app list: if you see Google Play, it's Android. If LG made it, pick LG. Otherwise pick Samsung or other."
           }
         }
       }
@@ -9548,6 +9684,142 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No Allow option? In the TV's settings look for Apps → Special app access → Install unknown apps, and turn it on for Downloader."
+          }
+        }
+      }
+    },
+    "tv.lg_fail_refused" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرمز غير صحيح أو انتهت مدته، أو أن التلفزيون رُبط بجوال آخر. اكتب الرمز الظاهر الآن."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrong or expired code, or the TV was linked to another phone. Type the code showing now."
+          }
+        }
+      }
+    },
+    "tv.lg_fail_unreachable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر الوصول إلى صفحة التلفزيون. تأكد أن subgg.app/lg مفتوحة واللعبة ظاهرة فيها، وأن الجهازين متصلان بالإنترنت."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't reach the TV page. Make sure subgg.app/lg is open with the game showing, and both devices are online."
+          }
+        }
+      }
+    },
+    "tv.lg_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل على تلفزيونات LG الذكية الحديثة (2018 وما بعده غالبًا). يحتاج الجوال والتلفزيون إلى الإنترنت: تمر الترجمة مشفّرة عبر خادمنا، ولا تُحفظ فيه."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Works on newer LG smart TVs (mostly 2018 and later). The phone and the TV need internet: the translation passes through our server encrypted, and is not kept there."
+          }
+        }
+      }
+    },
+    "tv.lg_step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شغّل جهاز الألعاب، ثم افتح متصفح الويب في التلفزيون واكتب العنوان أعلاه."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn the console on, then open the TV's web browser and type the address above."
+          }
+        }
+      }
+    },
+    "tv.lg_step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر مدخل HDMI الموصول به جهاز الألعاب، فتظهر اللعبة داخل الصفحة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick the HDMI input the console is on. The game shows inside the page."
+          }
+        }
+      }
+    },
+    "tv.lg_step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب هنا الأرقام الستة الظاهرة على التلفزيون."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type here the 6 digits shown on the TV."
+          }
+        }
+      }
+    },
+    "tv.lg_test_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اترك subgg.app/lg مفتوحة في متصفح التلفزيون واللعبة ظاهرة فيها، ثم اضغط «اختبار». افتح هذه الصفحة في كل مرة تلعب."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep subgg.app/lg open in the TV's browser with the game showing, then tap Test. Open this page each time you play."
+          }
+        }
+      }
+    },
+    "tv.lg_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلفزيون LG"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LG TV"
           }
         }
       }

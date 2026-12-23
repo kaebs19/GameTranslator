@@ -9,6 +9,14 @@ nonisolated struct PairedTV: Codable, Equatable, Identifiable, Sendable {
     var host: String
     var port: UInt16
     var serviceName: String?
+    /// Only for an LG TV: its page's room on the relay. It has no address.
+    var relayRoom: String?
+
+    var isLG: Bool { relayRoom != nil }
+
+    var endpoint: TVConnection.Endpoint {
+        TVConnection.Endpoint(host: host, port: port, serviceName: serviceName, relayRoom: relayRoom)
+    }
 }
 
 /// What a QR code on the TV holds: `gtsub://pair?h=192.168.1.20&p=47810&c=<code>&n=<name>`.

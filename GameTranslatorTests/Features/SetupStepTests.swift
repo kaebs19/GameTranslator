@@ -9,6 +9,8 @@ struct SetupStepTests {
         #expect(android.contains(.scanCode) && !android.contains(.airplay))
         let airplay = SetupStep.steps(for: .airplay)
         #expect(airplay.contains(.airplay) && !airplay.contains(.installTVApp))
+        let lg = SetupStep.steps(for: .lg)
+        #expect(lg.contains(.openLGPage) && lg.contains(.enterLGCode) && !lg.contains(.installTVApp))
         let phone = SetupStep.steps(for: SetupTV.none)
         #expect(!phone.contains(.airplay) && !phone.contains(.scanCode))
         for tv in SetupTV.allCases {

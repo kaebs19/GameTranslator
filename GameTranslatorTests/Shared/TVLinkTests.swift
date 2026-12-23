@@ -94,6 +94,23 @@ struct TVLinkTests {
         #expect(link.pairing == .idle)
     }
 
+    /// The test runs on the connection that paired: its answers must arrive too.
+    @Test func testRightAfterPairingIsAnswered() async throws {
+        let link = makeLink()
+        link.pairLG(code: "123 456")
+        fake.onEvent?(.paired(tvID: "room", name: "LG TV", secret: Data([1])))
+        #expect(try await eventually { link.isPaired })
+        #expect(store.stored?.tv.relayRoom == "room")
+        link.sendTest(text: "مرحبًا")
+        #expect(link.test == .sending)
+        fake.onEvent?(.shown(generation: 1, milliseconds: 20))
+        #expect(try await eventually { link.test == .shown })
+        link.sendTest(text: "مرحبًا")
+        fake.onEvent?(.failed(.unreachable))
+        #expect(try await eventually { link.test == .failed(.unreachable) })
+        #expect(link.isPaired && link.pairing == .idle)
+    }
+
     @Test func wrongCodeIsReported() async throws {
         let link = makeLink()
         link.pair(DiscoveredTV(serviceName: "TV"), code: "123456")

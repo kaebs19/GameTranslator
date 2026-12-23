@@ -52,6 +52,7 @@ No game files are modified. The app only reads what is visible on screen.
 - `Core/TV/TVLink`: pairing (QR `gtsub://pair?...` or Bonjour + 6 digits), connection test, camera lines (`TVPresenting`), and the broadcast's `RemotePlayReport`.
 - `Shared/Subtitles` (remote play, runs in the broadcast extension): `SubtitleReader` (crop the region in the ReplayKit callback → skip unchanged → fast OCR, careful only when unsure → 16:9 game coordinates), `SubtitleTracker` (generations; clears after 2 empty readings), `SubtitleTranslator` (`PhraseBook` from `GamePhrases.json` → shared `TranslationCache` → headless on-device model on iOS 26+ → server only if enabled; never a partial result), `SubtitleSession` (ties them to `TVConnection`, ~15 checks/s).
 - `TVApps/android`: the only TV app (Samsung/LG/browser receivers were removed). Kotlin, no AndroidX; `SubtitleServer` (writes on one writer thread, never the main thread), `Pairing`, `SubtitleView` (StaticLayout, layout prepared before drawing), `OverlayService`. On a real TV the overlay drops FLAG_NOT_TOUCHABLE, because Android caps touch-through overlays at 80% opacity. See `TVApps/README.md`.
+- LG TV (2026-12-24, untested on a real LG): no app. `subgg.app/lg` (in `~/Projects/subgg/web/public/lg`) shows HDMI inside the TV's browser and draws the Arabic. `TVRelayConnection` sends the same `TVWire.Message`s sealed (P-256 + AES-GCM) through the server's in-memory `TVRelay`; `PairedTV.relayRoom` marks an LG TV and `TVConnection.Endpoint.connection(mode:)` picks the link. Change it together with `lg/tv.js`. See `TVApps/README.md`.
 - Camera text goes through `TextStabilizer`, which votes each frame against the last 5 with `TextFusion` (word alignment + majority) and may correct an accepted line twice. Measured on synthetic filmed-TV frames: word errors 9–15% for one frame, about 1–2% fused.
 - `LineMerger` joins wrapped sentences before translation (images, camera, and up to 3 lines in live). It is careful on purpose: never join menu entries.
 - `Core/Camera` reads only the box on screen; `CameraPreviewView` converts it to sensor coordinates. Frames are never stored.
@@ -74,7 +75,7 @@ No game files are modified. The app only reads what is visible on screen.
 ## Conventions
 - UI strings in Arabic first (RTL support), English second. Use String Catalogs.
 - No game names, logos or trademarks in app name, icon, or metadata.
-- No analytics or network calls by default. The TV link exists only after the user pairs a TV, is local only, text only. Everything on-device unless the user enables cloud translation.
+- No analytics or network calls by default. The TV link exists only after the user pairs a TV, text only: local only for the Android TV app, sealed through our server for an LG page. Everything on-device unless the user enables cloud translation.
 - Privacy: images and frames are never stored unless the user saves a translated image. Text and translations are kept on device in the cache and in History (added on request; can be turned off and cleared).
 - Keep functions small, add unit tests for text dedupe and line-merging logic.
 

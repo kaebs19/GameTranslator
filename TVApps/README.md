@@ -60,7 +60,26 @@ Each frame: 4-byte big-endian length, then UTF-8 JSON (max 16 KB). The TV speaks
 Known limits:
 - Overlay over HDMI depends on the TV maker. An external Android box (Chromecast, Shield) cannot draw over another HDMI input of the TV.
 - Outside TV mode Android limits the overlay to 80% opacity (the emulator shows that); on a TV it is opaque.
-- Samsung (Tizen) and LG (webOS) are not supported.
+- Samsung (Tizen) is not supported.
+
+## LG TVs (page in the TV's browser, no app)
+
+`subgg.app/lg` (source: `~/Projects/subgg/web/public/lg`) plays the console's HDMI input inside the page
+(`<source type="service/webos-external" src="ext://hdmi:N">`, not documented by LG) and draws the Arabic over it.
+The messages are the ones above, but a page cannot accept connections, so they pass sealed through the server:
+
+```
+iPhone (TVRelayConnection) ──POST /v1/tv/relay/send──▶ server (TVRelay, memory only) ──SSE──▶ page (tv.js)
+```
+
+- Pairing: the page shows 6 digits (10 minutes, once). Phone and page exchange P-256 public keys through the server;
+  key = SHA-256("gtsub-relay-v1" ‖ shared point ‖ TV public key ‖ phone public key). Frames: AES-256-GCM,
+  base64 of nonce(12) ‖ ciphertext ‖ tag(16), with the label as associated data.
+- `nonce` in each message is random per phone connection; the page restarts `s` and `g` when it changes.
+- Answers: `ok` (drawn), `hidden` (page not on screen), `refused` (another key). Text clears after 10 s of silence.
+- The server cannot read the text, but it carries the public keys, so it is trusted not to swap them.
+- Needs WebCrypto and EventSource: expected on webOS 4 (2018) and later.
+- **Not tried on a real LG TV yet.** Verified: iOS simulator ↔ page in desktop Chrome, without HDMI.
 
 | TV model | Android version | Over HDMI? |
 |---|---|---|

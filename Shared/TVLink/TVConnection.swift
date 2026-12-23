@@ -46,6 +46,8 @@ nonisolated final class TVConnection: TVLinking, @unchecked Sendable {
         var host: String
         var port: UInt16
         var serviceName: String?
+        /// Set for an LG TV, reached through `TVRelayConnection` instead of an address.
+        var relayRoom: String?
     }
 
     private enum Phase {
