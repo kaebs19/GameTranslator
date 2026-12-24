@@ -25,6 +25,7 @@ nonisolated struct UserDefaultsSettingsStore: SettingsStoring {
         static let tvScale = "tv.scale"
         static let tvMask = "tv.mask"
         static let tvMaskOpacity = "tv.maskOpacity"
+        static let tvPosition = "tv.position"
         static let tvShowsOriginal = "tv.showsOriginal"
         static let usesServer = "server.isEnabled"
         static let serverStyle = "server.style"
@@ -73,6 +74,7 @@ nonisolated struct UserDefaultsSettingsStore: SettingsStoring {
         if let value = defaults.object(forKey: Key.tvMaskOpacity) as? Double {
             settings.tv.style.maskOpacity = min(max(value, 0.3), 1)
         }
+        if let value = defaults.string(forKey: Key.tvPosition).flatMap(TVSettings.Position.init) { settings.tv.position = value }
         if let value = defaults.object(forKey: Key.tvShowsOriginal) as? Bool { settings.tv.style.showsOriginal = value }
         if let value = defaults.object(forKey: Key.usesServer) as? Bool { settings.server.isEnabled = value }
         if let value = defaults.object(forKey: Key.serverRefinesGames) as? Bool { settings.server.refinesGames = value }
@@ -103,6 +105,7 @@ nonisolated struct UserDefaultsSettingsStore: SettingsStoring {
         defaults.set(settings.tv.style.scale, forKey: Key.tvScale)
         defaults.set(settings.tv.style.mask.rawValue, forKey: Key.tvMask)
         defaults.set(settings.tv.style.maskOpacity, forKey: Key.tvMaskOpacity)
+        defaults.set(settings.tv.position.rawValue, forKey: Key.tvPosition)
         defaults.set(settings.tv.style.showsOriginal, forKey: Key.tvShowsOriginal)
         defaults.set(settings.server.isEnabled, forKey: Key.usesServer)
         defaults.set(settings.server.style.rawValue, forKey: Key.serverStyle)

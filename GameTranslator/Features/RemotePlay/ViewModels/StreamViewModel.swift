@@ -43,9 +43,6 @@ final class StreamViewModel {
     enum SnapshotState: Equatable { case idle, saving, saved, failed }
     private(set) var snapshot = SnapshotState.idle
 
-    /// How the Arabic line on the phone is sized.
-    enum TextSize: String, CaseIterable, Sendable { case small, medium, large }
-
     /// Remembered between plays.
     var fillsScreen: Bool {
         didSet {
@@ -53,13 +50,25 @@ final class StreamViewModel {
             display.setFills(fillsScreen)
         }
     }
-    var textSize: TextSize {
-        didSet { preferences.set(textSize.rawValue, forKey: Key.textSize) }
+    /// How the translation looks, on the phone and on the TV alike. Saved at once: the running session
+    /// reads it on the next frame and sends it to the TV.
+    var subtitleStyle: TVWire.Style {
+        didSet { save { $0.tv.style = subtitleStyle } }
+    }
+    var subtitlePosition: TVSettings.Position {
+        didSet { save { $0.tv.position = subtitlePosition } }
+    }
+    /// The panel with the translation's look and the picture's options, beside the game.
+    var showsTools = false
+
+    private func save(_ change: (inout AppSettings) -> Void) {
+        var current = settings.load()
+        change(&current)
+        settings.save(current)
     }
 
     private enum Key {
         static let fills = "stream.fillsScreen"
-        static let textSize = "stream.textSize"
     }
     let display: FrameDisplay
 
@@ -73,9 +82,15 @@ final class StreamViewModel {
     private let allowance: (any TranslationTimeGating)?
     private let photos: any PhotoLibraryProviding
     private let reviewPrompt: (any ReviewPrompting)?
+    /// Keeps the game going in a small window while the user is in another app.
+    private let window: any GameWindowing
+    /// The small window was closed outside the app: play again when the user comes back.
+    @ObservationIgnored private(set) var resumesOnReturn = false
     private let preferences: UserDefaults
     @ObservationIgnored private var session: RemotePlaySession?
     @ObservationIgnored private var pipeline: StreamPipeline?
+    /// Which play an event belongs to: a stopped session still reports its end, sometimes after the next one began.
+    @ObservationIgnored private(set) var playID = 0
     @ObservationIgnored private var watchdog: Task<Void, Never>?
     /// The console normally answers within a few seconds.
     static let connectLimit: Duration = .seconds(25)
@@ -88,7 +103,8 @@ final class StreamViewModel {
         photos: any PhotoLibraryProviding = SystemPhotoLibrary(),
         preferences: UserDefaults = .standard,
         makeSubscription: (() -> SubscriptionViewModel)? = nil,
-        reviewPrompt: (any ReviewPrompting)? = nil
+        reviewPrompt: (any ReviewPrompting)? = nil,
+        window: (any GameWindowing)? = nil
     ) {
         self.reviewPrompt = reviewPrompt
         self.makeSubscription = makeSubscription
@@ -99,12 +115,37 @@ final class StreamViewModel {
         self.keepScreenOn = keepScreenOn
         self.allowance = allowance
         display = FrameDisplay()
-        storedRegion = settings.load().remotePlay.region
+        self.window = window ?? SystemGameWindow(layer: display.layer)
+        let saved = settings.load()
+        storedRegion = saved.remotePlay.region
+        subtitleStyle = saved.tv.style
+        subtitlePosition = saved.tv.position
         self.photos = photos
         self.preferences = preferences
         fillsScreen = preferences.bool(forKey: Key.fills)
-        textSize = preferences.string(forKey: Key.textSize).flatMap(TextSize.init) ?? .medium
         display.setFills(fillsScreen)
+        self.window.onClose = { [weak self] in self?.windowClosed() }
+    }
+
+    // MARK: Small window
+
+    var canOpenWindow: Bool { state == .streaming && window.isSupported }
+
+    func openWindow() { window.open() }
+
+    /// The user is back on the game screen.
+    func returned() {
+        window.close()
+        guard resumesOnReturn else { return }
+        resumesOnReturn = false
+        start()
+    }
+
+    /// iOS stops the app moments after the window closes, so end properly: the TV must not keep an old line.
+    private func windowClosed() {
+        guard state == .streaming else { return }
+        stop()
+        resumesOnReturn = true
     }
 
     /// For the upgrade chip: minutes left today, or nil for subscribers (and when nothing counts time).
@@ -134,9 +175,9 @@ final class StreamViewModel {
         guard snapshot != .saving, state == .streaming else { return }
         snapshot = .saving
         let lines = report?.translation ?? []
-        let box = report?.box
+        let box = report?.box, style = subtitleStyle
         display.captureNext { [weak self] picture in
-            let data = picture.flatMap { StreamSnapshot.jpeg($0, lines: lines, box: box) }
+            let data = picture.flatMap { StreamSnapshot.jpeg($0, lines: lines, box: box, style: style) }
             Task { @MainActor in await self?.save(data) }
         }
         // No frame within 3 seconds (the stream stopped): give up instead of waiting forever.
@@ -171,19 +212,17 @@ final class StreamViewModel {
         get { storedRegion }
         set {
             storedRegion = RemotePlaySettings.clamped(newValue)
-            var current = settings.load()
-            current.remotePlay.region = storedRegion
-            settings.save(current)
+            save { $0.remotePlay.region = storedRegion }
         }
     }
     private var storedRegion: CGRect
 
-    /// How the translation looks on a TV; the AirPlay screen draws it the same way as the TV app.
-    var subtitleStyle: TVWire.Style { settings.load().tv.style }
-
     func start() {
         guard session == nil, state != .waking else { return }
-        storedRegion = settings.load().remotePlay.region
+        let saved = settings.load()
+        storedRegion = saved.remotePlay.region
+        // Also changed in My Devices.
+        if saved.tv.style != subtitleStyle { subtitleStyle = saved.tv.style }
         guard let console = consoles.load() else { return state = .notLinked }
         if let allowance, !allowance.begin(.remotePlay, onRunOut: { [weak self] in self?.runOutOfTime() }) {
             return state = .outOfTime
@@ -215,9 +254,10 @@ final class StreamViewModel {
     private func connect(_ console: RegisteredConsole) {
         let pipeline = makePipeline()
         self.pipeline = pipeline
+        let playID = playID
         let session = RemotePlaySession(
             onEvent: { [weak self] event in
-                DispatchQueue.main.async { self?.handle(event) }
+                DispatchQueue.main.async { self?.handle(event, of: playID) }
             },
             onVideo: { bytes, lost in pipeline.receive(bytes, framesLost: lost) }
         )
@@ -241,6 +281,7 @@ final class StreamViewModel {
     }
 
     func stop() {
+        playID += 1
         if translatedThisSession {
             translatedThisSession = false
             if reviewPrompt?.recordSuccess() == true { asksForReview = true }
@@ -255,6 +296,8 @@ final class StreamViewModel {
         session = nil
         pipeline = nil
         keepScreenOn(false)
+        window.finish()
+        resumesOnReturn = false
         if [.waking, .connecting, .streaming].contains(state) { state = .idle }
     }
 
@@ -301,11 +344,14 @@ final class StreamViewModel {
         return StreamPipeline(display: display, subtitles: subtitles, queue: queue, settings: settings)
     }
 
-    private func handle(_ event: RemotePlaySession.Event) {
+    /// - Parameter play: The play the event came from; events of a stopped one are ignored.
+    func handle(_ event: RemotePlaySession.Event, of play: Int) {
+        guard play == playID else { return }
         switch event {
         case .connected:
             watchdog?.cancel()
             state = .streaming
+            window.prepare()
             watchStats()
         case .needsLoginPIN:
             state = .needsLoginPIN
@@ -318,6 +364,7 @@ final class StreamViewModel {
             pipeline?.stop()
             pipeline = nil
             keepScreenOn(false)
+            window.finish()
             state = isError ? .failed(reason) : .ended(reason)
         }
     }

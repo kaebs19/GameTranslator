@@ -44,11 +44,9 @@ nonisolated final class FrameDisplay: @unchecked Sendable {
         if let attachments = CMSampleBufferGetSampleAttachmentsArray(sample, createIfNecessary: true) as? [NSMutableDictionary] {
             attachments.first?[kCMSampleAttachmentKey_DisplayImmediately] = true
         }
-        if renderer.status == .failed { renderer.flush() }
-        renderer.enqueue(sample)
+        Self.draw(sample, on: renderer)
         if let mirror = mirrorLock.withLock({ mirror }) {
-            if mirror.status == .failed { mirror.flush() }
-            mirror.enqueue(sample)
+            Self.draw(sample, on: mirror)
         }
         if let done = captureLock.withLock({ () -> (@Sendable (CGImage?) -> Void)? in
             defer { captureRequest = nil }
@@ -57,6 +55,12 @@ nonisolated final class FrameDisplay: @unchecked Sendable {
             let image = CIImage(cvPixelBuffer: picture)
             done(CIContext().createCGImage(image, from: image.extent))
         }
+    }
+
+    /// iOS may ask for a flush after a while in the background or a locked phone; without it the picture stays black.
+    private static func draw(_ sample: CMSampleBuffer, on renderer: AVSampleBufferVideoRenderer) {
+        if renderer.status == .failed || renderer.requiresFlushToResumeDecoding { renderer.flush() }
+        renderer.enqueue(sample)
     }
 
     /// The next frame as a picture, on chiaki's video thread. A newer request replaces an older one.
@@ -158,6 +162,12 @@ nonisolated final class StreamPipeline: @unchecked Sendable {
         do {
             picture = try decoder.decode(bytes)
             decodeFailures = 0
+        } catch H264Decoder.Failure.sessionLost {
+            counters.withLock {
+                $0.errors += 1
+                $0.lastError = "decoder restarted"
+            }
+            return false
         } catch {
             decodeFailures += 1
             let first = bytes.prefix(8).map { String(format: "%02x", $0) }.joined(separator: " ")

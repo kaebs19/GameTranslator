@@ -84,13 +84,35 @@ nonisolated final class SubtitleReader {
         let kept = lines.filter { TextNormalizer.looksLikeText($0.text) && $0.boundingBox.height >= Limits.minimumLineHeight }
         let isSideways = orientation == .left || orientation == .right
         let ratio = CGFloat(crop.width) / CGFloat(max(crop.height, 1))
-        let blocks = LineMerger.blocks(from: kept, aspectRatio: isSideways ? 1 / ratio : ratio)
+        let aspect = isSideways ? 1 / ratio : ratio
+        let blocks = LineMerger.blocks(from: Self.withoutButtons(kept, aspectRatio: aspect), aspectRatio: aspect, isDialogue: true)
         let box = blocks.isEmpty ? nil : blocks.dropFirst().reduce(blocks[0].boundingBox) { $0.union($1.boundingBox) }
         return .read(Reading(
             texts: blocks.map(\.text),
             box: box.map { Self.gameBox($0, region: region, screen: screen) },
             milliseconds: milliseconds, usedRecovery: usedRecovery
         ))
+    }
+
+    // MARK: Buttons
+
+    /// Removes the row of button names games put at the bottom ("SELECT ✕   BACK ○"): several short pieces
+    /// beside each other. A subtitle never has a gap in the middle.
+    static func withoutButtons(_ lines: [RecognizedLine], aspectRatio: CGFloat) -> [RecognizedLine] {
+        func isShort(_ line: RecognizedLine) -> Bool {
+            let start = line.text.first(where: \.isLetter)
+            return line.text.split(separator: " ").count <= 3 && start?.isLowercase != true
+                && !(line.text.last.map { ".!?…,".contains($0) } ?? false)
+        }
+        func isBeside(_ a: CGRect, _ b: CGRect) -> Bool {
+            let height = min(a.height, b.height)
+            let gap = max(a.minX, b.minX) - min(a.maxX, b.maxX)
+            return abs(a.midY - b.midY) < height * 0.5 && gap * aspectRatio > height * 0.5
+        }
+        return lines.filter { line in
+            guard isShort(line) else { return true }
+            return !lines.contains { $0.id != line.id && isShort($0) && isBeside($0.boundingBox, line.boundingBox) }
+        }
     }
 
     // MARK: Geometry

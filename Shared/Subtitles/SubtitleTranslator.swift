@@ -43,6 +43,9 @@ nonisolated final class SubtitleTranslator: Sendable {
         return { try await HeadlessTranslation.translate($0, pair: $1) }
     }
 
+    /// The first translation loads the model, which takes about a second: done before the first subtitle.
+    func warmUp(pair: LanguagePair) async { _ = try? await device?(["Let's go."], pair) }
+
     /// Lines nothing can improve: every one is the user's correction or in the phrase book.
     func settled(_ texts: [String], pair: LanguagePair) async -> Translation? {
         Self.complete(texts, await written(texts, pair: pair))

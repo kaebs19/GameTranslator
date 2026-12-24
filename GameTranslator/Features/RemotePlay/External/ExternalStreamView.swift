@@ -22,7 +22,7 @@ struct ExternalStreamView: View {
 
     private var idle: some View {
         VStack(spacing: 24) {
-            Image("LaunchLogo")
+            Image("AppLogo")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 120, height: 120)
@@ -61,46 +61,6 @@ private struct ExternalGameView: View {
             stream.display.removeMirrorLayer()
             layer = nil
         }
-    }
-}
-
-/// The Arabic over the English, the way the TV app draws it: a dark box fitted to the original,
-/// a full-width band, or outlined text, at the user's size.
-struct SubtitleOverlay: View {
-    let lines: [String]
-    let box: CGRect?
-    let picture: CGRect
-    let style: TVWire.Style
-
-    var body: some View {
-        let size = picture.height * 0.045 * style.scale
-        // Without a box (not read yet) the line sits where subtitles usually are.
-        let target = box ?? CGRect(x: 0.1, y: 0.82, width: 0.8, height: 0.1)
-        let frame = CGRect(
-            x: picture.minX + target.minX * picture.width, y: picture.minY + target.minY * picture.height,
-            width: target.width * picture.width, height: target.height * picture.height
-        )
-        let width = style.mask == .band ? picture.width : max(frame.width, picture.width * 0.5)
-        Text(verbatim: lines.joined(separator: "\n"))
-            .font(.system(size: size, weight: .semibold))
-            .foregroundStyle(.white)
-            .multilineTextAlignment(.center)
-            .shadow(color: .black, radius: style.mask == .none ? 3 : 0)
-            .padding(.horizontal, size * 0.6)
-            .padding(.vertical, size * 0.3)
-            .frame(minWidth: style.mask == .band ? width : frame.width, minHeight: frame.height)
-            .background {
-                if style.mask != .none {
-                    RoundedRectangle(cornerRadius: size * 0.3)
-                        .fill(.black.opacity(style.maskOpacity))
-                }
-            }
-            .frame(maxWidth: width)
-            .fixedSize(horizontal: false, vertical: true)
-            .environment(\.layoutDirection, .rightToLeft)
-            .position(x: style.mask == .band ? picture.midX : frame.midX, y: frame.midY)
-            .environment(\.layoutDirection, .leftToRight)
-            .allowsHitTesting(false)
     }
 }
 #endif

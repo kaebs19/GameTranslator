@@ -5685,13 +5685,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. أبقِ التطبيق مفتوحًا والشاشة تعمل: الترجمة تتوقف إن قُفل الجوال أو انتقلت إلى تطبيق آخر.\n2. في النسخة المجانية: انتهت دقائق اليوم المجانية. تتجدد غدًا، أو اشترك في Pro.\n3. إن انقطع الاتصال: اضغط «إعادة المحاولة»."
+            "value" : "1. أبقِ شاشة الجوال تعمل: الترجمة تتوقف إن قُفل. إن انتقلت إلى تطبيق آخر فاترك النافذة الصغيرة مفتوحة؛ إغلاقها يوقف الترجمة. وتحتاج الجمل الجديدة هناك iOS 26 أو أحدث.\n2. في النسخة المجانية: انتهت دقائق اليوم المجانية. تتجدد غدًا، أو اشترك في Pro.\n3. إن انقطع الاتصال: اضغط «إعادة المحاولة»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. Keep the app open and the screen on: translation stops if the phone locks or you switch apps.\n2. Free version: today's free minutes ran out. They renew tomorrow, or subscribe to Pro.\n3. If the connection dropped: tap Try again."
+            "value" : "1. Keep the phone's screen on: translation stops if it locks. If you switch apps, leave the small window open; closing it stops the translation. New sentences there need iOS 26 or later.\n2. Free version: today's free minutes ran out. They renew tomorrow, or subscribe to Pro.\n3. If the connection dropped: tap Try again."
           }
         }
       }
@@ -8110,6 +8110,57 @@
         }
       }
     },
+    "stream.background_band" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شريط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Band"
+          }
+        }
+      }
+    },
+    "stream.background_box" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مربع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Box"
+          }
+        }
+      }
+    },
+    "stream.background_none" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        }
+      }
+    },
     "stream.benefit_tv" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8212,19 +8263,70 @@
         }
       }
     },
-    "stream.fit" : {
+    "stream.look_background" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إظهار الصورة كاملة"
+            "value" : "خلفية الترجمة"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Whole Picture"
+            "value" : "Background"
+          }
+        }
+      }
+    },
+    "stream.look_opacity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "درجة التعتيم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darkness"
+          }
+        }
+      }
+    },
+    "stream.look_position" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مكان الترجمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position"
+          }
+        }
+      }
+    },
+    "stream.look_preview" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هكذا تظهر الترجمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is how the translation looks"
           }
         }
       }
@@ -8327,6 +8429,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Or wait: 30 free minutes come back every day."
+          }
+        }
+      }
+    },
+    "stream.position_bottom" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسفل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom"
+          }
+        }
+      }
+    },
+    "stream.position_original" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فوق الإنجليزية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over English"
+          }
+        }
+      }
+    },
+    "stream.position_top" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أعلى"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top"
           }
         }
       }
@@ -8450,40 +8603,6 @@
         }
       }
     },
-    "stream.text_large" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "كبير"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Large"
-          }
-        }
-      }
-    },
-    "stream.text_medium" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "متوسط"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Medium"
-          }
-        }
-      }
-    },
     "stream.text_size" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8497,23 +8616,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Translation Size"
-          }
-        }
-      }
-    },
-    "stream.text_small" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "صغير"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Small"
           }
         }
       }
@@ -8582,6 +8684,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Waking your console from rest mode…"
+          }
+        }
+      }
+    },
+    "stream.window" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نافذة صغيرة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Small Window"
           }
         }
       }

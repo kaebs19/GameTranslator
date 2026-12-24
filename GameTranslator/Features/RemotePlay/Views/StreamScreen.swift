@@ -9,6 +9,7 @@ import SwiftUI
 struct StreamScreen: View {
     let viewModel: StreamViewModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showsAirPlayHelp = false
     @State private var problem: CommonProblem?
     @State private var showsSubscription = false
@@ -23,19 +24,24 @@ struct StreamScreen: View {
                 // A tap on the picture hides the buttons, to see the whole game; another brings them back.
                 .onTapGesture {
                     guard !viewModel.showsRegion else { return }
+                    guard !viewModel.showsTools else { return withAnimation { viewModel.showsTools = false } }
                     withAnimation(.easeInOut(duration: 0.2)) { viewModel.showsControls.toggle() }
                 }
                 .overlay { if viewModel.showsRegion { regionOverlay } }
+            translation
             stateOverlay
             VStack {
                 if viewModel.showsControls || viewModel.showsRegion {
                     topBar.transition(.move(edge: .top).combined(with: .opacity))
                 }
-                Spacer()
+                if viewModel.showsTools {
+                    StreamToolsPanel(viewModel: viewModel)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                        .transition(.opacity)
+                }
+                Spacer(minLength: 0)
                 if viewModel.showsLowTime { lowTimeBanner }
                 if viewModel.showsStats { statsPanel }
-                // Hidden while the box is edited, so it never covers the bottom of the picture.
-                if !viewModel.showsRegion { translationBar }
             }
             .padding(AppSpacing.regular)
             snapshotNotice
@@ -48,6 +54,9 @@ struct StreamScreen: View {
             OrientationLock.set(.landscape, turnTo: .landscapeRight)
             external.stream = viewModel
             viewModel.start()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { viewModel.returned() }
         }
         .task {
             // The first request can come while the cover is still sliding in; ask once more after it.
@@ -116,6 +125,7 @@ struct StreamScreen: View {
             .disabled(viewModel.state != .streaming || viewModel.snapshot == .saving)
             tools
             Button {
+                viewModel.showsTools = false
                 viewModel.showsRegion.toggle()
             } label: {
                 AppLabel(.streamShowRegion, icon: viewModel.showsRegion ? "rectangle.dashed.badge.record" : "rectangle.dashed")
@@ -213,39 +223,10 @@ struct StreamScreen: View {
         }
     }
 
-    /// Less used settings, in one menu so the picture stays clear.
+    /// The look of the translation and less used settings, in a panel beside the picture.
     private var tools: some View {
-        Menu {
-            Button {
-                viewModel.fillsScreen.toggle()
-            } label: {
-                AppLabel(
-                    viewModel.fillsScreen ? .streamFit : .streamFill,
-                    icon: viewModel.fillsScreen ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right"
-                )
-            }
-            Button {
-                if OrientationLock.isLandscape {
-                    OrientationLock.set(.portrait)
-                } else {
-                    OrientationLock.set(.landscape, turnTo: .landscapeRight)
-                }
-            } label: {
-                AppLabel(.streamRotate, icon: "rectangle.portrait.rotate")
-            }
-            Picker(selection: Bindable(viewModel).textSize) {
-                Text(.streamTextSmall).tag(StreamViewModel.TextSize.small)
-                Text(.streamTextMedium).tag(StreamViewModel.TextSize.medium)
-                Text(.streamTextLarge).tag(StreamViewModel.TextSize.large)
-            } label: {
-                AppLabel(.streamTextSize, icon: "textformat.size")
-            }
-            .pickerStyle(.menu)
-            Button {
-                viewModel.showsStats.toggle()
-            } label: {
-                AppLabel(.streamShowDetails, icon: "info.circle")
-            }
+        Button {
+            withAnimation(.easeInOut(duration: 0.2)) { viewModel.showsTools.toggle() }
         } label: {
             AppLabel(.streamTools, icon: "slider.horizontal.3")
         }
@@ -268,25 +249,22 @@ struct StreamScreen: View {
         }
     }
 
-    private var translationFont: Font {
-        switch viewModel.textSize {
-        case .small: .subheadline
-        case .medium: .headline
-        case .large: .title2.weight(.semibold)
-        }
-    }
-
-    @ViewBuilder private var translationBar: some View {
-        if let line = viewModel.report?.translation.joined(separator: "\n"), !line.isEmpty {
-            Text(verbatim: line)
-                .font(translationFont)
-                .foregroundStyle(.white)
-                .multilineTextAlignment(.center)
-                .environment(\.layoutDirection, .rightToLeft)
-                .padding(.horizontal, AppSpacing.regular)
-                .padding(.vertical, AppSpacing.small)
-                .background(.black.opacity(0.6), in: .rect(cornerRadius: AppRadius.small))
-                .frame(maxWidth: .infinity)
+    /// Drawn as on the TV. With the tools open and nothing to translate, an example shows the look.
+    @ViewBuilder private var translation: some View {
+        let report = viewModel.report
+        let lines = report?.translation ?? []
+        let shown = lines.isEmpty && viewModel.showsTools ? [String(localized: .streamLookPreview)] : lines
+        // Hidden while the box is edited, so it never covers the English.
+        if !shown.isEmpty, !viewModel.showsRegion {
+            GeometryReader { proxy in
+                SubtitleOverlay(
+                    lines: shown, box: lines.isEmpty ? viewModel.subtitlePosition.box(for: nil) : report?.box,
+                    picture: Self.gameRect(in: proxy.size, fills: viewModel.fillsScreen), style: viewModel.subtitleStyle
+                )
+                // Below the buttons while they show.
+                .padding(.top, viewModel.showsControls && viewModel.subtitlePosition == .top ? 64 : 0)
+            }
+            .ignoresSafeArea()
         }
     }
 

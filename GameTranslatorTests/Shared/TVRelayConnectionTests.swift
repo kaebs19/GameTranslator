@@ -124,6 +124,25 @@ struct TVRelayConnectionTests {
         link.stop()
     }
 
+    /// One late answer used to hold every line back until the next ping, up to 3 seconds.
+    @Test func oneSlowAnswerDoesNotStopTheLines() async throws {
+        let key = Data(repeating: 4, count: 32)
+        let events = Recorder<TVConnection.Event>(), shown = Recorder<TVWire.Message>()
+        let link = link(.auth(room: "r", key: key), host: "slow.test", events: events) { _, body in
+            guard let message = Self.open(body, key: key), message.t == .show else { return (200, ["listening": true, "ack": "ok"]) }
+            shown.add(message)
+            return (200, ["listening": true, "ack": shown.values.count == 1 ? NSNull() : "ok"])
+        }
+        link.start()
+        #expect(try await eventually { events.values.contains { if case .ready = $0 { true } else { false } } })
+        link.send(.show(generation: 1, lines: ["أول"], originals: nil, box: nil, isRTL: true))
+        #expect(try await eventually { shown.values.count == 2 })
+        link.send(.show(generation: 2, lines: ["ثان"], originals: nil, box: nil, isRTL: true))
+        #expect(try await eventually { shown.values.last?.lines == ["ثان"] })
+        #expect(!events.values.contains { if case .failed = $0 { true } else { false } })
+        link.stop()
+    }
+
     @Test func pairedLGTVKeepsItsRoomAndOldTVsStillLoad() throws {
         let lg = PairedTV(id: "r", name: "LG TV", host: "", port: 0, relayRoom: "r")
         #expect(lg.isLG)

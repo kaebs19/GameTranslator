@@ -26,11 +26,13 @@ nonisolated enum LineMerger {
     ///   - lines: In reading order.
     ///   - aspectRatio: Image width over height. Boxes are normalized per axis, so without it
     ///     horizontal and vertical distances cannot be compared.
-    static func blocks(from lines: [RecognizedLine], aspectRatio: CGFloat) -> [TextBlock] {
+    ///   - isDialogue: The lines come from where a game shows its subtitles, not from a whole screen: a second
+    ///     line then goes on with the first even when it starts with a name or "I".
+    static func blocks(from lines: [RecognizedLine], aspectRatio: CGFloat, isDialogue: Bool = false) -> [TextBlock] {
         var groups: [[RecognizedLine]] = []
         for line in lines {
             // Columns interleave in reading order, so look at every open group, newest first.
-            let match = groups.indices.reversed().first { continues(groups[$0], with: line, aspectRatio) }
+            let match = groups.indices.reversed().first { continues(groups[$0], with: line, aspectRatio, isDialogue) }
             if let match {
                 groups[match].append(line)
             } else {
@@ -40,11 +42,11 @@ nonisolated enum LineMerger {
         return groups.map { TextBlock(lines: $0, text: joined($0.map(\.text))) }
     }
 
-    private static func continues(_ group: [RecognizedLine], with next: RecognizedLine, _ aspect: CGFloat) -> Bool {
+    private static func continues(_ group: [RecognizedLine], with next: RecognizedLine, _ aspect: CGFloat, _ isDialogue: Bool) -> Bool {
         guard let last = group.last else { return false }
         return isBelow(last.boundingBox, next.boundingBox)
             && isAligned(last.boundingBox, next.boundingBox, aspect)
-            && readsOn(from: last.text, to: next.text)
+            && readsOn(from: last.text, to: next.text, isDialogue: isDialogue)
     }
 
     // MARK: Layout
@@ -77,15 +79,22 @@ nonisolated enum LineMerger {
         "we", "i", "they", "these", "those", "its", "every", "each", "some", "any", "no", "very", "more", "most"
     ]
 
-    static func readsOn(from first: String, to second: String) -> Bool {
+    static func readsOn(from first: String, to second: String, isDialogue: Bool = false) -> Bool {
         guard let end = first.last, let start = second.first(where: { $0.isLetter || $0.isNumber }) else { return false }
         if ".!?:;…。！？".contains(end) { return false }
         if isUnspaced(end), isUnspaced(start) { return first.count >= 8 }
+        if isDialogue, startsNewSpeaker(second) { return false }
         if ",-،".contains(end) { return true }
         // A single short word above is more likely a label or a menu entry.
         let words = first.split(separator: " ")
         guard words.count >= 2, let lastWord = words.last else { return false }
-        return start.isLowercase || openEndings.contains(lastWord.lowercased())
+        return start.isLowercase || openEndings.contains(lastWord.lowercased()) || (isDialogue && words.count >= 3)
+    }
+
+    /// "- Yes." or "ANNA: Yes."
+    private static func startsNewSpeaker(_ text: String) -> Bool {
+        if let first = text.first(where: { !$0.isWhitespace }), "-–—•".contains(first) { return true }
+        return text.split(separator: " ").prefix(3).contains { $0.last == ":" }
     }
 
     /// Chinese and Japanese put no space between words.

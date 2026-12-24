@@ -40,6 +40,9 @@ nonisolated enum AnnexB {
 nonisolated final class H264Decoder {
     enum Failure: Error, Equatable {
         case noParameters, formatFailed(OSStatus), sessionFailed(OSStatus), decodeFailed(OSStatus)
+        /// The system took the decoder away, as it may when the app leaves the screen. The next buffer gets a
+        /// new one, which can only begin with a key frame.
+        case sessionLost
     }
 
     private var sps: [UInt8]?
@@ -73,6 +76,10 @@ nonisolated final class H264Decoder {
         if parametersChanged || session == nil { try rebuild() }
         guard !picture.isEmpty else { return nil }
         return try decodePicture(picture)
+    }
+
+    static func isLost(_ status: OSStatus) -> Bool {
+        status == kVTInvalidSessionErr || status == kVTVideoDecoderMalfunctionErr
     }
 
     func invalidate() {
@@ -142,6 +149,10 @@ nonisolated final class H264Decoder {
         let status = VTDecompressionSessionDecodeFrame(session, sampleBuffer: sample, flags: [], infoFlagsOut: nil) { status, _, image, _, _ in
             result.status = status
             result.image = image
+        }
+        if Self.isLost(status) || Self.isLost(result.status) {
+            invalidate()
+            throw Failure.sessionLost
         }
         guard status == noErr, result.status == noErr else { throw Failure.decodeFailed(status != noErr ? status : result.status) }
         if let image = result.image { lastPicture = image }

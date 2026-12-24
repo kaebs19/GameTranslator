@@ -47,6 +47,10 @@ nonisolated final class TVRelayConnection: TVLinking, @unchecked Sendable {
     private var sequence = 0
     private var style: TVWire.Message?
     private var pending: TVWire.Message?
+    /// The newest text handed to the server, to send again when it did not arrive.
+    private var lastText: TVWire.Message?
+    /// Answers that did not come, in a row. One is a slow moment; the link is only given up on the second.
+    private var misses = 0
     /// Whether this connection has text on the TV, to clear when it stops.
     private var hasText = false
     private var heartbeat: (any DispatchSourceTimer)?
@@ -177,6 +181,7 @@ nonisolated final class TVRelayConnection: TVLinking, @unchecked Sendable {
         sequence += 1
         message.s = sequence
         message.nonce = nonce
+        if message.t == .show || message.t == .clear { lastText = message }
         if message.t == .show { hasText = true }
         if message.t == .clear { hasText = false }
         guard let sealed = try? Self.seal(message, key: key) else { return }
@@ -190,6 +195,7 @@ nonisolated final class TVRelayConnection: TVLinking, @unchecked Sendable {
             switch reply?.ack {
             case "ok":
                 let elapsed = TVConnection.now - sentAt
+                self.misses = 0
                 self.becomeReady()
                 if kind == .ping { self.onEvent(.roundTrip(elapsed)) }
                 if kind == .show, let generation { self.onEvent(.shown(generation: generation, milliseconds: elapsed)) }
@@ -197,13 +203,32 @@ nonisolated final class TVRelayConnection: TVLinking, @unchecked Sendable {
                 // The page was linked to another phone, or its data was cleared.
                 self.refuse(.auth)
             default:
-                // Text that did not arrive is sent again if nothing newer came meanwhile.
-                if kind == .show || kind == .clear, self.isReady, self.pending == nil { self.pending = sent }
-                self.isReady = false
-                self.onEvent(.failed(.unreachable))
+                self.missed(sent, isListening: reply?.listening == true && reply?.ack == nil)
             }
         }
     }
+
+    /// Holding every line back until the next ping would delay them by seconds, so one slow answer from
+    /// a page that is there changes nothing, and a lost link is tried again at once.
+    private func missed(_ message: TVWire.Message, isListening: Bool) {
+        misses += 1
+        if isReady, isListening, misses < 2 {
+            // The page ignores a line older than the one it has, so sending again is safe.
+            if message.s == lastText?.s { write(message) }
+            return
+        }
+        if isReady {
+            pending = pending ?? lastText
+            queue.asyncAfter(deadline: .now() + Self.retryDelay) { [weak self] in
+                guard let self, !self.isStopped, !self.isReady, !self.isPinging else { return }
+                self.write(TVWire.Message(.ping))
+            }
+        }
+        isReady = false
+        onEvent(.failed(.unreachable))
+    }
+
+    static let retryDelay: TimeInterval = 0.3
 
     private func becomeReady() {
         guard !isReady, let room else { return }

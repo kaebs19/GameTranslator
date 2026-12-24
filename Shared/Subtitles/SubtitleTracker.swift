@@ -48,6 +48,9 @@ nonisolated struct SubtitleTracker: Sendable {
     /// A line is waiting to be finished: read every frame, however little it changed.
     var isSettling: Bool { pending != nil }
 
+    /// A line just seen and not growing so far, while it is held back: likely the finished one.
+    var startedLine: [String]? { pending.flatMap { $0.hasGrown ? nil : $0.texts } }
+
     /// - Parameter now: Any steadily growing clock, in seconds. Only used with `settles`.
     mutating func update(_ texts: [String], at now: TimeInterval = 0) -> Change {
         guard !texts.isEmpty else {
@@ -114,6 +117,12 @@ nonisolated struct SubtitleTracker: Sendable {
     }
 
     // MARK: Comparing
+
+    /// The same line read better, or with more of it on screen: it replaces the old one instead of following it.
+    static func isRevision(_ new: String, of old: String) -> Bool {
+        let (a, b) = (key([old]), key([new]))
+        return isStart(a, of: b) || isStart(b, of: a) || EditDistance.isWithin(max(a.count, b.count) / 4, a, b)
+    }
 
     /// One misread letter is not a new subtitle; a word more (typewriter subtitles) is.
     static func isSame(_ a: [String], _ b: [String]) -> Bool {

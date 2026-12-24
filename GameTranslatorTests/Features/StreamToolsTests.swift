@@ -38,6 +38,36 @@ struct StreamToolsTests {
         #expect(target.minY >= 700)
     }
 
+    @Test func lookIsSavedAndKeptForTheNextGame() throws {
+        let defaults = try #require(UserDefaults(suiteName: "StreamLook-\(UUID().uuidString)"))
+        let settings = UserDefaultsSettingsStore(defaults: defaults)
+        let make = {
+            StreamViewModel(
+                consoles: StreamUpgradeTests.OneConsole(), settings: settings,
+                makeTranslator: { fatalError("not used: the stream never starts here") }, keepScreenOn: { _ in },
+                preferences: defaults
+            )
+        }
+        let stream = make()
+        #expect(stream.subtitlePosition == .original)
+        stream.subtitlePosition = .top
+        stream.subtitleStyle.mask = .band
+        stream.subtitleStyle.maskOpacity = 0.5
+        stream.region = CGRect(x: 0.1, y: 0.7, width: 0.5, height: 0.2)
+        let next = make()
+        #expect(next.subtitlePosition == .top)
+        #expect(next.subtitleStyle.mask == .band && next.subtitleStyle.maskOpacity == 0.5)
+        #expect(settings.load().tv.position == .top)
+    }
+
+    @Test func positionReplacesTheEnglishPlace() {
+        let english = CGRect(x: 0.2, y: 0.7, width: 0.6, height: 0.1)
+        #expect(TVSettings.Position.original.box(for: english) == english)
+        #expect(TVSettings.Position.original.box(for: nil) == nil)
+        #expect((TVSettings.Position.top.box(for: english)?.midY ?? 1) < 0.2)
+        #expect((TVSettings.Position.bottom.box(for: english)?.midY ?? 0) > 0.8)
+    }
+
     private static func picture(width: Int, height: Int) -> CGImage? {
         let context = CGContext(
             data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
