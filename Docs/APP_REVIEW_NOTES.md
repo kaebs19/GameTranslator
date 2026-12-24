@@ -28,7 +28,7 @@ No account, ads, analytics or tracking. Images and frames stay in memory and are
 
 The app contains no game content, names, logos or trademarks. Remote play uses the open-source chiaki-ng library (AGPL-3.0); full source: https://github.com/kaebs19/GameTranslator
 
-Subscriptions: com.gametranslator.pro.weekly, .monthly, .yearly (auto-renewable). They remove the 30-minute daily limit on live translation; instant translation stays free.
+Subscriptions: com.gametranslator.pro.weekly, .monthly, .yearly (auto-renewable). They remove the 30-minute daily limit on live translation and unlock the optional "Improve PlayStation games too" switch (Settings > Enhanced Translation, off by default, sends subtitle text only); instant translation stays free.
 
 Support: kaebs19@gmail.com, https://subgg.app/contact/
 ```

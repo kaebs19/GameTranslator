@@ -95,7 +95,7 @@
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
         "CODE_SIGN_ENTITLEMENTS": "GameTranslator/GameTranslator.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "15",
+        "CURRENT_PROJECT_VERSION": "16",
         "DEVELOPMENT_TEAM": "ZN3Z5KRWM7",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
@@ -135,7 +135,7 @@
       "build-settings": {
         "BUNDLE_LOADER": "$(TEST_HOST)",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "15",
+        "CURRENT_PROJECT_VERSION": "16",
         "GENERATE_INFOPLIST_FILE": "YES",
         "MARKETING_VERSION": "1.1",
         "PRODUCT_BUNDLE_IDENTIFIER": "com.gametranslator.GameTranslatorTests",
@@ -159,7 +159,7 @@
         "APPLICATION_EXTENSION_API_ONLY": "YES",
         "CODE_SIGN_ENTITLEMENTS": "BroadcastExtension/BroadcastExtension.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "15",
+        "CURRENT_PROJECT_VERSION": "16",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "BroadcastExtension/Info.plist",
         "LD_RUNPATH_SEARCH_PATHS": [
@@ -191,7 +191,7 @@
       "build-settings": {
         "APPLICATION_EXTENSION_API_ONLY": "YES",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "15",
+        "CURRENT_PROJECT_VERSION": "16",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "LiveActivityExtension/Info.plist",
         "LD_RUNPATH_SEARCH_PATHS": [

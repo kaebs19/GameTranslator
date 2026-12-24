@@ -1,6 +1,6 @@
 # App Privacy answers (App Store Connect → App Privacy)
 
-Updated 2026-11-26 for the optional enhanced translation (SubGG server). Check again before each submission if behavior changes.
+Updated 2026-12-24 for the optional enhanced translation (SubGG server), now also for console games. The answers themselves did not change. Check again before each submission if behavior changes.
 
 ## Do you or your third-party partners collect data from this app?
 **Yes.** Only when the user turns on *Enhanced Translation*, which is off by default. Apple counts data sent off the device as collected even when it is optional.
@@ -9,7 +9,7 @@ Updated 2026-11-26 for the optional enhanced translation (SubGG server). Check a
 
 | Type in App Store Connect | Collected? | Why |
 |---|---|---|
-| **User Content → Other User Content** | Yes | Text read from the screen in camera mode, sent to translate it. Never images. |
+| **User Content → Other User Content** | Yes | Text read from the screen in camera mode, and the subtitle lines of a console game (all of them with "Improve PlayStation games too", otherwise only those the device cannot translate), sent to translate it. Never images. |
 | **Identifiers → Device ID** | Yes | The anonymous random token the app registers with the server, used for the daily limit. It is not the advertising identifier or any Apple identifier. |
 | Contact info, location, health, financial, contacts, browsing, search, purchases, usage data, diagnostics | No | Not collected by the app. |
 
