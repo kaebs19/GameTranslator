@@ -25,7 +25,7 @@ struct ShareTranslationItems: View {
         }
         ShareLink(
             item: TranslationPicture(shared: shared),
-            preview: SharePreview(shared.title, image: Image(.launchLogo))
+            preview: SharePreview(shared.title, image: Image(.appLogo))
         ) {
             AppLabel(.shareAsImage, icon: "photo")
         }

@@ -24,10 +24,11 @@ struct ShareCard: View {
                 .fixedSize(horizontal: false, vertical: true)
             }
             HStack(spacing: AppSpacing.small * 2) {
-                Image(.launchLogo)
+                Image(.appLogo)
                     .resizable()
                     .scaledToFit()
                     .frame(height: 20)
+                    .clipShape(.rect(cornerRadius: 5))
                 Text(.appName)
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Color.appTextSecondary)

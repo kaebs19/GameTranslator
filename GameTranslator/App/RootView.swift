@@ -82,10 +82,10 @@ struct RootView: View {
             .interfaceLanguage(language)
         }
         .overlay {
-            if showsSplash { SplashView().transition(.opacity) }
+            if showsSplash { SplashView(finished: finishSplash).transition(.opacity) }
         }
         .interfaceLanguage(language)
-        .task { await finishSplash() }
+        .task { if !showsSplash { showFirstOnboarding() } }
         .onOpenURL { url in
             switch url {
             case LiveActivityLink.url: dependencies.router.open(.live)
@@ -233,11 +233,8 @@ struct RootView: View {
 
     // MARK: Launch
 
-    private func finishSplash() async {
-        if showsSplash {
-            try? await Task.sleep(for: SplashView.duration)
-            hideSplash()
-        }
+    private func finishSplash() {
+        hideSplash()
         showFirstOnboarding()
     }
 

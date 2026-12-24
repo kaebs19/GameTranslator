@@ -19,6 +19,14 @@ struct SetupStepTests {
         }
     }
 
+    @Test func splashShowsTheWholeLogoOnce() throws {
+        let logo = try #require(LottieAnimation.named(SplashView.animation))
+        #expect(logo.frameOnce(at: 0) == logo.inPoint)
+        #expect(logo.frameOnce(at: 60) == logo.outPoint - 1)
+        // The last part of the logo stops moving at frame 89.
+        #expect(logo.frameOnce(at: SplashView.duration / .seconds(1)) > 89)
+    }
+
     @Test func everyStepHasItsAnimation() {
         for step in SetupStep.allCases {
             #expect(LottieAnimation.named(step.animation) != nil, "\(step.animation)")

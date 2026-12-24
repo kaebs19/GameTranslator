@@ -6,21 +6,39 @@ import SwiftUI
 /// No library and no network. With Reduce Motion it shows one still frame.
 struct LottieView: View {
     let name: String
+    /// Off: plays once from the start and stays on the last frame.
+    var loops = true
+    @State private var startedAt: Date?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         if let animation = LottieAnimation.named(name) {
+            // Read here, not in the closure below: a state read only there is not followed and stays empty.
+            let start = startedAt
             TimelineView(.animation(paused: reduceMotion)) { timeline in
+                let frame = frame(of: animation, at: timeline.date, start: start)
                 Canvas { context, size in
-                    let frame = reduceMotion
-                        ? animation.stillFrame
-                        : animation.frame(at: timeline.date.timeIntervalSinceReferenceDate)
                     animation.draw(frame: frame, in: &context, size: size)
                 }
             }
             .aspectRatio(animation.size.width / animation.size.height, contentMode: .fit)
             .accessibilityHidden(true)
+            .task {
+                await Self.waitForFirstFrame()
+                startedAt = .now
+            }
         }
+    }
+
+    /// Right after launch the first frame comes late, and the start of a one-time animation would be lost.
+    static func waitForFirstFrame() async {
+        for _ in 0..<2 { try? await Task.sleep(for: .milliseconds(40)) }
+    }
+
+    private func frame(of animation: LottieAnimation, at date: Date, start: Date?) -> Double {
+        if reduceMotion { return animation.stillFrame }
+        if loops { return animation.frame(at: date.timeIntervalSinceReferenceDate) }
+        return animation.frameOnce(at: start.map { date.timeIntervalSince($0) } ?? 0)
     }
 }
 
@@ -59,6 +77,10 @@ final class LottieAnimation {
     func frame(at seconds: TimeInterval) -> Double {
         let length = max(outPoint - inPoint, 1)
         return inPoint + (seconds * frameRate).truncatingRemainder(dividingBy: length)
+    }
+
+    func frameOnce(at seconds: TimeInterval) -> Double {
+        min(inPoint + max(seconds, 0) * frameRate, outPoint - 1)
     }
 
     /// Three quarters in, where these explainers show their result.
