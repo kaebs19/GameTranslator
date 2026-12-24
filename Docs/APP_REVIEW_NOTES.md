@@ -1,5 +1,11 @@
 # App Review notes
 
+## Add for version 1.2 (small window)
+
+```
+BACKGROUND MODE "audio": used only for Picture in Picture. While the user watches their console's picture in the Play tab, leaving the app keeps that live video in the standard system Picture in Picture window. Closing the window ends the video session. It needs the user's own console, so it cannot be shown in the simulator.
+```
+
 ## Version 1.1 (paste into App Store Connect → App Review Information → Notes)
 
 About 2,450 of the 4,000 characters allowed. Before sending: create the yearly plan and its free trial, attach screenshots of the TV overlay and the game screen if possible.
