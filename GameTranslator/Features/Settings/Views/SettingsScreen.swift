@@ -99,11 +99,31 @@ struct SettingsScreen: View {
                 } label: {
                     Text(.serverStyle)
                 }
+                #if REMOTE_PLAY
+                Toggle(isOn: refinesGames) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(.serverGames)
+                        Text(.serverGamesDetail)
+                            .font(.footnote)
+                            .foregroundStyle(Color.appTextSecondary)
+                    }
+                }
+                #endif
             }
         } header: {
             Text(.serverTitle)
         } footer: {
             Text(.serverFooter)
+        }
+    }
+
+    /// Pro only: without the subscription, turning it on opens the offer instead.
+    private var refinesGames: Binding<Bool> {
+        Binding {
+            allowance.isSubscribed && viewModel.settings.server.refinesGames
+        } set: { isOn in
+            guard allowance.isSubscribed || !isOn else { return openSubscription() }
+            viewModel.settings.server.refinesGames = isOn
         }
     }
 

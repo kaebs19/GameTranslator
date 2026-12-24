@@ -66,6 +66,8 @@ final class StreamViewModel {
     private let consoles: any RegisteredConsoleStoring
     private let settings: any SettingsStoring
     private let makeTranslator: () -> SubtitleTranslator
+    /// `nil` unless the user turned on better translation for console games.
+    private let makeRefinement: () -> SubtitleSession.Refinement?
     private let keepScreenOn: (Bool) -> Void
     /// Today's free time; the stream stops when it runs out.
     private let allowance: (any TranslationTimeGating)?
@@ -80,7 +82,8 @@ final class StreamViewModel {
 
     init(
         consoles: any RegisteredConsoleStoring, settings: any SettingsStoring,
-        makeTranslator: @escaping () -> SubtitleTranslator, keepScreenOn: @escaping (Bool) -> Void,
+        makeTranslator: @escaping () -> SubtitleTranslator,
+        makeRefinement: @escaping () -> SubtitleSession.Refinement? = { nil }, keepScreenOn: @escaping (Bool) -> Void,
         allowance: (any TranslationTimeGating)? = nil,
         photos: any PhotoLibraryProviding = SystemPhotoLibrary(),
         preferences: UserDefaults = .standard,
@@ -92,6 +95,7 @@ final class StreamViewModel {
         self.consoles = consoles
         self.settings = settings
         self.makeTranslator = makeTranslator
+        self.makeRefinement = makeRefinement
         self.keepScreenOn = keepScreenOn
         self.allowance = allowance
         display = FrameDisplay()
@@ -289,6 +293,7 @@ final class StreamViewModel {
                 careful: { try careful.recognize($0, orientation: $1, language: $2) }
             ),
             translator: makeTranslator(), settings: settings, pairs: AppGroupPairedTVStore(),
+            refinement: makeRefinement(),
             report: { [weak self] report in
                 DispatchQueue.main.async { self?.report = report }
             }

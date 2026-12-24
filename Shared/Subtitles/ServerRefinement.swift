@@ -2,7 +2,7 @@ import Foundation
 
 /// The optional better translation from the SubGG server (a language model that understands slang and
 /// context). Only used when the user turned it on. The on-device translation is shown first; the
-/// server's replaces it about a second later. Server answers are remembered on the Mac, so a line
+/// server's replaces it about a second later. Server answers are remembered on the device, so a line
 /// is sent once.
 nonisolated final class ServerRefinement: Sendable {
     typealias Ask = @Sendable (_ texts: [String], _ pair: LanguagePair, _ style: ServerSettings.Style, _ context: [String]) async throws -> [String: String]
@@ -21,9 +21,7 @@ nonisolated final class ServerRefinement: Sendable {
         self.memory = memory
     }
 
-    /// The real server, with an anonymous device token kept in this Mac's Keychain.
-    static func subgg(memory: TranslationCache) -> ServerRefinement {
-        let client = SubGGClient(tokens: KeychainKeyStore(account: "subggDevice"))
+    static func subgg(_ client: SubGGClient, memory: TranslationCache) -> ServerRefinement {
         return ServerRefinement(ask: { try await client.translate($0, pair: $1, style: $2, context: $3) }, memory: memory)
     }
 

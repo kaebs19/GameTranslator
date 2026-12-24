@@ -146,6 +146,8 @@ final class AppDependencies {
         let service = translationService
         let cache = cache
         let settings = settings
+        let corrections = corrections
+        let allowance = allowance
         return StreamViewModel(
             consoles: consoleStore, settings: settings,
             makeTranslator: {
@@ -156,10 +158,16 @@ final class AppDependencies {
                     ? { @Sendable texts, pair in try await server.translate(texts, pair: pair, style: style, context: []) }
                     : nil
                 return SubtitleTranslator(
-                    phrases: .bundled, memory: cache,
+                    phrases: .bundled, corrections: corrections, memory: cache,
                     device: { @Sendable texts, pair in try await service.translations(for: texts, pair: pair) },
                     server: viaServer
                 )
+            },
+            makeRefinement: {
+                let server = settings.load().server
+                guard server.isEnabled, server.refinesGames, allowance.isSubscribed else { return nil }
+                let memory = Self.serverCache(server.style)
+                return .init(server: .subgg(SubGGClient(), memory: memory), style: server.style)
             },
             keepScreenOn: { UIApplication.shared.isIdleTimerDisabled = $0 },
             allowance: allowance,
@@ -167,6 +175,12 @@ final class AppDependencies {
             makeSubscription: { [unowned self] in self.makeSubscriptionViewModel() },
             reviewPrompt: reviewPrompt
         )
+    }
+
+    /// Server answers, one file per style: a line in Gulf Arabic is not an answer for the standard one.
+    private static func serverCache(_ style: ServerSettings.Style) -> TranslationCache {
+        TranslationCache(fileURL: TranslationCache.defaultFileURL
+            .deletingLastPathComponent().appending(path: "server-cache-\(style.rawValue).json"))
     }
 
     func makeTVSetupViewModel() -> TVSetupViewModel {
@@ -181,7 +195,12 @@ final class AppDependencies {
             readableLanguages: recognizer.readableLanguages,
             notifications: notifications,
             supportsScreenCapture: Self.supportsScreenCapture,
-            clearCache: { [cache] in await cache.clear() },
+            clearCache: { [cache] in
+                await cache.clear()
+                #if REMOTE_PLAY
+                for style in ServerSettings.Style.allCases { await Self.serverCache(style).clear() }
+                #endif
+            },
             makeCorrections: { [corrections] in CorrectionsViewModel(store: corrections) }
         )
     }

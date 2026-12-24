@@ -5,7 +5,7 @@ import ImageIO
 /// Remote play in the broadcast extension: reads the subtitle region, translates, and sends the
 /// Arabic to the TV: straight to the Android TV app over the home network, or sealed through the
 /// server to an LG page. Text to translate leaves the phone only if the user turned on server
-/// translation, and even then only as a last resort.
+/// translation: as a last resort, or for every line when they also chose it for console games (`Refinement`).
 ///
 /// `@unchecked`: everything mutable is used on `queue` only.
 nonisolated final class SubtitleSession: @unchecked Sendable {
@@ -14,7 +14,12 @@ nonisolated final class SubtitleSession: @unchecked Sendable {
     private let translator: SubtitleTranslator
     private let settings: any SettingsStoring
     private let report: (RemotePlayReport) -> Void
-    private var tracker = SubtitleTracker()
+    private var tracker = SubtitleTracker(settles: true)
+    private let refinement: Refinement?
+    /// The last subtitles, sent along as context (who speaks, what came before).
+    private var recent: [String] = []
+    /// No requests before this moment: the server just failed or today's share is used up.
+    private var refinesAfter: TimeInterval = 0
     private var connection: (any TVLinking)?
     private var pairedTV: PairedTV?
     private let pairs: any PairedTVStoring
@@ -27,12 +32,22 @@ nonisolated final class SubtitleSession: @unchecked Sendable {
     private var readTime = RollingMedian()
     private var lastStyle: TVWire.Style?
 
+    /// The better translation that replaces the instant one about a second later.
+    struct Refinement: Sendable {
+        let server: ServerRefinement
+        let style: ServerSettings.Style
+        /// Wait after a failed request, so a server that is down is not asked for every line.
+        static let pause: TimeInterval = 30
+    }
+
     /// - Parameters:
     ///   - queue: The extension's processing queue; `handle` must be called on it.
+    ///   - refinement: Only passed when the user turned it on for console games.
     ///   - report: Called on `queue` whenever what the app shows should change.
     init(
         queue: DispatchQueue, reader: SubtitleReader, translator: SubtitleTranslator,
         settings: any SettingsStoring, pairs: any PairedTVStoring,
+        refinement: Refinement? = nil,
         report: @escaping (RemotePlayReport) -> Void
     ) {
         self.queue = queue
@@ -40,6 +55,7 @@ nonisolated final class SubtitleSession: @unchecked Sendable {
         self.translator = translator
         self.settings = settings
         self.pairs = pairs
+        self.refinement = refinement
         self.report = report
     }
 
@@ -74,6 +90,7 @@ nonisolated final class SubtitleSession: @unchecked Sendable {
     func reset() {
         reader.reset()
         lastTexts = []
+        recent = []
         apply(tracker.update([]))
         apply(tracker.update([]))
     }
@@ -85,18 +102,21 @@ nonisolated final class SubtitleSession: @unchecked Sendable {
         dispatchPrecondition(condition: .onQueue(queue))
         let current = settings.load()
         sendStyleIfChanged(current.tv.style)
+        let now = ProcessInfo.processInfo.systemUptime
+        // One more letter hardly changes the picture; while a line is being typed every frame is read.
+        if tracker.isSettling { reader.reset() }
         do {
             switch try reader.read(
                 crop, orientation: orientation, region: current.remotePlay.region, screen: screen, language: current.source
             ) {
             case .unchanged:
                 // Still counts: a subtitle that went away is cleared on the second empty reading.
-                apply(tracker.update(lastTexts))
+                apply(tracker.update(lastTexts, at: now))
             case .read(let reading):
                 readTime.add(reading.milliseconds)
                 lastTexts = reading.texts
                 lastBox = reading.box ?? lastBox
-                apply(tracker.update(reading.texts))
+                apply(tracker.update(reading.texts, at: now))
             }
         } catch {
             apply(tracker.update([]))
@@ -108,7 +128,7 @@ nonisolated final class SubtitleSession: @unchecked Sendable {
         case .none:
             return
         case .appeared(let generation, let texts):
-            detectedAt[generation] = TVConnection.now
+            detectedAt[generation] = TVConnection.now - Int(tracker.heldFor * 1000)
             if detectedAt.count > 32 { detectedAt = detectedAt.filter { $0.key > generation - 16 } }
             translate(texts, generation: generation, box: lastBox)
         case .cleared(let generation):
@@ -125,11 +145,48 @@ nonisolated final class SubtitleSession: @unchecked Sendable {
     private func translate(_ texts: [String], generation: Int, box: CGRect?) {
         translating?.cancel()
         let pair = settings.load().pair
-        let translator = translator
+        let translator = translator, context = recent
+        let refinement = ProcessInfo.processInfo.systemUptime >= refinesAfter ? refinement : nil
+        let server = self.refinement?.server
+        recent = Array((recent + texts).suffix(3))
         translating = Task { [weak self] in
-            let result = await translator.translate(texts, pair: pair)
-            guard !Task.isCancelled, let self else { return }
-            self.queue.async { self.deliver(result, texts: texts, generation: generation, box: box, pair: pair) }
+            let show: (SubtitleTranslator.Translation?) -> Void = { result in
+                guard !Task.isCancelled, let self else { return }
+                self.queue.async { self.deliver(result, texts: texts, generation: generation, box: box, pair: pair) }
+            }
+            if let settled = await translator.settled(texts, pair: pair) { return show(settled) }
+            if let known = await server?.remembered(texts, pair: pair) {
+                return show(.init(lines: await translator.corrected(known, of: texts, pair: pair), source: .server))
+            }
+            let instant = await translator.translate(texts, pair: pair)
+            show(instant)
+            guard let refinement, !Task.isCancelled else { return }
+            self?.refine(texts, instant?.lines, with: refinement, context: context, generation: generation, box: box, pair: pair)
+        }
+    }
+
+    /// Not cancelled by the next subtitle: the answer is remembered for when the line comes back.
+    private func refine(
+        _ texts: [String], _ instant: [String]?, with refinement: Refinement, context: [String],
+        generation: Int, box: CGRect?, pair: LanguagePair
+    ) {
+        let translator = translator
+        Task { [weak self] in
+            let outcome = await refinement.server.refine(texts, pair: pair, style: refinement.style, context: context)
+            switch outcome {
+            case .refined(let answer):
+                let lines = await translator.corrected(answer, of: texts, pair: pair)
+                guard lines != instant, let self else { return }
+                self.queue.async {
+                    self.deliver(.init(lines: lines, source: .server), texts: texts, generation: generation, box: box, pair: pair)
+                }
+            case .failed(let error):
+                guard let self else { return }
+                self.queue.async {
+                    self.refinesAfter = error == .dailyLimit
+                        ? .infinity : ProcessInfo.processInfo.systemUptime + Refinement.pause
+                }
+            }
         }
     }
 

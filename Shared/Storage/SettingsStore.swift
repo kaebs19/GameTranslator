@@ -28,6 +28,7 @@ nonisolated struct UserDefaultsSettingsStore: SettingsStoring {
         static let tvShowsOriginal = "tv.showsOriginal"
         static let usesServer = "server.isEnabled"
         static let serverStyle = "server.style"
+        static let serverRefinesGames = "server.refinesGames"
         static let remoteRegion = "remotePlay.region"
         static let remoteSendsToTV = "remotePlay.sendsToTV"
     }
@@ -74,6 +75,7 @@ nonisolated struct UserDefaultsSettingsStore: SettingsStoring {
         }
         if let value = defaults.object(forKey: Key.tvShowsOriginal) as? Bool { settings.tv.style.showsOriginal = value }
         if let value = defaults.object(forKey: Key.usesServer) as? Bool { settings.server.isEnabled = value }
+        if let value = defaults.object(forKey: Key.serverRefinesGames) as? Bool { settings.server.refinesGames = value }
         if let value = defaults.object(forKey: Key.remoteSendsToTV) as? Bool { settings.remotePlay.sendsToTV = value }
         if let value = defaults.array(forKey: Key.remoteRegion) as? [Double], value.count == 4 {
             settings.remotePlay.region = RemotePlaySettings.clamped(CGRect(x: value[0], y: value[1], width: value[2], height: value[3]))
@@ -104,6 +106,7 @@ nonisolated struct UserDefaultsSettingsStore: SettingsStoring {
         defaults.set(settings.tv.style.showsOriginal, forKey: Key.tvShowsOriginal)
         defaults.set(settings.server.isEnabled, forKey: Key.usesServer)
         defaults.set(settings.server.style.rawValue, forKey: Key.serverStyle)
+        defaults.set(settings.server.refinesGames, forKey: Key.serverRefinesGames)
         defaults.set(settings.remotePlay.sendsToTV, forKey: Key.remoteSendsToTV)
         let region = settings.remotePlay.region
         defaults.set([region.minX, region.minY, region.width, region.height].map(Double.init), forKey: Key.remoteRegion)

@@ -1,0 +1,1 @@
+../../../../Shared/Subtitles/NameShield.swift

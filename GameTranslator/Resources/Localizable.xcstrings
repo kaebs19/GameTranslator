@@ -5073,13 +5073,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "متوقفة افتراضيًا. إذا فعّلتها، يُرسل النص المقروء من وضع الكاميرا إلى خادم SubGG ليترجمه نموذج لغوي، وتُحفظ الترجمة في كاش مشترك لتُعاد لكل المستخدمين. وفي وضع اللعب عن بُعد، لا يُرسل نص ترجمة اللعبة إلى الخادم إلا إذا تعذّرت ترجمته على الجهاز. لا تُرسل الصور، ولا يُربط النص باسمك: يستخدم التطبيق رمز جهاز مجهول. قد يستعين الخادم بمزوّد ذكاء اصطناعي خارجي لترجمة النص."
+            "value" : "متوقفة افتراضيًا. إذا فعّلتها، يُرسل النص المقروء من وضع الكاميرا إلى خادم SubGG ليترجمه نموذج لغوي، وتُحفظ الترجمة في كاش مشترك لتُعاد لكل المستخدمين. وفي وضع اللعب عن بُعد، لا يُرسل نص ترجمة اللعبة إلى الخادم إلا إذا تعذّرت ترجمته على الجهاز، أو إذا فعّلت خيار تحسين ترجمة ألعاب البلايستيشن، وعندها يُرسل كل سطر مقروء من ترجمة اللعبة. لا تُرسل الصور، ولا يُربط النص باسمك: يستخدم التطبيق رمز جهاز مجهول. قد يستعين الخادم بمزوّد ذكاء اصطناعي خارجي لترجمة النص."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Off by default. If you turn it on, text read in camera mode is sent to the SubGG server to be translated by a language model, and the translation is kept in a shared cache reused for all users. In remote play mode, the game's subtitle text is sent to the server only when it could not be translated on the device. Images are never sent and text is not linked to you: the app uses an anonymous device token. The server may use an outside AI provider to translate the text."
+            "value" : "Off by default. If you turn it on, text read in camera mode is sent to the SubGG server to be translated by a language model, and the translation is kept in a shared cache reused for all users. In remote play mode, the game's subtitle text is sent to the server only when it could not be translated on the device, or when you turn on the option to improve PlayStation games, in which case every subtitle line read is sent. Images are never sent and text is not linked to you: the app uses an anonymous device token. The server may use an outside AI provider to translate the text."
           }
         }
       }
@@ -5981,6 +5981,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The on-device translation appears at once, then a more accurate one that understands the game replaces it. Only the text read is sent to the SubGG server, never images or personal data."
+          }
+        }
+      }
+    },
+    "server.games" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حسّن ترجمة ألعاب البلايستيشن أيضًا (Pro)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Improve PlayStation games too (Pro)"
+          }
+        }
+      }
+    },
+    "server.games_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُرسل كل سطر حوار مقروء من اللعبة إلى الخادم، نصًا فقط دون صورة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every subtitle line read from the game is sent to the server: text only, never the picture."
           }
         }
       }
@@ -7596,6 +7630,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Share as Text"
+          }
+        }
+      }
+    },
+    "source.correction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من تصحيحاتك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From your corrections"
           }
         }
       }

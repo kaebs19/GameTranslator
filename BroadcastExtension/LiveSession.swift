@@ -53,7 +53,7 @@ final class LiveSession: @unchecked Sendable {
                 careful: { try careful.recognize($0, orientation: $1, language: $2) }
             ),
             translator: SubtitleTranslator(
-                phrases: .bundled, memory: TranslationCache(), device: SubtitleTranslator.systemDevice(),
+                phrases: .bundled, corrections: CorrectionStore(), memory: TranslationCache(), device: SubtitleTranslator.systemDevice(),
                 server: viaServer
             ),
             settings: store, pairs: AppGroupPairedTVStore(),

@@ -361,6 +361,7 @@ private struct LiveTVCard: View {
 extension SubtitleTranslator.Source {
     var title: LocalizedStringResource {
         switch self {
+        case .correction: .sourceCorrection
         case .phraseBook: .sourcePhraseBook
         case .memory: .sourceMemory
         case .device: .sourceDevice

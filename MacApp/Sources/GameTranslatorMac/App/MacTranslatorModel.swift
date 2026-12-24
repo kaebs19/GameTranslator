@@ -51,6 +51,8 @@ final class MacTranslatorModel {
         server: nil
     )
     @ObservationIgnored private lazy var server = ServerRefinement.subgg(
+        // The anonymous device token is kept in this Mac's Keychain.
+        SubGGClient(tokens: KeychainKeyStore(account: "subggDevice")),
         memory: TranslationCache(fileURL: URL.applicationSupportDirectory.appending(path: "GameTranslatorMac/server-cache.json"))
     )
 
