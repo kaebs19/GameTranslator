@@ -4064,6 +4064,40 @@
         }
       }
     },
+    "onboarding.way_tv" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البلايستيشن على التلفزيون"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PlayStation on your TV"
+          }
+        }
+      }
+    },
+    "onboarding.way_tv_detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اربط جهازك وتلفزيونك مرة واحدة، والعب والعربية فوق اللعبة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link your console and TV once, then play with Arabic over the game."
+          }
+        }
+      }
+    },
     "onboarding.ways_title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4081,6 +4115,23 @@
         }
       }
     },
+    "onboarding.ways_title_tv" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أربع طرق للترجمة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Four ways to translate"
+          }
+        }
+      }
+    },
     "onboarding.what_text" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4094,6 +4145,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dialogue, menus and missions are read in English and shown to you in Arabic in a moment."
+          }
+        }
+      }
+    },
+    "onboarding.what_text_tv" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العب بلايستيشن كالمعتاد، والعربية تظهر على تلفزيونك فوق الترجمة الإنجليزية. ومن الكاميرا والصور أيضًا."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play PlayStation as usual, with Arabic on your TV over the English subtitles. Works from the camera and pictures too."
           }
         }
       }

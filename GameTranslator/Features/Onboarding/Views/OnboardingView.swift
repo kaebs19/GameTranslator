@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// First launch: what the app does, the three ways to translate, and privacy.
+/// First launch: what the app does, the ways to translate (the console on the TV first), and privacy.
 struct OnboardingView: View {
     @Bindable var interface: InterfaceLanguageModel
     let finish: () -> Void
@@ -25,7 +25,7 @@ struct OnboardingView: View {
 
             TabView(selection: $index) {
                 WhatItDoesPage().tag(0)
-                ThreeWaysPage().tag(1)
+                WaysPage().tag(1)
                 PrivacyPage().tag(2)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
@@ -121,22 +121,37 @@ private struct PageScroll<Content: View>: View {
 }
 
 private struct WhatItDoesPage: View {
+    #if REMOTE_PLAY
+    private let text = LocalizedStringResource.onboardingWhatTextTv
+    #else
+    private let text = LocalizedStringResource.onboardingWhatText
+    #endif
+
     var body: some View {
         PageScroll {
             VStack(spacing: 44) {
                 GameSceneIllustration().padding(.top, 36)
-                PageText(title: .onboardingWhatTitle, text: .onboardingWhatText)
+                PageText(title: .onboardingWhatTitle, text: text)
             }
         }
     }
 }
 
-private struct ThreeWaysPage: View {
+private struct WaysPage: View {
+    #if REMOTE_PLAY
+    private let title = LocalizedStringResource.onboardingWaysTitleTv
+    #else
+    private let title = LocalizedStringResource.onboardingWaysTitle
+    #endif
+
     var body: some View {
         PageScroll {
-            VStack(alignment: .leading, spacing: 28) {
-                PageText(title: .onboardingWaysTitle).padding(.top, 40)
+            VStack(alignment: .leading, spacing: 20) {
+                PageText(title: title).padding(.top, AppSpacing.regular)
                 VStack(spacing: 12) {
+                    #if REMOTE_PLAY
+                    WayCard(icon: "gt.tab-home", tint: .green, title: .onboardingWayTv, detail: .onboardingWayTvDetail)
+                    #endif
                     WayCard(icon: "gt.snapshot", tint: .blue, title: .instantTabSnapshot, detail: .onboardingWaySnapshotDetail, isFree: true)
                     WayCard(icon: "gt.live-camera", tint: .violet, title: .onboardingWayLive, detail: .onboardingWayLiveDetail)
                     WayCard(icon: "gt.phone-game", tint: .pink, title: .morePhone, detail: .onboardingWayPhoneDetail)
@@ -184,11 +199,12 @@ private struct PrivacyPage: View {
 
 private struct WayCard: View {
     enum Tint {
-        case blue, violet, pink
+        case green, blue, violet, pink
 
         /// Light and dark glyph colors from the design.
         var glyph: AdaptiveColor {
             switch self {
+            case .green: AdaptiveColor(light: 0x0B8457, dark: 0x34D399)
             case .blue: AdaptiveColor(light: 0x3D63F5, dark: 0x7B97FF)
             case .violet: AdaptiveColor(light: 0x6D3FD9, dark: 0xA78BFA)
             case .pink: AdaptiveColor(light: 0xDB2777, dark: 0xF472B6)
@@ -227,7 +243,8 @@ private struct WayCard: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(18)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 15)
         .card()
     }
 }
