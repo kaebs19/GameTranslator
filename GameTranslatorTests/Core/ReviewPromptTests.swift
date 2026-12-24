@@ -1,4 +1,5 @@
 import Foundation
+import StoreKit
 import Testing
 @testable import GameTranslator
 
@@ -53,6 +54,15 @@ struct ReviewPromptTests {
         #expect(!review.recordSuccess())
         clock.advance(days: 1.5)
         #expect(prompt(defaults, clock).recordSuccess())
+    }
+
+    /// The App Store calls a week "7 days"; shown as monthly, the price was wrong.
+    @Test func sevenDaysIsAWeek() {
+        #expect(SubscriptionViewModel.period(.day, count: 7) == .week)
+        #expect(SubscriptionViewModel.period(.week, count: 1) == .week)
+        #expect(SubscriptionViewModel.period(.month, count: 1) == .month)
+        #expect(SubscriptionViewModel.period(.year, count: 1) == .year)
+        #expect(SubscriptionViewModel.period(.day, count: 3) == .other)
     }
 
     @Test func savingsAgainstWeekly() {

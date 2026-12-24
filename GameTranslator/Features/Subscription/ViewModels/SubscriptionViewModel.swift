@@ -106,10 +106,16 @@ final class SubscriptionViewModel {
     var selectedPlan: Plan? { plans.first { $0.id == selectedID } }
 
     private static func period(_ product: Product) -> Plan.Period {
-        switch product.subscription?.subscriptionPeriod.unit {
-        case .week: .week
-        case .month: .month
-        case .year: .year
+        guard let period = product.subscription?.subscriptionPeriod else { return .other }
+        return self.period(period.unit, count: period.value)
+    }
+
+    /// The App Store gives a weekly plan as seven days.
+    static func period(_ unit: Product.SubscriptionPeriod.Unit, count: Int) -> Plan.Period {
+        switch (unit, count) {
+        case (.week, 1), (.day, 7): .week
+        case (.month, 1): .month
+        case (.year, 1), (.month, 12): .year
         default: .other
         }
     }
