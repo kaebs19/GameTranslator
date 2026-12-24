@@ -2,6 +2,7 @@ import SwiftUI
 
 /// First launch: what the app does, the three ways to translate, and privacy.
 struct OnboardingView: View {
+    @Bindable var interface: InterfaceLanguageModel
     let finish: () -> Void
     @State private var index = 0
     @Environment(\.colorScheme) private var colorScheme
@@ -12,6 +13,7 @@ struct OnboardingView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
+                languageButton
                 Spacer()
                 Button { finish() } label: { Text(.onboardingSkip).font(.body.weight(.semibold)) }
                     .foregroundStyle(Color.appAccent)
@@ -27,6 +29,8 @@ struct OnboardingView: View {
                 PrivacyPage().tag(2)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
+            // An existing pager keeps its direction; the page being read stays the same.
+            .id(interface.selection.code)
 
             OnboardingDots(count: Self.pageCount, index: index)
                 .padding(.bottom, AppSpacing.large)
@@ -44,6 +48,24 @@ struct OnboardingView: View {
         }
         .background { OnboardingGlow(index: index).ignoresSafeArea() }
         .background(Color.appBackground.ignoresSafeArea())
+    }
+
+    /// Named in its own language, so anyone can find theirs.
+    private var languageButton: some View {
+        let other = interface.selection.other
+        return Button { interface.selection = other } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "globe")
+                Text(other.title)
+            }
+            .font(.body.weight(.semibold))
+            .padding(.horizontal, 14)
+            .frame(minHeight: 44)
+            .background(Color.appSurface, in: .capsule)
+            .overlay { Capsule().strokeBorder(Color.appOutline) }
+        }
+        .foregroundStyle(Color.appTextPrimary)
+        .accessibilityHint(Text(.interfaceTitle))
     }
 
     private func advance() {

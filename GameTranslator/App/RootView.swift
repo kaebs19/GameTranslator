@@ -74,7 +74,7 @@ struct RootView: View {
             .interfaceLanguage(language)
         }
         .fullScreenCover(isPresented: $showsOnboarding) {
-            OnboardingView {
+            OnboardingView(interface: dependencies.interface) {
                 hasSeenOnboarding = true
                 showsOnboarding = false
                 selection = RootView.firstTab

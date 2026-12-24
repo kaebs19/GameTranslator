@@ -15,6 +15,9 @@ nonisolated enum InterfaceLanguage: String, CaseIterable, Sendable {
         }
     }
 
+    /// What a one-tap switch changes to.
+    var other: InterfaceLanguage { code == "ar" ? .english : .arabic }
+
     /// Asks the device rather than `Locale.current`, which keeps the language the app was launched in.
     private static var deviceCode: String {
         let preferred = CFPreferencesCopyValue(

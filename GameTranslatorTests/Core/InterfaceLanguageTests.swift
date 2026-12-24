@@ -59,4 +59,11 @@ struct InterfaceLanguageTests {
         #expect(30.formatted(.number.locale(locale)) == "30")
         #expect(locale.language.languageCode == "ar")
     }
+
+    /// The button on the introduction: always leads to the other language, and back.
+    @Test func switchingGoesBetweenTheTwoLanguages() {
+        #expect(InterfaceLanguage.arabic.other == .english)
+        #expect(InterfaceLanguage.english.other == .arabic)
+        #expect(InterfaceLanguage.system.other.code != InterfaceLanguage.system.code)
+    }
 }
